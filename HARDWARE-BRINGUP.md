@@ -13,7 +13,7 @@ before going on; the full detail of each step is further down.
 | 3 | `pi$ uname -a` | it prints `QNX qnxpi 8.0.0 ... aarch64le` (write the date down) |
 | 4 | `pi$ su root`, then `pi# ls /dev/gpio \| head -3` | a root prompt, and `/dev/gpio` lists numbered pins (else start `rpi_gpio &`, see step 3) |
 | 5 | `pi# secpolpush 2>&1 \| head -3` | you have written down whether the image already pushes a policy (if it does, stop before step 8) |
-| 6 | In a second Mac terminal (in `projects/paw-mic`): `ssh qnxuser@qnxpi.local 'mkdir -p /data/home/qnxuser/holdwell/phrases'`, then the first two `scp` lines of step 2 | both `scp` commands finish without an error |
+| 6 | In a second Mac terminal (in the repo root): `ssh qnxuser@qnxpi.local 'mkdir -p /data/home/qnxuser/holdwell/phrases'`, then the first two `scp` lines of step 2 | both `scp` commands finish without an error |
 | 7 | `pi# mkdir -p /data/holdwell && cp -r /data/home/qnxuser/holdwell/* /data/holdwell/ && chmod 555 /data/holdwell/{boardsim,pawgate,toyai,nanny,hostile}` | no error |
 | 8 | `pi# /data/holdwell/pawgate -h; echo rc=$?` | the `usage: pawgate ...` line and `rc=2` (`Exec format error` means you copied the x86_64 build) |
 | 9 | `pi# /data/holdwell/boardsim -h; echo rc=$?` | the `usage: boardsim ...` line and `rc=2` |
@@ -47,7 +47,7 @@ before the session, on the bench.
 | 8 | Same with the security policy + attack battery | 45 min | step 1's driver command lines |
 
 **Conventions:**
-- `Mac$` is the laptop in `projects/paw-mic`.
+- `Mac$` is the laptop, in the repo root.
 - `pi$` is the Pi as `qnxuser`; `pi#` is the Pi as root (`su root`).
 - The Pi is `qnxpi.local`; replace it with its IP if mDNS doesn't resolve.
 - Expected output is shown after `# ->`. `<...>` marks a value that varies; write it down.

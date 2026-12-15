@@ -75,7 +75,7 @@ def state(run: Path, upto=None):
     now = upto if upto is not None else (max([r['t'] for r in board[-1:]] + [t0]) if finished else time.time())
     return {'listening': bool(led) and not finished, 'windows': windows, 't0': t0, 'now': now,
             'frames_uploaded': sum(1 for f in sink if f.get('ev') == 'frame'),
-            'released_frames_uploaded': leaked}
+            'released_frames_uploaded': leaked, 'simulated': bool(truth)}
 
 
 def toy_state(run: Path, upto=None):

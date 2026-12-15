@@ -1,6 +1,6 @@
 #!/bin/sh
 # Hold My Paw full test suite: clean build for both targets, host self-tests, six QEMU runs, results.
-#   tests/run_all.sh            (from projects/paw-mic; QEMU runs one at a time)
+#   tests/run_all.sh            (from the repo root; QEMU runs one at a time)
 # Writes runs/suite-{open,enforce,leaky,pi,faults,nopolicy}/ and runs/RESULTS.md (summary.json,
 # report.html and the verifier output of each suite run are kept in git; so are the raw event logs
 # of suite-enforce, so the parent view and the toy mock can replay it from a fresh clone, and of

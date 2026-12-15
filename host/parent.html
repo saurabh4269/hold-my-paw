@@ -119,7 +119,7 @@ async function tick(){
   const n = st.windows.length;
   $('list').innerHTML = n ? st.windows.slice().reverse().map((w, i) =>
     `<li><span>${clock(w.start)}</span><span>${w.end ? `#${n - i}` : 'listening now'}</span></li>`).join('') : '<li>No listening yet today.</li>';
-  $('foot').textContent = `Updated ${clock(st.now)}`;
+  $('foot').textContent = `Updated ${clock(st.now)}` + (st.simulated ? ' · QEMU · simulated paw & mic' : '');
 }
 tick(); setInterval(tick, 500);
 </script>

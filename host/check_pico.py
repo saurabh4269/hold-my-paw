@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a raw capture from the Holdwell Pico mic module (plan B), e.g. `dd if=/dev/serusb1 of=pico.raw`.
+"""Check a raw capture from the Hold My Paw Pico mic module (plan B), e.g. `dd if=/dev/serusb1 of=pico.raw`.
 Reports frame count, sequence gaps, bad watermarks, paw-witness changes and loudness per half second.
 usage: check_pico.py pico.raw"""
 import math, struct, sys

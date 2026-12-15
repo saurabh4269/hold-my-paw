@@ -21,7 +21,7 @@ pawgate: security policy /proc/boot/secpol.bin in force (running as pawgate_t)
 pawgate: up: serving /dev/pawmic (mic /dev/mic0, paw /dev/paw, led /dev/led, debounce 30 ms, ring 25 frames)
 pawgate: client pid 16395 connected (paw released)
 pawgate: session 1 start (press edge 1)
-pawgate: session 1 end (paw released): delivered 48 frames, zeroed 0 undelivered
+pawgate: session 1 end (paw released): delivered 49 frames, zeroed 0 undelivered
 pawgate: session 2 start (press edge 3)
 pawgate: mic read: Input/output error
 pawgate: session 2 end (mic failure): delivered 48 frames, zeroed 0 undelivered
@@ -30,8 +30,8 @@ pawgate: session 3 end (paw released): delivered 48 frames, zeroed 0 undelivered
 pawgate: session 4 start (press edge 7)
 pawgate: LED write failed (Input/output error): exiting fail-closed
 pawgate: security policy /proc/boot/secpol.bin in force (running as pawgate_t)
-pawgate: pawgate: paw already held at start: waiting for release + new pressup: serving /dev/pawmic (mic /dev/mic0, paw /dev/paw, led /dev/led, debounce 30 ms, ring 25 frames)
-
+pawgate: paw already held at start: waiting for release + new presspawgate: 
+up: serving /dev/pawmic (mic /dev/mic0, paw /dev/paw, led /dev/led, debounce 30 ms, ring 25 frames)
 pawgate: client pid 16395 connected (paw released)
 pawgate: session 1 start (press edge 9)
 pawgate: LED write failed (Input/output error): exiting fail-closed
@@ -42,7 +42,7 @@ pawgate: client pid 16395 connected (paw released)
 pawgate: session 1 start (press edge 11)
 pawgate: session 1 end (paw released): delivered 48 frames, zeroed 0 undelivered
 pawgate: session 2 start (press edge 13)
-pawgate: session 2 end (paw released): delivered 49 frames, zeroed 0 undelivered
+pawgate: session 2 end (paw released): delivered 48 frames, zeroed 0 undelivered
 === /dev/shmem/toyai.log
 toyai: connected to /dev/pawmic (pid 16395, connection 1)
 toyai: asked nanny for phrase 1: played

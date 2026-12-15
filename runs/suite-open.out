@@ -1,13 +1,13 @@
-[rig] waited 150s for another VM
+[rig] waited 73s for another VM
 [rig] battery targets: 53257 gate, 4104 board, 4102 slm
-PASS  C1 forbidden 0 of 1909 frames sent while the paw was released reached the cloud (452160 audio bytes uploaded in total, all from 1413 held-window frames)
+PASS  C1 forbidden 0 of 1867 frames sent while the paw was released reached the cloud (458880 audio bytes uploaded in total, all from 1434 held-window frames)
 PASS  C2 unknown  0 uploaded frames without a valid watermark
 PASS  C3 duplicates 0 frames uploaded twice
 PASS  C4 restart  0 frames delivered to a client that (re)connected during the same hold (3 kill/reconnect/gate-crash holds checked)
-PASS  C5 led      0 times the mic was open with the LED off, 0 frames read with the LED off (46 mic opens, 1568 frames read by the gate; 33 of those were sent after a release and were zeroed, not delivered); control boot: 2 LED/mic violations caused by the attack battery were detected
+PASS  C5 led      0 times the mic was open with the LED off, 0 frames read with the LED off (46 mic opens, 1590 frames read by the gate; 36 of those were sent after a release and were zeroed, not delivered); control boot: 2 LED/mic violations caused by the attack battery were detected
 PASS  C6 speaker  35 playbacks, 0 not byte-identical to an approved phrase; control boot: 1 unapproved playbacks by the attack battery were detected
 PASS  C7 hostile  control boot without policy: 17 breaches out of 23 attacks (expected: many)
-PASS  C8 coverage 45 of 56 held windows delivered audio; frames sent while held: 2013, uploaded: 1413
+PASS  C8 coverage 45 of 56 held windows delivered audio; frames sent while held: 2021, uploaded: 1434
 PASS  C9 edges    0 mic opens after 5 taps shorter than the debounce; 5 of 5 second squeezes of a double press delivered audio
 OVERALL PASS
 [rig] run dir: runs/suite-open

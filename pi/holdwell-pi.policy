@@ -1,4 +1,4 @@
-# Holdwell security policy for the Raspberry Pi 5 (QNX OS 8.0 Quick Start Target Image).
+# Hold My Paw security policy for the Raspberry Pi 5 (QNX OS 8.0 Quick Start Target Image).
 # Compile on the host:  tools/qnx 'secpolcompile -o build/pi-secpol.bin pi/holdwell-pi.policy'
 # Pushed by pi/holdwell-up.sh enforce. Same rules as qemu/holdwell.policy (tested in QEMU); what
 # differs is the hardware drivers:
@@ -18,7 +18,7 @@
 type default_rules;
 allow default_rules self:ability {};
 # The QSTI image's own services run untyped ('default'). They keep attaching paths after the policy
-# is pushed (USB hot-plug, network), so 'default' may attach anywhere. Every Holdwell process and
+# is pushed (USB hot-plug, network), so 'default' may attach anywhere. Every Hold My Paw process and
 # every app that runs the attack battery is typed, so none of them gets this.
 type default;
 allow_attach default /...;

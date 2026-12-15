@@ -1,4 +1,4 @@
-# Holdwell film: narration script and shot lists (hardware cut and QEMU fallback cut)
+# Hold My Paw film: narration script and shot lists (hardware cut and QEMU fallback cut)
 
 Story and choices: `docs/story-brief.md`. Beat table: `docs/DEMO.md`. This file holds the words to
 record and the exact shots, for both cuts.
@@ -26,7 +26,7 @@ own sounds.
 > (beat) Last year, one of these bears was pulled from sale for what it said to children.
 >
 > **[3]** So we didn't ask the AI to promise. (beat) We took the microphone away from it.
-> Holdwell can only hear you while you hold its paw.
+> Hold My Paw can only hear you while you hold its paw.
 >
 > **[4]** *(no narration: the child, the bear and the counter carry it)*
 >
@@ -55,7 +55,7 @@ house and..."
 | 5 | H5 laptop terminal: `slay -9 toyai` while the paw is held; counter frozen; new squeeze; counter moves | Screen recording + small camera inset of the paw | Terminal font 20 pt or larger. |
 | 5 | H6 attack battery on the Pi over ssh: 23 `REFUSED` lines, last line `HOSTILE refused 23/23 breaches 0` | Screen recording | May be sped up (disclose). Counter in the corner stays at "sent with the paw released: 0". |
 | 6 | H7 the phone at the end of the day: "Mic is off", the day's pills, "0 sounds sent with the paw down" | Phone screen recording, thumb scrolls once | From the same hardware run. |
-| 7 | H8 the phone face down, the lamp clicks off, the paw dark | Tripod | Title card over the last frame: **Holdwell**, "on QNX". |
+| 7 | H8 the phone face down, the lamp clicks off, the paw dark | Tripod | Title card over the last frame: **Hold My Paw**, "on QNX". |
 
 Recording commands for H4 to H7: `docs/DEMO.md`, "Before filming".
 
@@ -77,7 +77,7 @@ was filmed working.
 ### Narration changes
 
 > **[3]** So we didn't ask the AI to promise. (beat) We took the microphone away from it.
-> Holdwell can only hear you while you hold its paw. (beat) Here it is running on QNX, with a test
+> Hold My Paw can only hear you while you hold its paw. (beat) Here it is running on QNX, with a test
 > rig playing the child's hand and voice.
 >
 > **[4]** Every bar is a squeeze. (beat) The light comes on, and only then does any sound reach the cloud.
@@ -100,7 +100,7 @@ instead of the single kill, because the run kills the client, the gate and the c
 | 5 | Verifier output scrolling: C4 restart line, then the two attack batteries | `runs/suite-enforce.out` in a terminal (`less -R`), or live at the end of the run | Highlight `refused 23/23, breaches 0, skipped 0`. |
 | 5b | (optional, 3 s) the control: the same battery on the open image, `17 breached` | `runs/suite-open.out` | Shows the attacks are real. Narration doesn't need to mention it. |
 | 6 | Parent view, end of run: "Mic is off", the run's listening windows, "0 sounds sent with the paw down" | `host/parentd.py runs/suite-enforce`, browser at 390 px | Still: `docs/parent-view-off-phone-light.png`. |
-| 7 | Plush on the pillow, lamp off | Phone on a tripod | Title: **Holdwell**, "on QNX". |
+| 7 | Plush on the pillow, lamp off | Phone on a tripod | Title: **Hold My Paw**, "on QNX". |
 
 ### Upload text additions for the fallback cut
 - "Shown running on QNX OS 8.0 in QEMU (x86_64). A host test rig plays the child's hand and a

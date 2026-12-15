@@ -1,5 +1,5 @@
 /*
- * toyai: the untrusted "AI" client of Holdwell.
+ * toyai: the untrusted "AI" client of Hold My Paw.
  *
  * It does what a cloud-connected AI toy does: read microphone audio and ship it to the cloud, then
  * speak the cloud's answer. The difference is that it can only get audio from /dev/pawmic (the

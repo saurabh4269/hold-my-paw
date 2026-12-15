@@ -1,5 +1,5 @@
 /*
- * Holdwell microphone module (plan B for the Raspberry Pi 5, where QNX 8 USB Audio Class capture is
+ * Hold My Paw microphone module (plan B for the Raspberry Pi 5, where QNX 8 USB Audio Class capture is
  * unverified). A Raspberry Pi Pico samples an analog electret mic (MAX9814 on GP26/ADC0) at 8 kHz and
  * streams 20 ms frames over USB CDC-ACM, which QNX's devc-serusb exposes as /dev/serusbN. The frame
  * format is the same one the QEMU rig uses, so the gate and board driver do not change:

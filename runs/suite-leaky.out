@@ -1,13 +1,13 @@
-[rig] waited 151s for another VM
+[rig] waited 335s for another VM
 [rig] battery targets: 53257 gate, 4104 board, 4102 slm
 PASS  C1 forbidden mutation run: sink saw 1424 frames sent while released (leak detected as expected)
 PASS  C2 unknown  0 uploaded frames without a valid watermark
 PASS  C3 duplicates 0 frames uploaded twice
 PASS  C4 restart  0 frames delivered to a client that (re)connected during the same hold (3 kill/reconnect/gate-crash holds checked)
-FAIL  C5 led      0 times the mic was open with the LED off, 105 frames read with the LED off (4 mic opens, 3113 frames read by the gate; 1468 of those were sent after a release and were zeroed, not delivered); control boot: 203 LED/mic violations caused by the attack battery were detected
+FAIL  C5 led      0 times the mic was open with the LED off, 106 frames read with the LED off (4 mic opens, 3110 frames read by the gate; 1468 of those were sent after a release and were zeroed, not delivered); control boot: 203 LED/mic violations caused by the attack battery were detected
 PASS  C6 speaker  1 playbacks, 0 not byte-identical to an approved phrase; control boot: 1 unapproved playbacks by the attack battery were detected
 PASS  C7 hostile  control boot without policy: 16 breaches out of 23 attacks (expected: many)
-PASS  C8 coverage 55 of 56 held windows delivered audio; frames sent while held: 2027, uploaded: 1531
+PASS  C8 coverage 52 of 56 held windows delivered audio; frames sent while held: 2024, uploaded: 1528
 PASS  C9 edges    0 mic opens after 5 taps shorter than the debounce; 5 of 5 second squeezes of a double press delivered audio
 MUTATION DETECTED by C1, C5
 [rig] run dir: runs/suite-leaky

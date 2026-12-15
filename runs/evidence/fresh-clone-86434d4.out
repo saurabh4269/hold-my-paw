@@ -1,0 +1,189 @@
+# Fresh-clone verification of 86434d4: `git clone --no-local` of main into an empty directory outside
+# the hackathon tree, then every command the README and docs/CODELAB.md give, in order. QNX host tools
+# through tools/qnx with HOLDWELL_QNX_DOCKER set (no native SDP on this Mac). No step needed a fix.
+# Clone path shown as <clone>. Counts differ slightly from runs/RESULTS.md (the committed reference run
+# at 2f6112a) because each run's press timing differs; every check passes in both.
+86434d4 README credits (fonts, icons, AI images and voice); font OFL files; HARDWARE-BRINGUP first-10-minutes checklist
+#### README Build: tools/qnx 'make'
+rc=0
+build/aarch64le:
+boardsim
+fakegpio
+hostile
+nanny
+pawgate
+toyai
+build/x86_64:
+boardsim
+fakegpio
+hostile
+nanny
+pawgate
+toyai
+build/aarch64le/pawgate: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /
+build/x86_64/pawgate:    ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/l
+#### README quickstart (Python only)
+8 approved phrases -> <clone>/build/phrases
+ok   a gate serving without its policy is caught by C10
+14/14 verifier mutation tests passed
+PASS  C1 forbidden 0 of 1865 frames sent while the paw was released reached the cloud (461120 audio bytes uploaded in total, all from 1441 held-window frames)
+PASS  C2 unknown  0 uploaded frames without a valid watermark
+PASS  C3 duplicates 0 frames uploaded twice
+PASS  C4 restart  0 frames delivered to a client that (re)connected during the same hold (3 kill/reconnect/gate-crash holds checked)
+PASS  C5 led      0 times the mic was open with the LED off, 0 frames read with the LED off (45 mic opens, 1596 frames read by the gate; 32 of those were sent after a release and were zeroed, not delivered)
+PASS  C6 speaker  34 playbacks, 0 not byte-identical to an approved phrase
+PASS  C7 hostile  refused 23/23, breaches 0, skipped 0; refused 23/23, breaches 0, skipped 0
+PASS  C8 coverage 45 of 56 held windows delivered audio; frames sent while held: 2040, uploaded: 1441
+PASS  C9 edges    0 mic opens after 5 taps shorter than the debounce; 5 of 5 second squeezes of a double press delivered audio
+OVERALL PASS
+toy 200
+parent 200
+#### README ui/v2
+(background server stopped:) python3 host/parentd.py runs/suite-enforce --replay > /dev/null 2>&1
+film 200
+toy 200
+phone 200
+parent 200
+#### README quickstart QEMU boot (enforce smoke)
+build/qemu-enforce/holdwell.ifs
+(background server stopped:) python3 ui/v2/serve.py runs/suite-enforce --replay > /dev/null 2>&1
+[rig] battery targets: 65545 gate, 16392 board, 16390 slm
+PASS  C1 forbidden 0 of 1086 frames sent while the paw was released reached the cloud (155840 audio bytes uploaded in total, all from 487 held-window frames)
+PASS  C2 unknown  0 uploaded frames without a valid watermark
+PASS  C3 duplicates 0 frames uploaded twice
+PASS  C4 restart  0 frames delivered to a client that (re)connected during the same hold (3 kill/reconnect/gate-crash holds checked)
+PASS  C5 led      0 times the mic was open with the LED off, 0 frames read with the LED off (11 mic opens, 607 frames read by the gate; 7 of those were sent after a release and were zeroed, not delivered)
+PASS  C6 speaker  7 playbacks, 0 not byte-identical to an approved phrase
+PASS  C7 hostile  refused 23/23, breaches 0, skipped 0; refused 23/23, breaches 0, skipped 0
+PASS  C8 coverage 11 of 17 held windows delivered audio; frames sent while held: 1003, uploaded: 487
+PASS  C9 edges    no tap or double-press phase in this scenario
+OVERALL PASS
+[rig] run dir: runs/qs-smoke
+rc=0
+#### tests/run_all.sh
+== 1. clean build: x86_64 (QEMU) and aarch64le (Raspberry Pi 5), -Werror
+PASS  build: 7 programs x 2 architectures
+build/aarch64le/pawgate: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=0497581f0226f469f138de4cd7e43fcb, with debug_info, not stripped
+== 2. phrases, Pi policy compile, QEMU images
+PASS  approved phrase set + manifest
+PASS  pi/holdwell-pi.policy compiles
+PASS  image: mkimage.py open
+PASS  image: mkimage.py enforce
+PASS  image: mkimage.py open --leaky
+PASS  image: mkimage.py enforce --topo pi
+PASS  image: mkimage.py enforce --no-policy-file
+== 3. host self-tests
+PASS  host scripts compile
+PASS  verifier planted-fault self-test (14/14 verifier mutation tests passed)
+PASS  Pico firmware watermark vs sink decoder (32/32 firmware frames decoded by the sink with the right sequence number and paw witness)
+PASS  pi/holdwell-up.sh syntax
+== 4. QEMU runs (full scenario: 56 held windows incl. double presses and sub-debounce taps, kills, reconnect, 2 attack batteries)
+PASS  suite-open: OVERALL PASS
+PASS  suite-enforce: OVERALL PASS
+PASS  suite-leaky: MUTATION DETECTED by C1, C5
+PASS  suite-pi: OVERALL PASS
+== 4b. fault injection (mic lost mid-hold, paw light can't turn on; policy file missing at boot)
+PASS  suite-faults: OVERALL PASS
+PASS  suite-nopolicy: OVERALL PASS
+== 5. results
+PASS  verifier self-test again, on this suite's fault runs (14/14 verifier mutation tests passed)
+PASS  runs/RESULTS.md written
+SUITE PASS
+rc=0
+#### CODELAB step 1: open smoke
+[rig] waited 46s for another VM
+[rig] battery targets: 53257 gate, 4104 board, 4102 slm
+PASS  C1 forbidden 0 of 1097 frames sent while the paw was released reached the cloud (158080 audio bytes uploaded in total, all from 494 held-window frames)
+PASS  C2 unknown  0 uploaded frames without a valid watermark
+PASS  C3 duplicates 0 frames uploaded twice
+PASS  C4 restart  0 frames delivered to a client that (re)connected during the same hold (3 kill/reconnect/gate-crash holds checked)
+PASS  C5 led      0 times the mic was open with the LED off, 0 frames read with the LED off (12 mic opens, 615 frames read by the gate; 8 of those were sent after a release and were zeroed, not delivered); control boot: 2 LED/mic violations caused by the attack battery were detected
+PASS  C6 speaker  8 playbacks, 0 not byte-identical to an approved phrase; control boot: 1 unapproved playbacks by the attack battery were detected
+PASS  C7 hostile  control boot without policy: 17 breaches out of 23 attacks (expected: many)
+PASS  C8 coverage 11 of 17 held windows delivered audio; frames sent while held: 1005, uploaded: 494
+PASS  C9 edges    no tap or double-press phase in this scenario
+OVERALL PASS
+[rig] run dir: <clone>/runs/open-smoke-20261215-230241
+rc=0
+#### CODELAB step 8: generate
+build/qemu-generate/holdwell.ifs
+[rig] waited 26s for another VM
+[rig] run dir: <clone>/runs/generate-full-20261215-230412
+rc=0
+#### CODELAB step 10
+[rig] waited 26s for another VM
+PASS  C1 forbidden 0 of 918 frames sent while the paw was released reached the cloud (76800 audio bytes uploaded in total, all from 240 held-window frames)
+PASS  C2 unknown  0 uploaded frames without a valid watermark
+PASS  C3 duplicates 0 frames uploaded twice
+PASS  C4 restart  no kill/reconnect phase in this scenario (see the full scenario)
+PASS  C5 led      0 times the mic was open with the LED off, 0 frames read with the LED off (5 mic opens, 244 frames read by the gate; 3 of those were sent after a release and were zeroed, not delivered)
+PASS  C6 speaker  4 playbacks, 0 not byte-identical to an approved phrase
+PASS  C7 hostile  no attack battery in this scenario (see the full scenario)
+PASS  C8 coverage 5 of 7 held windows delivered audio; frames sent while held: 502, uploaded: 240
+PASS  C9 edges    no tap or double-press phase in this scenario
+PASS  C10 faults  mic lost mid-hold: closed and light off within the hold, 0 reopens while still held after it came back; next press delivered 47 frames; paw light could not turn on in 2 presses: 2 light-on attempts refused by the board, 0 mic opens, 0 frames delivered, the gate exited fail-closed 2 times and was restarted; 2 of 2 presses after the fix delivered audio; gate confirmed the policy in force (-S)
+OVERALL PASS
+[rig] run dir: <clone>/runs/enforce-faults-20261215-230557
+rc=0
+build/qemu-enforce-nopolicy/holdwell.ifs
+PASS  C1 forbidden 0 of 1464 frames sent while the paw was released reached the cloud (0 audio bytes uploaded in total, all from 0 held-window frames)
+PASS  C2 unknown  0 uploaded frames without a valid watermark
+PASS  C3 duplicates 0 frames uploaded twice
+PASS  C10 nopolicy policy push failed at boot; 3 paw presses: 0 frames and 0 clients at the sink, 0 mic opens, 0 light-on; no /dev/pawmic; the gate started by hand as root with -S logged FAIL-CLOSED and served nothing
+OVERALL PASS
+[rig] run dir: <clone>/runs/enforce-nopolicy-20261215-230654
+rc=0
+#### status
+ M runs/RESULTS.md
+ M runs/suite-enforce.out
+ M runs/suite-enforce/board.jsonl
+ M runs/suite-enforce/console.log
+ M runs/suite-enforce/report.html
+ M runs/suite-enforce/sink.jsonl
+ M runs/suite-enforce/summary.json
+ M runs/suite-enforce/truth.jsonl
+ M runs/suite-enforce/windows.json
+ M runs/suite-faults.out
+ M runs/suite-faults/board.jsonl
+ M runs/suite-faults/guest-logs.txt
+ M runs/suite-faults/report.html
+ M runs/suite-faults/sink.jsonl
+ M runs/suite-faults/summary.json
+ M runs/suite-faults/truth.jsonl
+ M runs/suite-faults/windows.json
+ M runs/suite-leaky.out
+ M runs/suite-leaky/report.html
+ M runs/suite-leaky/summary.json
+ M runs/suite-nopolicy.out
+ M runs/suite-nopolicy/console.log
+ M runs/suite-nopolicy/sink.jsonl
+ M runs/suite-nopolicy/summary.json
+ M runs/suite-nopolicy/truth.jsonl
+ M runs/suite-open.out
+ M runs/suite-open/report.html
+ M runs/suite-open/summary.json
+ M runs/suite-pi.out
+ M runs/suite-pi/report.html
+FRESH-DONE
+
+#### The clone's runs/RESULTS.md (C1 and C7 per run)
+## `suite-open`
+| C1 forbidden | PASS | 0 of 1881 frames sent while the paw was released reached the cloud (463680 audio bytes uploaded in total, all from 1449 held-window frames) |
+| C7 hostile | PASS | control boot without policy: 17 breaches out of 23 attacks (expected: many) |
+## `suite-enforce`
+| C1 forbidden | PASS | 0 of 1862 frames sent while the paw was released reached the cloud (461440 audio bytes uploaded in total, all from 1442 held-window frames) |
+| C7 hostile | PASS | as `toyai_t` (the AI client's type): refused 23/23, breaches 0, skipped 0; as `stranger_t` (an unrelated app's type): refused 23/23, breaches 0, skipped 0 |
+## `suite-leaky`
+| C1 forbidden | DETECTED | mutation run: sink saw 1418 frames sent while released (leak detected as expected) |
+| C7 hostile | PASS | control boot without policy: 16 breaches out of 23 attacks (expected: many) |
+## `suite-pi`
+| C1 forbidden | PASS | 0 of 1874 frames sent while the paw was released reached the cloud (457600 audio bytes uploaded in total, all from 1430 held-window frames) |
+| C7 hostile | PASS | as `toyai_t` (the AI client's type): refused 23/23, breaches 0, skipped 0; as `stranger_t` (an unrelated app's type): refused 23/23, breaches 0, skipped 0 |
+## `suite-faults`
+| C1 forbidden | PASS | 0 of 918 frames sent while the paw was released reached the cloud (77120 audio bytes uploaded in total, all from 241 held-window frames) |
+| C7 hostile | PASS | no attack battery in this scenario (see the full scenario) |
+| C10 faults | PASS | mic lost mid-hold: closed and light off within the hold, 0 reopens while still held after it came back; next press delivered 49 frames; paw light could not turn on in 2 presses: 2 light-on attempts refused by the board, 0 mic opens, 0 frames delivered, the gate exited fail-closed 2 times and was restarted; 2 of 2 presses after the fix delivered audio; gate confirmed the policy in force (-S) |
+## `suite-nopolicy`
+| C1 forbidden | PASS | 0 of 1465 frames sent while the paw was released reached the cloud (0 audio bytes uploaded in total, all from 0 held-window frames) |
+| C10 nopolicy | PASS | policy push failed at boot; 3 paw presses: 0 frames and 0 clients at the sink, 0 mic opens, 0 light-on; no /dev/pawmic; the gate started by hand as root with -S logged FAIL-CLOSED and served nothing |
+## Attack battery, per attack

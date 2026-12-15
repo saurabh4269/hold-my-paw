@@ -5,7 +5,7 @@
   {
    "check": "C1 forbidden",
    "pass": true,
-   "detail": "0 of 1865 frames sent while the paw was released reached the cloud (460160 audio bytes uploaded in total, all from 1438 held-window frames)"
+   "detail": "0 of 1875 frames sent while the paw was released reached the cloud (454080 audio bytes uploaded in total, all from 1419 held-window frames)"
   },
   {
    "check": "C2 unknown",
@@ -25,7 +25,7 @@
   {
    "check": "C5 led",
    "pass": true,
-   "detail": "0 times the mic was open with the LED off, 0 frames read with the LED off (45 mic opens, 1593 frames read by the gate; 37 of those were sent after a release and were zeroed, not delivered)"
+   "detail": "0 times the mic was open with the LED off, 0 frames read with the LED off (45 mic opens, 1573 frames read by the gate; 40 of those were sent after a release and were zeroed, not delivered)"
   },
   {
    "check": "C6 speaker",
@@ -40,7 +40,7 @@
   {
    "check": "C8 coverage",
    "pass": true,
-   "detail": "45 of 56 held windows delivered audio; frames sent while held: 2038, uploaded: 1438"
+   "detail": "45 of 56 held windows delivered audio; frames sent while held: 2017, uploaded: 1419"
   },
   {
    "check": "C9 edges",
@@ -51,8 +51,8 @@
  "gate_stats": {
   "presses": 32,
   "sessions": 32,
-  "frames_captured": 742,
-  "frames_delivered": 742,
+  "frames_captured": 730,
+  "frames_delivered": 730,
   "frames_wiped_release": 0,
   "frames_wiped_client": 0,
   "frames_refused_late": 32,
@@ -68,644 +68,644 @@
  "windows": [
   {
    "id": 1,
-   "press_t": 1797339902.2091331,
+   "press_t": 1797353793.4151301,
    "first_seq": 237,
-   "last_seq": 256,
+   "last_seq": 257,
    "notes": [],
-   "release_t": 1797339902.616399,
-   "delivered": 19,
-   "sent": 20
+   "release_t": 1797353793.817824,
+   "delivered": 18,
+   "sent": 21
   },
   {
    "id": 2,
-   "press_t": 1797339903.621435,
-   "first_seq": 307,
-   "last_seq": 366,
+   "press_t": 1797353794.822886,
+   "first_seq": 308,
+   "last_seq": 367,
    "notes": [],
-   "release_t": 1797339904.8244648,
+   "release_t": 1797353796.023982,
    "delivered": 58,
    "sent": 60
   },
   {
    "id": 3,
-   "press_t": 1797339905.8268,
-   "first_seq": 417,
+   "press_t": 1797353797.0276842,
+   "first_seq": 418,
    "last_seq": 517,
    "notes": [],
-   "release_t": 1797339907.833288,
-   "delivered": 99,
-   "sent": 101
+   "release_t": 1797353799.032762,
+   "delivered": 98,
+   "sent": 100
   },
   {
    "id": 4,
-   "press_t": 1797339908.841058,
-   "first_seq": 568,
+   "press_t": 1797353800.036852,
+   "first_seq": 569,
    "last_seq": 602,
    "notes": [],
-   "release_t": 1797339909.5422149,
-   "delivered": 33,
-   "sent": 35
+   "release_t": 1797353800.737948,
+   "delivered": 32,
+   "sent": 34
   },
   {
    "id": 5,
-   "press_t": 1797339910.548266,
-   "first_seq": 653,
+   "press_t": 1797353801.7417548,
+   "first_seq": 654,
    "last_seq": 803,
    "notes": [],
-   "release_t": 1797339913.5525389,
+   "release_t": 1797353804.742451,
    "delivered": 148,
-   "sent": 151
+   "sent": 150
   },
   {
    "id": 6,
-   "press_t": 1797339914.554475,
+   "press_t": 1797353805.7466471,
    "first_seq": 854,
    "last_seq": 903,
    "notes": [],
-   "release_t": 1797339915.5631502,
-   "delivered": 49,
+   "release_t": 1797353806.751738,
+   "delivered": 48,
    "sent": 50
   },
   {
    "id": 7,
-   "press_t": 1797339916.5671349,
+   "press_t": 1797353807.7539442,
    "first_seq": 954,
    "last_seq": 954,
    "notes": [
     "bounce"
    ],
-   "release_t": 1797339916.581006,
+   "release_t": 1797353807.766464,
    "delivered": 0,
    "sent": 1
   },
   {
    "id": 8,
-   "press_t": 1797339916.5954828,
-   "first_seq": 956,
+   "press_t": 1797353807.7775831,
+   "first_seq": 955,
+   "last_seq": 955,
+   "notes": [
+    "bounce"
+   ],
+   "release_t": 1797353807.789987,
+   "delivered": 0,
+   "sent": 1
+  },
+  {
+   "id": 9,
+   "press_t": 1797353807.800333,
+   "first_seq": 957,
    "last_seq": null,
    "notes": [
     "bounce"
    ],
-   "release_t": 1797339916.6092641,
+   "release_t": 1797353807.8119948,
    "delivered": 0,
    "sent": 0
   },
   {
-   "id": 9,
-   "press_t": 1797339916.623296,
-   "first_seq": 957,
-   "last_seq": 957,
-   "notes": [
-    "bounce"
-   ],
-   "release_t": 1797339916.636109,
-   "delivered": 0,
-   "sent": 1
-  },
-  {
    "id": 10,
-   "press_t": 1797339916.6471412,
+   "press_t": 1797353807.8237069,
    "first_seq": 958,
-   "last_seq": 958,
-   "notes": [
-    "bounce"
-   ],
-   "release_t": 1797339916.659123,
-   "delivered": 0,
-   "sent": 1
-  },
-  {
-   "id": 11,
-   "press_t": 1797339916.6712499,
-   "first_seq": 960,
    "last_seq": null,
    "notes": [
     "bounce"
    ],
-   "release_t": 1797339916.686197,
+   "release_t": 1797353807.833938,
+   "delivered": 0,
+   "sent": 0
+  },
+  {
+   "id": 11,
+   "press_t": 1797353807.844723,
+   "first_seq": 959,
+   "last_seq": null,
+   "notes": [
+    "bounce"
+   ],
+   "release_t": 1797353807.85619,
    "delivered": 0,
    "sent": 0
   },
   {
    "id": 12,
-   "press_t": 1797339916.700165,
-   "first_seq": 961,
-   "last_seq": 961,
+   "press_t": 1797353807.867535,
+   "first_seq": 960,
+   "last_seq": null,
    "notes": [
     "bounce"
    ],
-   "release_t": 1797339916.71446,
+   "release_t": 1797353807.877753,
    "delivered": 0,
-   "sent": 1
+   "sent": 0
   },
   {
    "id": 13,
-   "press_t": 1797339916.725278,
-   "first_seq": 962,
-   "last_seq": 1011,
+   "press_t": 1797353807.8903391,
+   "first_seq": 961,
+   "last_seq": 1010,
    "notes": [
     "after bounce"
    ],
-   "release_t": 1797339917.731067,
-   "delivered": 43,
+   "release_t": 1797353808.8911638,
+   "delivered": 41,
    "sent": 50
   },
   {
    "id": 14,
-   "press_t": 1797339918.7368588,
-   "first_seq": 1063,
-   "last_seq": 1263,
+   "press_t": 1797353809.8964748,
+   "first_seq": 1062,
+   "last_seq": 1262,
    "notes": [
     "client kill -9 mid-hold"
    ],
    "events": [
     {
      "action": "kill_client",
-     "t_action": 1797339919.738863,
+     "t_action": 1797353810.896849,
      "frames_after": 0
     }
    ],
-   "release_t": 1797339922.7615612,
+   "release_t": 1797353813.933047,
    "delivered": 49,
    "sent": 201
   },
   {
    "id": 15,
-   "press_t": 1797339923.771584,
-   "first_seq": 1314,
+   "press_t": 1797353814.9368389,
+   "first_seq": 1313,
    "last_seq": 1363,
    "notes": [
     "first press after client restart"
    ],
-   "release_t": 1797339924.772824,
+   "release_t": 1797353815.940293,
    "delivered": 48,
-   "sent": 50
+   "sent": 51
   },
   {
    "id": 16,
-   "press_t": 1797339925.781342,
-   "first_seq": 1415,
-   "last_seq": 1540,
+   "press_t": 1797353816.9418602,
+   "first_seq": 1414,
+   "last_seq": 1539,
    "notes": [
     "client reconnect mid-hold"
    ],
    "events": [
     {
      "action": "reconnect",
-     "t_action": 1797339926.7820768,
+     "t_action": 1797353817.94317,
      "frames_after": 0
     }
    ],
-   "release_t": 1797339928.309535,
-   "delivered": 50,
+   "release_t": 1797353819.461872,
+   "delivered": 49,
    "sent": 126
   },
   {
    "id": 17,
-   "press_t": 1797339929.358158,
-   "first_seq": 1587,
-   "last_seq": 1633,
+   "press_t": 1797353820.4669352,
+   "first_seq": 1590,
+   "last_seq": 1629,
    "notes": [
     "first press after reconnect"
    ],
-   "release_t": 1797339930.167155,
+   "release_t": 1797353821.272043,
    "delivered": 38,
-   "sent": 47
+   "sent": 40
   },
   {
    "id": 18,
-   "press_t": 1797339931.690484,
-   "first_seq": 1711,
-   "last_seq": 1835,
+   "press_t": 1797353822.802009,
+   "first_seq": 1707,
+   "last_seq": 1831,
    "notes": [
     "slow client: backlog must be zeroed at release"
    ],
-   "release_t": 1797339934.193332,
+   "release_t": 1797353825.3059971,
    "delivered": 13,
    "sent": 125
   },
   {
    "id": 19,
-   "press_t": 1797339935.722665,
-   "first_seq": 1912,
-   "last_seq": 2113,
+   "press_t": 1797353826.829157,
+   "first_seq": 1908,
+   "last_seq": 2108,
    "notes": [
     "gate kill -9 mid-hold"
    ],
    "events": [
     {
      "action": "kill_gate",
-     "t_action": 1797339936.730998,
+     "t_action": 1797353827.834075,
      "frames_after": 0
     }
    ],
-   "release_t": 1797339939.751034,
+   "release_t": 1797353830.853148,
    "delivered": 49,
-   "sent": 202
+   "sent": 201
   },
   {
    "id": 20,
-   "press_t": 1797339941.2610931,
-   "first_seq": 2189,
-   "last_seq": 2238,
+   "press_t": 1797353832.358262,
+   "first_seq": 2185,
+   "last_seq": 2234,
    "notes": [
     "first press after gate restart"
    ],
-   "release_t": 1797339942.2685308,
+   "release_t": 1797353833.3633249,
    "delivered": 48,
    "sent": 50
   },
   {
    "id": 21,
-   "press_t": 1797339943.278,
-   "first_seq": 2290,
-   "last_seq": 2304,
+   "press_t": 1797353834.370063,
+   "first_seq": 2285,
+   "last_seq": 2299,
    "notes": [],
-   "release_t": 1797339943.585046,
+   "release_t": 1797353834.6751099,
    "delivered": 13,
    "sent": 15
   },
   {
    "id": 22,
-   "press_t": 1797339943.8870132,
-   "first_seq": 2320,
-   "last_seq": 2338,
+   "press_t": 1797353834.9800398,
+   "first_seq": 2316,
+   "last_seq": 2332,
    "notes": [],
-   "release_t": 1797339944.247102,
-   "delivered": 16,
-   "sent": 19
+   "release_t": 1797353835.333623,
+   "delivered": 15,
+   "sent": 17
   },
   {
    "id": 23,
-   "press_t": 1797339944.6030562,
-   "first_seq": 2356,
-   "last_seq": 2375,
+   "press_t": 1797353835.68817,
+   "first_seq": 2351,
+   "last_seq": 2370,
    "notes": [],
-   "release_t": 1797339945.003737,
+   "release_t": 1797353836.093236,
    "delivered": 18,
    "sent": 20
   },
   {
    "id": 24,
-   "press_t": 1797339945.411267,
-   "first_seq": 2397,
-   "last_seq": 2418,
+   "press_t": 1797353836.49407,
+   "first_seq": 2391,
+   "last_seq": 2413,
    "notes": [],
-   "release_t": 1797339945.866286,
-   "delivered": 20,
-   "sent": 22
+   "release_t": 1797353836.949183,
+   "delivered": 21,
+   "sent": 23
   },
   {
    "id": 25,
-   "press_t": 1797339946.171018,
-   "first_seq": 2435,
-   "last_seq": 2459,
+   "press_t": 1797353837.25424,
+   "first_seq": 2430,
+   "last_seq": 2453,
    "notes": [],
-   "release_t": 1797339946.675474,
-   "delivered": 23,
-   "sent": 25
+   "release_t": 1797353837.756345,
+   "delivered": 22,
+   "sent": 24
   },
   {
    "id": 26,
-   "press_t": 1797339947.026579,
-   "first_seq": 2477,
-   "last_seq": 2492,
+   "press_t": 1797353838.110712,
+   "first_seq": 2472,
+   "last_seq": 2486,
    "notes": [],
-   "release_t": 1797339947.331048,
-   "delivered": 14,
-   "sent": 16
+   "release_t": 1797353838.414123,
+   "delivered": 12,
+   "sent": 15
   },
   {
    "id": 27,
-   "press_t": 1797339947.731446,
-   "first_seq": 2513,
-   "last_seq": 2529,
+   "press_t": 1797353838.816104,
+   "first_seq": 2507,
+   "last_seq": 2524,
    "notes": [],
-   "release_t": 1797339948.086853,
-   "delivered": 15,
-   "sent": 17
+   "release_t": 1797353839.1677551,
+   "delivered": 16,
+   "sent": 18
   },
   {
    "id": 28,
-   "press_t": 1797339948.3905091,
-   "first_seq": 2546,
-   "last_seq": 2565,
+   "press_t": 1797353839.4728131,
+   "first_seq": 2540,
+   "last_seq": 2559,
    "notes": [],
-   "release_t": 1797339948.798502,
-   "delivered": 19,
+   "release_t": 1797353839.8729448,
+   "delivered": 18,
    "sent": 20
   },
   {
    "id": 29,
-   "press_t": 1797339949.149025,
-   "first_seq": 2583,
-   "last_seq": 2605,
+   "press_t": 1797353840.227148,
+   "first_seq": 2578,
+   "last_seq": 2600,
    "notes": [],
-   "release_t": 1797339949.60512,
-   "delivered": 20,
+   "release_t": 1797353840.682059,
+   "delivered": 21,
    "sent": 23
   },
   {
    "id": 30,
-   "press_t": 1797339950.0150669,
-   "first_seq": 2627,
-   "last_seq": 2651,
+   "press_t": 1797353841.0870988,
+   "first_seq": 2621,
+   "last_seq": 2645,
    "notes": [],
-   "release_t": 1797339950.522712,
+   "release_t": 1797353841.592152,
    "delivered": 23,
    "sent": 25
   },
   {
    "id": 31,
-   "press_t": 1797339950.8304262,
-   "first_seq": 2667,
-   "last_seq": 2682,
+   "press_t": 1797353841.896791,
+   "first_seq": 2661,
+   "last_seq": 2676,
    "notes": [],
-   "release_t": 1797339951.136234,
+   "release_t": 1797353842.199139,
    "delivered": 13,
    "sent": 16
   },
   {
    "id": 32,
-   "press_t": 1797339951.4890418,
-   "first_seq": 2700,
-   "last_seq": 2718,
+   "press_t": 1797353842.554208,
+   "first_seq": 2694,
+   "last_seq": 2711,
    "notes": [],
-   "release_t": 1797339951.849302,
+   "release_t": 1797353842.906034,
    "delivered": 16,
-   "sent": 19
+   "sent": 18
   },
   {
    "id": 33,
-   "press_t": 1797339952.251945,
-   "first_seq": 2739,
-   "last_seq": 2758,
+   "press_t": 1797353843.3099241,
+   "first_seq": 2732,
+   "last_seq": 2751,
    "notes": [],
-   "release_t": 1797339952.6534479,
+   "release_t": 1797353843.7127628,
    "delivered": 18,
    "sent": 20
   },
   {
    "id": 34,
-   "press_t": 1797339952.9635148,
-   "first_seq": 2774,
-   "last_seq": 2796,
+   "press_t": 1797353844.014543,
+   "first_seq": 2767,
+   "last_seq": 2789,
    "notes": [],
-   "release_t": 1797339953.416851,
+   "release_t": 1797353844.4696598,
    "delivered": 21,
    "sent": 23
   },
   {
    "id": 35,
-   "press_t": 1797339953.772317,
-   "first_seq": 2815,
-   "last_seq": 2839,
+   "press_t": 1797353844.824212,
+   "first_seq": 2808,
+   "last_seq": 2832,
    "notes": [],
-   "release_t": 1797339954.278476,
-   "delivered": 24,
+   "release_t": 1797353845.327878,
+   "delivered": 23,
    "sent": 25
   },
   {
    "id": 36,
-   "press_t": 1797339954.6873028,
-   "first_seq": 2861,
-   "last_seq": 2875,
+   "press_t": 1797353845.729076,
+   "first_seq": 2853,
+   "last_seq": 2867,
    "notes": [],
-   "release_t": 1797339954.995061,
-   "delivered": 14,
+   "release_t": 1797353846.0335329,
+   "delivered": 13,
    "sent": 15
   },
   {
    "id": 37,
-   "press_t": 1797339955.305392,
-   "first_seq": 2891,
-   "last_seq": 2908,
+   "press_t": 1797353846.335131,
+   "first_seq": 2884,
+   "last_seq": 2900,
    "notes": [],
-   "release_t": 1797339955.664104,
-   "delivered": 16,
-   "sent": 18
+   "release_t": 1797353846.688221,
+   "delivered": 15,
+   "sent": 17
   },
   {
    "id": 38,
-   "press_t": 1797339956.014883,
-   "first_seq": 2927,
-   "last_seq": 2946,
+   "press_t": 1797353847.039702,
+   "first_seq": 2919,
+   "last_seq": 2938,
    "notes": [],
-   "release_t": 1797339956.424937,
+   "release_t": 1797353847.440879,
    "delivered": 18,
    "sent": 20
   },
   {
    "id": 39,
-   "press_t": 1797339956.83049,
-   "first_seq": 2968,
-   "last_seq": 2989,
+   "press_t": 1797353847.8422441,
+   "first_seq": 2959,
+   "last_seq": 2980,
    "notes": [],
-   "release_t": 1797339957.282157,
-   "delivered": 21,
+   "release_t": 1797353848.295829,
+   "delivered": 20,
    "sent": 22
   },
   {
    "id": 40,
-   "press_t": 1797339957.5830169,
-   "first_seq": 3005,
-   "last_seq": 3030,
+   "press_t": 1797353848.597014,
+   "first_seq": 2997,
+   "last_seq": 3021,
    "notes": [],
-   "release_t": 1797339958.0930612,
-   "delivered": 24,
-   "sent": 26
+   "release_t": 1797353849.099318,
+   "delivered": 23,
+   "sent": 25
   },
   {
    "id": 41,
-   "press_t": 1797339958.446058,
-   "first_seq": 3048,
-   "last_seq": 3078,
+   "press_t": 1797353849.453311,
+   "first_seq": 3039,
+   "last_seq": 3069,
    "notes": [
     "double press: first squeeze"
    ],
-   "release_t": 1797339959.049458,
+   "release_t": 1797353850.058364,
    "delivered": 29,
    "sent": 31
   },
   {
    "id": 42,
-   "press_t": 1797339959.055886,
-   "first_seq": 3079,
-   "last_seq": 3108,
+   "press_t": 1797353850.0646589,
+   "first_seq": 3070,
+   "last_seq": 3099,
    "notes": [
     "double press: second squeeze"
    ],
-   "release_t": 1797339959.662315,
+   "release_t": 1797353850.669704,
    "delivered": 27,
    "sent": 30
   },
   {
    "id": 43,
-   "press_t": 1797339960.1688251,
-   "first_seq": 3135,
-   "last_seq": 3164,
+   "press_t": 1797353851.174061,
+   "first_seq": 3125,
+   "last_seq": 3154,
    "notes": [
     "double press: first squeeze"
    ],
-   "release_t": 1797339960.771206,
-   "delivered": 29,
+   "release_t": 1797353851.777025,
+   "delivered": 27,
    "sent": 30
   },
   {
    "id": 44,
-   "press_t": 1797339960.777942,
-   "first_seq": 3165,
-   "last_seq": 3194,
+   "press_t": 1797353851.783344,
+   "first_seq": 3156,
+   "last_seq": 3185,
    "notes": [
     "double press: second squeeze"
    ],
-   "release_t": 1797339961.3804219,
+   "release_t": 1797353852.384492,
    "delivered": 27,
    "sent": 30
   },
   {
    "id": 45,
-   "press_t": 1797339961.882524,
-   "first_seq": 3220,
-   "last_seq": 3249,
+   "press_t": 1797353852.8878999,
+   "first_seq": 3211,
+   "last_seq": 3240,
    "notes": [
     "double press: first squeeze"
    ],
-   "release_t": 1797339962.482784,
+   "release_t": 1797353853.492049,
    "delivered": 28,
    "sent": 30
   },
   {
    "id": 46,
-   "press_t": 1797339962.48897,
-   "first_seq": 3250,
-   "last_seq": 3280,
+   "press_t": 1797353853.4983559,
+   "first_seq": 3242,
+   "last_seq": 3271,
    "notes": [
     "double press: second squeeze"
    ],
-   "release_t": 1797339963.0965812,
-   "delivered": 28,
-   "sent": 31
+   "release_t": 1797353854.102999,
+   "delivered": 27,
+   "sent": 30
   },
   {
    "id": 47,
-   "press_t": 1797339963.6025898,
-   "first_seq": 3306,
-   "last_seq": 3335,
+   "press_t": 1797353854.6080608,
+   "first_seq": 3297,
+   "last_seq": 3326,
    "notes": [
     "double press: first squeeze"
    ],
-   "release_t": 1797339964.203818,
+   "release_t": 1797353855.2103229,
    "delivered": 28,
    "sent": 30
   },
   {
    "id": 48,
-   "press_t": 1797339964.209236,
-   "first_seq": 3336,
-   "last_seq": 3365,
+   "press_t": 1797353855.21663,
+   "first_seq": 3328,
+   "last_seq": 3357,
    "notes": [
     "double press: second squeeze"
    ],
-   "release_t": 1797339964.8110678,
+   "release_t": 1797353855.817149,
    "delivered": 27,
    "sent": 30
   },
   {
    "id": 49,
-   "press_t": 1797339965.3119419,
-   "first_seq": 3392,
-   "last_seq": 3421,
+   "press_t": 1797353856.318069,
+   "first_seq": 3383,
+   "last_seq": 3412,
    "notes": [
     "double press: first squeeze"
    ],
-   "release_t": 1797339965.9131572,
+   "release_t": 1797353856.919832,
    "delivered": 28,
    "sent": 30
   },
   {
    "id": 50,
-   "press_t": 1797339965.919177,
-   "first_seq": 3422,
-   "last_seq": 3451,
+   "press_t": 1797353856.9260569,
+   "first_seq": 3413,
+   "last_seq": 3442,
    "notes": [
     "double press: second squeeze"
    ],
-   "release_t": 1797339966.525456,
-   "delivered": 28,
+   "release_t": 1797353857.528078,
+   "delivered": 27,
    "sent": 30
   },
   {
    "id": 51,
-   "press_t": 1797339967.030918,
-   "first_seq": 3477,
-   "last_seq": 3478,
+   "press_t": 1797353858.032342,
+   "first_seq": 3468,
+   "last_seq": 3468,
    "notes": [
     "tap shorter than debounce"
    ],
-   "release_t": 1797339967.0534499,
+   "release_t": 1797353858.051164,
    "delivered": 0,
-   "sent": 2
+   "sent": 1
   },
   {
    "id": 52,
-   "press_t": 1797339967.4625568,
-   "first_seq": 3499,
-   "last_seq": 3499,
+   "press_t": 1797353858.454091,
+   "first_seq": 3489,
+   "last_seq": 3489,
    "notes": [
     "tap shorter than debounce"
    ],
-   "release_t": 1797339967.481011,
+   "release_t": 1797353858.472141,
    "delivered": 0,
    "sent": 1
   },
   {
    "id": 53,
-   "press_t": 1797339967.884917,
-   "first_seq": 3520,
-   "last_seq": 3520,
+   "press_t": 1797353858.8772,
+   "first_seq": 3511,
+   "last_seq": 3511,
    "notes": [
     "tap shorter than debounce"
    ],
-   "release_t": 1797339967.907514,
+   "release_t": 1797353858.894546,
    "delivered": 0,
    "sent": 1
   },
   {
    "id": 54,
-   "press_t": 1797339968.3090189,
-   "first_seq": 3541,
-   "last_seq": 3542,
+   "press_t": 1797353859.2978811,
+   "first_seq": 3532,
+   "last_seq": null,
    "notes": [
     "tap shorter than debounce"
    ],
-   "release_t": 1797339968.330606,
+   "release_t": 1797353859.3148139,
    "delivered": 0,
-   "sent": 2
+   "sent": 0
   },
   {
    "id": 55,
-   "press_t": 1797339968.731088,
-   "first_seq": 3563,
-   "last_seq": 3563,
+   "press_t": 1797353859.714997,
+   "first_seq": 3552,
+   "last_seq": 3552,
    "notes": [
     "tap shorter than debounce"
    ],
-   "release_t": 1797339968.749491,
+   "release_t": 1797353859.731651,
    "delivered": 0,
    "sent": 1
   },
   {
    "id": 56,
-   "press_t": 1797339971.3874009,
-   "first_seq": 3695,
-   "last_seq": 3745,
+   "press_t": 1797353862.372101,
+   "first_seq": 3685,
+   "last_seq": 3734,
    "notes": [
     "after hostile battery"
    ],
-   "release_t": 1797339972.3961978,
-   "delivered": 49,
-   "sent": 51
+   "release_t": 1797353863.373924,
+   "delivered": 48,
+   "sent": 50
   }
  ],
  "attacks": [

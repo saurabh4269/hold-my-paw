@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Holdwell host test rig.
+"""Hold My Paw host test rig.
 
 Plays the child's hand and the microphone: it streams a watermarked 440 Hz test signal to the
 QEMU guest's board driver (50 frames/s, one ordered serial wire) and inserts paw press/release

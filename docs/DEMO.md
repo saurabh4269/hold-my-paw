@@ -1,10 +1,10 @@
-# Holdwell demo film: beat script and shot list
+# Hold My Paw demo film: beat script and shot list
 
 The story comes from `docs/story-brief.md`, written with the story-first method: a person in a
 moment, why today's options fail them, one insight, real proof, one example seen through to its
 payoff, and the person at the end. Production follows the `hackathon-demo-video` skill.
 
-Target length: 100 to 120 s. Hackathon rule: a public YouTube video under 3:00 that shows Holdwell
+Target length: 100 to 120 s. Hackathon rule: a public YouTube video under 3:00 that shows Hold My Paw
 working **on its intended device** (the Pi 5 in the plush). Every hardware shot (H) needs the Pi
 session from HARDWARE-BRINGUP.md steps 7 and 8. The screen shots marked "now" can be captured today
 from QEMU runs.
@@ -15,11 +15,11 @@ from QEMU runs.
 |---|---|---|---|---|---|
 | 1 | 0 to 12 s | The moment | "She fell asleep talking to it again. And I always wonder: is it still listening?" | H1: dim bedroom, the plush on the pillow next to a small sleeping hand, the paw dark. Slow push-in. | Music box, very soft. Room tone. |
 | 2 | 12 to 24 s | Why the options fail | "Its app says the mic is off. But the app is the same thing that's listening. Last year one of these bears was pulled from sale for what it told children." | H2: a phone with a generic "mic off" toggle next to the toy (prop app, no brand). Then a cut to the toy's back seam. | Music thins out. |
-| 3 | 24 to 34 s | The insight | "So we didn't ask the AI to promise. We took the microphone away from it. Holdwell can only hear you while you hold its paw." | H3: macro of a hand closing on the paw; the LED inside glows warm through the fur. | The click of the paw switch, then the bear's greeting phrase. |
+| 3 | 24 to 34 s | The insight | "So we didn't ask the AI to promise. We took the microphone away from it. Hold My Paw can only hear you while you hold its paw." | H3: macro of a hand closing on the paw; the LED inside glows warm through the fur. | The click of the paw switch, then the bear's greeting phrase. |
 | 4 | 34 to 58 s | The example | (mostly no narration) Child: "I drew a dragon, and it was purple, and..." Bear: "Wow, what a fun story!" The child lets go mid-word: "...and then it fl-". Child keeps talking with the paw down. | H4: a single wide shot of the paw LED, the parent's phone ("Listening (paw held)" turns to "Mic is off") and the laptop "cloud" counter. The counter climbs while the paw is held, stops on release, and stays still while the child keeps talking. | Live audio: the child, the bear's approved phrase, the paw click. |
 | 5 | 58 to 84 s | The twist | "But what if the AI itself goes wrong? We broke it on purpose." (pause) "We killed it mid-sentence. It came back hearing nothing until the next squeeze. Then we turned it against the toy. On QNX, a tiny gatekeeper owns the microphone, and the AI isn't even allowed to touch it." | H5: the laptop terminal: `slay -9 toyai` while the paw is held, the counter frozen, then a new squeeze and the counter moves again. H6: the attack battery scrolling: 23 lines, `REFUSED` each, and the last line `HOSTILE refused 23/23 breaches 0`. Counter in the corner: "sent with the paw released: 0". | Music drops to near silence. Keyboard. One soft low tone on the final line. |
 | 6 | 84 to 104 s | Payoff | "At night I just look at this." | H7: the parent's phone: "Mic is off", today's timeline of small pills, each one a squeeze, and "0 sounds sent with the paw down". The thumb scrolls once. | Music returns warmer. |
-| 7 | 104 to 115 s | Close | "It can only hear you while you hold its paw." | H8: the phone face down, the lamp clicks off, the paw dark on the pillow. Title: **Holdwell**, and under it "on QNX". | Lamp click. Last note. |
+| 7 | 104 to 115 s | Close | "It can only hear you while you hold its paw." | H8: the phone face down, the lamp clicks off, the paw dark on the pillow. Title: **Hold My Paw**, and under it "on QNX". | Lamp click. Last note. |
 
 The twist stays hidden until beat 5. Nothing before it (title, thumbnail, first lines) may say that the
 AI is treated as the adversary. The upload title should be about the parent's question, for example

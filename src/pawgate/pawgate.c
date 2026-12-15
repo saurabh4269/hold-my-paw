@@ -1,5 +1,5 @@
 /*
- * pawgate: the trusted microphone gate of Holdwell.
+ * pawgate: the trusted microphone gate of Hold My Paw.
  *
  * pawgate is the only process the security policy lets open the microphone (/dev/mic0), the paw
  * switch (/dev/paw) and the capture LED (/dev/led). It serves /dev/pawmic to ONE client (the toy's

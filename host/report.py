@@ -85,7 +85,7 @@ def write(run, summary, truth, sink, board):
     phase_list = ''.join(f'<li>{p["t"] - t0:.0f}s: {html.escape(p["name"])}</li>' for p in phases)
     stats = ''.join(f'<tr><td>{html.escape(k)}</td><td>{v}</td></tr>' for k, v in summary.get('gate_stats', {}).items())
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Holdwell run report</title><style>
+<title>Hold My Paw run report</title><style>
 :root{{--bg:#fbfaf7;--fg:#1d1b18;--mut:#6b665e;--line:#e3dfd6;--paw:#c9822b;--led:#d9b400;--mic:#3d7bd9;--up:#2e8b57;--leak:#d22;--ok:#2e7d32;--bad:#c62828}}
 @media (prefers-color-scheme:dark){{:root:not([data-theme=light]){{--bg:#16150f;--fg:#ece8df;--mut:#a39d91;--line:#35322b;--ok:#66bb6a;--bad:#ef5350}}}}
 :root[data-theme=dark]{{--bg:#16150f;--fg:#ece8df;--mut:#a39d91;--line:#35322b;--ok:#66bb6a;--bad:#ef5350}}
@@ -97,7 +97,7 @@ h1{{font-size:22px;margin:0 0 4px}} .sub{{color:var(--mut);margin:0 0 16px}}
 table{{border-collapse:collapse;margin:8px 0 20px;width:100%}} td{{border-bottom:1px solid var(--line);padding:4px 8px;vertical-align:top}}
 .ok{{color:var(--ok);font-weight:600}} .bad{{color:var(--bad);font-weight:600}} .verdict{{font-size:18px;font-weight:700}}
 </style></head><body>
-<h1>Holdwell: when could the toy hear?</h1>
+<h1>Hold My Paw: when could the toy hear?</h1>
 <p class="sub">Mode <b>{html.escape(summary["mode"])}</b> · verdict <span class="verdict {"ok" if summary["pass"] else "bad"}">{"PASS" if summary["pass"] else "FAIL"}</span> ·
 paw from the rig, LED and mic from the board's own events, uploads from the independent sink. Red ticks would be audio uploaded while the paw was released.</p>
 <div class="scroll">{"".join(svg)}</div>

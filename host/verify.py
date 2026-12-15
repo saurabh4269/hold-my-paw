@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Holdwell verifier: joins three independent records of one run and checks the boundary.
+"""Hold My Paw verifier: joins three independent records of one run and checks the boundary.
 
   truth.jsonl   written by the rig (the child's hand + the mic): which frame seqs were sent while held
   sink.jsonl    written by the sink (the cloud): which frame seqs the toy actually uploaded

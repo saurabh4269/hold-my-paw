@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Holdwell's approved phrase set: build/phrases/NN.pcm (8 kHz s16le mono) + manifest.json.
+"""Build Hold My Paw's approved phrase set: build/phrases/NN.pcm (8 kHz s16le mono) + manifest.json.
 
 If host/phrases/NN.wav exists (e.g. recorded or TTS, 8 kHz mono 16-bit) it is used; otherwise a
 distinct little chime is synthesised so every phrase has a unique, checkable fingerprint.

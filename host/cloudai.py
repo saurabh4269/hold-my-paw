@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Holdwell's optional cloud brain: speech to text, then pick ONE approved phrase id.
+"""Hold My Paw's optional cloud brain: speech to text, then pick ONE approved phrase id.
 
 This runs on the host, outside the toy. It never widens what the toy can say: it only returns a
 phrase id, and on the toy nanny plays nothing but the approved local phrases (an unknown id is

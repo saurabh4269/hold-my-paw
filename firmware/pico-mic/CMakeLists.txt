@@ -1,4 +1,4 @@
-# Holdwell plan-B microphone module: Raspberry Pi Pico + analog electret mic (MAX9814) -> USB CDC-ACM.
+# Hold My Paw plan-B microphone module: Raspberry Pi Pico + analog electret mic (MAX9814) -> USB CDC-ACM.
 # Build: export PICO_SDK_PATH=/path/to/pico-sdk; cmake -B build && cmake --build build  -> build/holdwell_mic.uf2
 cmake_minimum_required(VERSION 3.13)
 include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)

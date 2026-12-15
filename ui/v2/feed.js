@@ -1,4 +1,4 @@
-// The Holdwell feed client. Reads the same JSON the original parent view and toy mock read
+// The Hold My Paw feed client. Reads the same JSON the original parent view and toy mock read
 // (host/parentd.py's /state and /toystate), plus /results (the run's own summary.json counts).
 // ?at=SECONDS freezes the feed at that point of the run (screenshots, re-shoots).
 const Q = new URLSearchParams(location.search);

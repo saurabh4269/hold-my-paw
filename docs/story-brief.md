@@ -1,6 +1,6 @@
-# Story brief: Holdwell
+# Story brief: Hold My Paw
 
-Holdwell is a plush toy with an AI voice, running on QNX OS 8.0. Its microphone opens only while a child
+Hold My Paw is a plush toy with an AI voice, running on QNX OS 8.0. Its microphone opens only while a child
 holds its paw. A small trusted gate (`pawgate`) owns the mic and drives the paw LED. Under the
 security policy, the AI process can't reach the mic. It gets audio from the gate only while the paw
 is held, and it can only speak by asking `nanny` to play a phrase from an approved set. Checked
@@ -39,7 +39,7 @@ against README.md and DESIGN.md (rules R1 to R7). We don't claim anything about 
 6. **How does the person end?** Night. The parent opens the app: today's listening windows are
    small pills, each one a squeeze, and "0 sounds sent with the paw down". They put the phone face
    down and switch off the light. The paw on the pillow is dark. Closing line: *"It can only hear you
-   while you hold its paw."* Then the name: **Holdwell**, on QNX.
+   while you hold its paw."* Then the name: **Hold My Paw**, on QNX.
 
 ## Choices
 

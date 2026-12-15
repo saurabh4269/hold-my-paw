@@ -1,10 +1,10 @@
 #!/bin/sh
-# Start Holdwell on a Raspberry Pi 5 running the QNX 8.0 Quick Start Target Image. Run as root.
+# Start Hold My Paw on a Raspberry Pi 5 running the QNX 8.0 Quick Start Target Image. Run as root.
 #   SINK=<laptop-ip>:5582 MIC=pico|sndmic ./holdwell-up.sh open|learn|enforce|stop
 #   open     : no security policy (control; same as the QEMU "open" boot)
 #   learn    : like enforce, but no policy is pushed (run under secpolgenerate to learn rules)
 #   enforce  : push pi-secpol.bin, restart rpi_gpio and devc-serusb with their own types, start
-#              every Holdwell service with its type and uid (same as the QEMU "enforce" boot)
+#              every Hold My Paw service with its type and uid (same as the QEMU "enforce" boot)
 # Wiring: paw button GPIO20 (pin 38) to GND; LED GPIO16 (pin 36) via 330 ohm to GND.
 set -u
 H=${H:-/data/holdwell}
@@ -44,7 +44,7 @@ if [ "$MODE" = enforce ] || [ "$MODE" = learn ]; then
     T() { echo "on -T $1 -u $2"; }
     if [ "$MODE" = learn ]; then
         # secpolgenerate must already be running (HARDWARE-BRINGUP step 8b); no policy is pushed and
-        # Holdwell's device files get group/other access because no mount_point rule sets them yet.
+        # Hold My Paw's device files get group/other access because no mount_point rule sets them yet.
         export HOLDWELL_LEARN=1
     else
         secpolpush "$H/pi-secpol.bin" || { echo "secpolpush failed"; exit 3; }
@@ -82,4 +82,4 @@ if [ -e /dev/spk0 ]; then $(T nanny_t 1002:1002) ./nanny -d "$H/phrases" </dev/n
 respawn toyai $(T toyai_t 1003:1003) ./toyai -o "tcp:$SINK"
 sleep 1
 pidin -f a_n | grep -E 'boardsim|pawgate|nanny|toyai|sndmic|rpi_gpio|serusb'
-echo "Holdwell up ($MODE, mic=$MIC, sink=$SINK). Press the paw and talk. Logs: $H/logs/"
+echo "Hold My Paw up ($MODE, mic=$MIC, sink=$SINK). Press the paw and talk. Logs: $H/logs/"

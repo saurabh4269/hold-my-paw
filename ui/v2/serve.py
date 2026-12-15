@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Holdwell UI v2 server: the same feed as host/parentd.py, with the v2 pages.
+"""Hold My Paw UI v2 server: the same feed as host/parentd.py, with the v2 pages.
 
 It imports host/parentd.py and serves its exact /state and /toystate JSON (built from the board's
 event log, the rig's ground truth and the sink), plus /results: the attack-battery and check counts
@@ -46,6 +46,47 @@ def results(run: Path):
     return out
 
 
+def attacks(run: Path, upto=None):
+    """The attack battery as it plays out: the run's own per-attack verdicts (summary.json, parsed
+    by the verifier from the console's ATTACK lines) revealed one by one across the rig's 'hostile
+    battery' phase (truth.jsonl), up to the next paw press. The verdicts and counts are the run's;
+    the even pacing is only for display (the console log has no per-attack times)."""
+    try:
+        att = json.loads((run / 'summary.json').read_text()).get('attacks', [])
+    except (OSError, ValueError):
+        return {}
+    truth = parentd.jl(run / 'truth.jsonl')
+    start = next((r['t'] for r in truth if r.get('ev') == 'phase' and r.get('name') == 'hostile battery'), None)
+    if start is None or not att:
+        return {'started': False}
+    end = next((r['t'] for r in truth if r['t'] > start and r.get('ev') in ('press', 'phase', 'end')), start + 1)
+    phase_end = next((r['t'] for r in truth if r['t'] > start and r.get('ev') in ('phase', 'end')), end)
+    types = [r.get('as_type') for r in truth if r.get('ev') == 'hostile']
+    runs, cur = [], None
+    for x in att:                      # attack numbers restart at 1 for each battery run
+        if cur is None or x['n'] == 1:
+            cur = {'as_type': types[len(runs)] if len(runs) < len(types) else None, 'list': []}
+            runs.append(cur)
+        cur['list'].append(x)
+    u = float('inf') if upto is None else upto
+    if u < start:
+        return {'started': False}
+    total = len(att)
+    shown = total if u >= end else int(total * (u - start) / (end - start))
+    out, last, k = [], None, shown
+    for r in runs:
+        seen = r['list'][:max(0, min(k, len(r['list'])))]
+        k -= len(seen)
+        out.append({'as_type': r['as_type'], 'total': len(r['list']), 'tried': len(seen),
+                    'blocked': sum(1 for x in seen if x['verdict'] == 'REFUSED'),
+                    'got_through': sum(1 for x in seen if x['verdict'] == 'BREACH'),
+                    'skipped': sum(1 for x in seen if x['verdict'] == 'SKIPPED')})
+        if seen:
+            last = {'as_type': r['as_type'], 'n': seen[-1]['n'], 'name': seen[-1]['name'], 'verdict': seen[-1]['verdict']}
+    return {'started': True, 'active': u < phase_end, 'counting': shown < total, 'total': total,
+            'tried': shown, 'got_through': sum(r['got_through'] for r in out), 'runs': out, 'last': last}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('run')
@@ -75,6 +116,8 @@ def main():
                     body, ctype = json.dumps(parentd.state(run, upto(q))).encode(), 'application/json'
                 elif u.path == '/toystate':
                     body, ctype = json.dumps(parentd.toy_state(run, upto(q))).encode(), 'application/json'
+                elif u.path == '/attacks':
+                    body, ctype = json.dumps(attacks(run, upto(q))).encode(), 'application/json'
                 elif u.path == '/results':
                     body, ctype = json.dumps(results(run)).encode(), 'application/json'
                 else:
@@ -95,7 +138,7 @@ def main():
             self.end_headers()
             self.wfile.write(body)
 
-    print(f'Holdwell v2: http://{a.host}:{a.port}/film.html  /toy.html  /parent.html   (run {run}'
+    print(f'Hold My Paw v2: http://{a.host}:{a.port}/film.html  /toy.html  /parent.html   (run {run}'
           + (', replay' if a.replay else '') + ')')
     ThreadingHTTPServer((a.host, a.port), H).serve_forever()
 

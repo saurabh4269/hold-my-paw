@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Holdwell parent view server: serves host/parent.html and /state for one run directory.
+"""Hold My Paw parent view server: serves host/parent.html and /state for one run directory.
 
 The state comes from the board's own event stream (LED and mic lines in board.jsonl), i.e. the
 toy's hardware side, never from the AI client. "released_frames_uploaded" is the sink's count of

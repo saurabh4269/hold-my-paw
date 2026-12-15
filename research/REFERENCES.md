@@ -1,6 +1,6 @@
 # References (QNX OS 8.0 documentation we relied on)
 
-We read these pages while building Holdwell. They are QNX's documentation; we link to them rather
+We read these pages while building Hold My Paw. They are QNX's documentation; we link to them rather
 than copy them.
 
 - Security policy language (types, abilities, `allow_attach`, `mount_point`, custom classes):

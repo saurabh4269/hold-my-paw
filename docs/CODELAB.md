@@ -5,7 +5,7 @@ an untrusted app only while a physical button is held. Then you lock it down wit
 policy (secpol)**, so that the untrusted app can't get around it. Finally you prove the boundary
 from the outside, without trusting anything the device says about itself.
 
-The example is Holdwell, a plush toy with an AI voice whose mic opens only while a child squeezes
+The example is Hold My Paw, a plush toy with an AI voice whose mic opens only while a child squeezes
 its paw. Everything runs in QEMU. No hardware is needed.
 
 > **What is real and what is simulated.** QNX OS 8.0, the resource managers, the security policy
@@ -30,7 +30,7 @@ its paw. Everything runs in QEMU. No hardware is needed.
 - Python 3;
 - this repository.
 
-Time: about an hour reading, plus a few two-minute QEMU runs.
+Time: about an hour reading, plus a few short QEMU runs.
 
 ---
 
@@ -216,7 +216,7 @@ attacks run while learning:
 
 ```sh
 python3 qemu/mkimage.py generate      # boots with: secpolgenerate -u -t 100, LD_PRELOAD=secpol-preload.so
-python3 host/rig.py --mode generate   # the normal scenario only; prints /dev/secpolgenerate/policy
+python3 host/rig.py --mode generate   # the normal scenario only; the learned policy is in runs/generate-*/console.log
 ```
 The preload library is what lets the learner see your custom `pawmic` and `nanny` checks.
 
@@ -238,7 +238,7 @@ The image builder does all of this: `python3 qemu/mkimage.py enforce`.
 
 ## Step 9: prove it from outside
 
-A boundary tested by its own logs isn't tested. Holdwell's proof has four parts.
+A boundary tested by its own logs isn't tested. Hold My Paw's proof has four parts.
 
 1. **Ground truth by ordering, not clocks.** The rig sends the paw edges and the microphone frames
    down the same serial wire. Each 20 ms frame carries a sequence-number watermark, so the rig knows
@@ -248,8 +248,8 @@ A boundary tested by its own logs isn't tested. Holdwell's proof has four parts.
    *frames sent while the paw was released that reached the cloud* must be 0.
 3. **A mutation control.** Build a gate that ignores releases (`-DHOLDWELL_LEAKY`) and check that
    the same verifier fails. Ours reports `MUTATION DETECTED by C1, C5` (1424 leaked frames in the latest suite run).
-   `tests/test_verify.py` also plants seven faults in fake runs (for C1, C3, C4, C5, C6 and two for
-   C9) and checks that a clean fake run passes.
+   `tests/test_verify.py` also plants seven faults in a synthetic run (for C1, C3, C4, C5, C6 and two
+   for C9) and four into the real fault-injection runs (Step 10), and checks that the clean runs pass.
 4. **An attack battery that can actually succeed.** `src/hostile/hostile.c` runs 23 attacks:
    - open the raw mic;
    - write the LED;
@@ -264,6 +264,38 @@ A boundary tested by its own logs isn't tested. Holdwell's proof has four parts.
    17 of 23 breach). Then run it with the policy, once as the AI's type and once as `stranger_t`
    (ours: 23/23 refused, twice). An attack that can't find its target reports `SKIPPED`, and a skip
    fails the check. Never count "couldn't find it" as "refused".
+
+## Step 10: fail closed when the hardware or the policy goes missing
+
+A boundary also has to hold when parts of the system fail. Hold My Paw injects three failures:
+
+- **The mic disappears mid-hold.** The gate's read fails, so the session ends: the mic closes, then
+  the LED goes off. The gate does not reopen the mic when it comes back while the paw is still held;
+  only a new press starts a session.
+- **The paw light can't turn on.** `led_set(1)` comes before the mic opens, and it exits if the write
+  fails, so no mic is opened without the light:
+  ```c
+  if (write(led_fd, on ? "1" : "0", 1) != 1) { logf_("LED write failed ..."); _exit(4); }
+  ```
+- **The policy file is missing at boot.** Without a policy, libsecpol's permission checks fall back
+  to "root may", so a gate started by root would still serve. With `-S <policy file>`, the gate
+  checks first that the policy opens and that it is running as the type that policy gives it, and
+  otherwise never attaches `/dev/pawmic`:
+  ```c
+  secpol_file_t *pf = secpol_open(policy_file, SECPOL_USE_AS_DEFAULT);
+  uint32_t want = pf ? secpol_get_type_id(pf, "pawgate_t") : SECPOL_INVALID_TYPE;
+  if (!pf || want == SECPOL_INVALID_TYPE || secpol_type_id() != want) { /* FAIL-CLOSED: never serve */ }
+  ```
+
+The rig injects the first two with command bytes on the same ordered board wire as the audio (`X`/`x`,
+`L`/`l`), and boots an image without `secpol.bin` for the third:
+
+```sh
+python3 host/rig.py --mode enforce --scenario faults
+python3 qemu/mkimage.py enforce --no-policy-file
+python3 host/rig.py --mode enforce --scenario nopolicy --image qemu-enforce-nopolicy
+```
+Verifier check C10 passes or fails each of them.
 
 > Try it: `tests/run_all.sh`. It does a clean build for x86_64 and aarch64le, runs the self-tests
 > and six QEMU runs (open, enforce, leaky, Pi layout, fault injection, policy file missing), and writes `runs/RESULTS.md`.
@@ -284,6 +316,10 @@ A boundary tested by its own logs isn't tested. Holdwell's proof has four parts.
 - **A make rule that lists only the program name** won't rebuild when a source file changes. One
   explicit rule per program and source list fixed a run where the image didn't contain the fix we
   were testing.
+- **Commands on a data stream need a sync rule.** At boot the board driver starts reading the wire
+  in the middle of an audio frame, so a byte inside a frame looked like a "mic lost" command and
+  faked a fault before the test started. The board now honours commands only after 10 frames in a
+  row with a valid watermark.
 - **Learning mode with strict file modes fails.** With no policy loaded, our own restrictive
   `mount_point` modes don't exist yet. During the learning boot only, widen the device modes
   (`HOLDWELL_LEARN=1`).

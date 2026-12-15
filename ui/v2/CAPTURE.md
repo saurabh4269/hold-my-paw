@@ -1,6 +1,6 @@
-# Holdwell UI v2: how to film it
+# Hold My Paw UI v2: how to film it
 
-Everything renders from the committed enforced QEMU run (`runs/suite-enforce`, SUITE PASS at `8d5c3d3`)
+Everything renders from the committed enforced QEMU run (`runs/suite-enforce`, SUITE PASS at `2f6112a`)
 through the same feed the original parent view and toy mock use (`host/parentd.py`'s `state()` and
 `toy_state()`), plus `/results` (counts parsed from that run's `summary.json`). Run from the repo root.
 
@@ -36,9 +36,10 @@ ui/v2/shoot.sh film.html 10.9  ui/v2/screenshots/film-03-let-go-bear-replies.png
 ui/v2/shoot.sh film.html 23.5  ui/v2/screenshots/film-04-ai-app-killed-paw-held.png  # AI app killed: hand on paw, light off
 ui/v2/shoot.sh film.html 40.5  ui/v2/screenshots/film-05-gate-killed-paw-held.png  # mic gate killed: hand on paw, light off
 ui/v2/shoot.sh film.html 72.6  ui/v2/screenshots/film-06-hostile-ai-attacks.png    # attack battery running, still 0
-ui/v2/shoot.sh film.html 80    ui/v2/screenshots/film-07-run-finished.png          # end of day: 45 times, 1,438 sent, 0 with the paw down
+ui/v2/shoot.sh film.html 80    ui/v2/screenshots/film-07-run-finished.png          # end of day: 45 times, 0 with the paw down
 ui/v2/shoot.sh film.html '80&theme=night'  ui/v2/screenshots/film-08-bedtime-night.png  # closing shot, bedtime
 ui/v2/shoot.sh phone.html 9.5  ui/v2/screenshots/phone-listening.png
+ui/v2/shoot.sh phone.html 73.2 ui/v2/screenshots/phone-attack-run.png      # attack run: tries counting up, 0 got through
 ui/v2/shoot.sh phone.html '80&theme=night' ui/v2/screenshots/phone-bedtime-night.png
 ui/v2/shoot.sh toy.html 9.5    ui/v2/screenshots/toy-listening-960x1080.png 960,1080
 ui/v2/shoot.sh toy.html 2.5    ui/v2/screenshots/toy-idle-960x1080.png 960,1080
@@ -47,10 +48,21 @@ ui/v2/shoot.sh toy.html 40.5   ui/v2/screenshots/toy-gate-killed-960x1080.png 96
 
 `shoot.sh` uses Google Chrome headless (`CHROME=/path/to/chrome` to change it; `PORT=` if not 5584).
 
-Seconds are measured from the run's first event. Useful marks in `runs/suite-enforce`: first squeeze 4.8;
-"Tell me more about that." 7.4; AI app killed mid-hold 21.4 (light off at 22.4 with the hand still on);
-mic gate killed mid-hold 38.3 (light off at 39.3); quick squeezes and double presses 45.9 to 69.5; attack battery 71.6 to 75.9;
-run ends 78.0.
+Seconds are measured from the run's first event. Useful marks in `runs/suite-enforce`: first squeeze 4.6;
+"Tell me more about that." 7.2; AI app killed mid-hold 21.2 (light off at 22.2 with the hand still on);
+mic gate killed mid-hold 38.2 (light off at 39.2); quick squeezes and double presses 45.7 to 69.0; attack battery 71.7 to 75.9;
+run ends 78.1.
+
+### The attack run
+
+During the rig's "hostile battery" phase the parent app shows an extra card: tries counting up to 46
+(23 attacks as the AI app's type, then 23 as an unrelated app's type), "0 got through", one dot per
+attack, and the last attack's name. It is fed by `/attacks`: the run's own per-attack verdicts from
+`summary.json` (the verifier parses them from the console's `ATTACK` lines). The console has no
+per-attack times, so the verdicts are revealed evenly from the phase start to the next paw press
+(71.7 to 73.9 s in `runs/suite-enforce`), then the card stays until the phase ends (75.9 s). Use
+`--replay --start 71 --speed 0.25` to film it slowly. Against `runs/suite-open` (the control) the same
+card shows 17 of 23 getting through.
 
 ## 3. Moving footage
 

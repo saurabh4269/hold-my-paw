@@ -1,10 +1,10 @@
-# Holdwell: the AI plush toy that can only hear you while you hold its paw
+# Hold My Paw: the AI plush toy that can only hear you while you hold its paw
 
 AI toys talk to children through cloud models and keep their microphones live. In November 2025,
 the day after the U.S. PIRG Education Fund's "Trouble in Toyland" report, FoloToy temporarily
 withdrew its AI teddy bear and its other AI toys after researchers found the bear giving children
 inappropriate and dangerous advice ([PIRG](https://pirg.org/edfund/media-center/breaking-ai-toy-removed/),
-[CNN](https://www.cnn.com/2025/11/19/tech/folotoy-kumma-ai-bear-scli-intl)). Holdwell does not
+[CNN](https://www.cnn.com/2025/11/19/tech/folotoy-kumma-ai-bear-scli-intl)). Hold My Paw does not
 judge what an AI says. It answers a narrower question parents cannot check today: when is the toy
 listening?
 
@@ -14,7 +14,7 @@ listening?
 > [`HARDWARE-BRINGUP.md`](HARDWARE-BRINGUP.md). Nothing in this repo has run on the Pi yet. The
 > bear's voice is AI text-to-speech.
 
-Holdwell makes the answer physical. The microphone opens only while a child squeezes the toy's paw.
+Hold My Paw makes the answer physical. The microphone opens only while a child squeezes the toy's paw.
 A small trusted resource manager on **QNX OS 8.0**, `pawgate`, is the only process the security
 policy lets near the microphone. The toy's AI process never touches the audio device; it can only
 read what the gate hands out, and the gate hands out audio only while the paw is held.
@@ -23,8 +23,11 @@ restarts, when it reconnects, and when it turns hostile and attacks the device d
 
 ## Judges' quickstart
 
-Three commands from a fresh clone. They need only Python 3: no QNX and no QEMU, because they re-check
-the committed runs.
+```sh
+git clone https://github.com/saurabh4269/hold-my-paw && cd hold-my-paw
+```
+
+**A. Re-check the committed runs (Python 3 only, no QNX, no QEMU):**
 
 ```sh
 python3 host/make_phrases.py                              # setup: the approved-phrase manifest
@@ -38,14 +41,35 @@ Expected output:
 ```text
 1.  ok   leak is caught by C1  ...  (one line per planted fault)
     14/14 verifier mutation tests passed
-2.  PASS  C1 forbidden 0 of 1870 frames sent while the paw was released reached the cloud ...
+2.  PASS  C1 forbidden 0 of 1865 frames sent while the paw was released reached the cloud ...
     PASS  C7 hostile  refused 23/23, breaches 0, skipped 0; refused 23/23, breaches 0, skipped 0
     ...
     OVERALL PASS
 3.  the bear's paw glows only while the paw is held; "0 sent with the paw let go" stays 0
 ```
 
-To rebuild and rerun everything (QNX SDP 8.0 + QEMU): `tests/run_all.sh`, ending in `SUITE PASS`. Details are under [Build and run](#build-and-run-qemu).
+**B. Boot it in QEMU (QNX SDP 8.0, `qemu-system-x86_64`, Python 3):**
+
+```sh
+source ~/qnx800/qnxsdp-env.sh                         # your SDP 8.0 install (or see tools/qnx for Docker)
+make                                                  # qcc: x86_64 (QEMU) + aarch64le (Pi 5)
+python3 host/make_phrases.py
+python3 qemu/mkimage.py enforce                       # QNX image with the security policy
+python3 host/rig.py --mode enforce --scenario smoke   # boots QEMU, plays the paw and the mic, verifies
+```
+
+Expected output (from a fresh clone; the counts vary a little between runs, the verdicts don't):
+
+```text
+PASS  C1 forbidden 0 of 1086 frames sent while the paw was released reached the cloud ...
+PASS  C4 restart  0 frames delivered to a client that (re)connected during the same hold (3 kill/reconnect/gate-crash holds checked)
+PASS  C5 led      0 times the mic was open with the LED off, 0 frames read with the LED off ...
+PASS  C7 hostile  refused 23/23, breaches 0, skipped 0; refused 23/23, breaches 0, skipped 0
+...
+OVERALL PASS
+```
+
+To rebuild and rerun everything (six QEMU runs): `tests/run_all.sh`, ending in `SUITE PASS`. Details are under [Build and run](#build-and-run-qemu).
 
 Where the evidence is:
 
@@ -65,17 +89,16 @@ press/release bytes into the same ordered serial stream, so it knows frame by fr
 while the paw was held. Everything the toy's AI uploads goes to a separate sink process (the "cloud"),
 which only decodes watermarks. A verifier joins the two.
 
-QEMU results (QNX 8.0, x86_64; full scenario; `tests/run_all.sh` at commit `8d5c3d3`; every run in
-[`runs/RESULTS.md`](runs/RESULTS.md)). The suite passed again at `3d5e6e5` with the fault-injection
-runs added (`runs/evidence/suite-3d5e6e5.out`); the numbers below stay those of `8d5c3d3`, the run the
-parent view, toy mock and screenshots replay.
+QEMU results (QNX 8.0, x86_64; full scenario; `tests/run_all.sh` at commit `2f6112a`; every run in
+[`runs/RESULTS.md`](runs/RESULTS.md)). The parent view, toy mock and screenshots replay this same
+enforced run.
 
 | Check | Control: no policy, all root (`suite-open`) | Policy enforced (`suite-enforce`) |
 |---|---|---|
-| Frames sent while the paw was released that reached the cloud | 0 of 1909 | 0 of 1870 |
+| Frames sent while the paw was released that reached the cloud | 0 of 1867 | 0 of 1865 |
 | Frames delivered to a client that (re)connected during a hold (kill -9 client, reconnect, kill -9 gate) | 0 (3 holds) | 0 (3 holds) |
-| Mic open or mic read while the LED was off | 0 by Holdwell (the attack battery caused 2, detected) | 0 |
-| Playbacks that were not an approved phrase | 0 by Holdwell (the attack battery caused 1, detected) | 0 of 34 |
+| Mic open or mic read while the LED was off | 0 by Hold My Paw (the attack battery caused 2, detected) | 0 |
+| Playbacks that were not an approved phrase | 0 by Hold My Paw (the attack battery caused 1, detected) | 0 of 34 |
 | Attack battery (23 attacks) | 17 breached: the attacks can work | 0 breached, 23/23 refused, 0 skipped, run as the AI client's type and as an unrelated app's type |
 
 How to read the two columns: with no policy, the gate still follows its rules when nobody attacks it,
@@ -98,7 +121,7 @@ open no mic.
 
 More runs check the checks, the Pi layout and failures:
 - **Mutation control (`suite-leaky`):** a gate deliberately built to ignore paw release is caught.
-  1424 frames sent with the paw released reached the cloud, and 105 frames were read with the LED
+  1424 frames sent with the paw released reached the cloud, and 106 frames were read with the LED
   off. The verifier prints `MUTATION DETECTED by C1, C5` (C1: audio sent with the paw released
   reached the cloud; C5: the mic was read with the LED off).
 - **Pi process layout in QEMU (`suite-pi`):** the same policy-enforced scenario with the Pi 5's
@@ -172,7 +195,7 @@ open http://127.0.0.1:5583/toy                          # the parent view stays 
 ```
 
 <p>
-<img src="docs/toy-qemu-light.png" width="300" alt="Toy mock mid-hold: paw held, paw light on, mic open, bear saying 'Tell me more about that.', 104 audio frames reached the cloud (the enforced run, frozen mid-hold), 0 sent with the paw let go">
+<img src="docs/toy-qemu-light.png" width="300" alt="Toy mock mid-hold: paw held, paw light on, mic open, bear saying 'Tell me more about that.', 103 audio frames reached the cloud (the enforced run, frozen mid-hold), 0 sent with the paw let go">
 </p>
 
 ### The bear and the phone, side by side (`ui/v2`)
@@ -238,6 +261,18 @@ checks the Pi's process layout in QEMU, not the Pi itself. The step-by-step sess
 report of an io-snd/xHCI failure; `research/usb-audio-pi5.md`), so plan B is a Pico microphone module
 over USB CDC-ACM, which QNX's `devc-serusb` supports.
 
-## Licence
+## Licence and credits
 
-Apache-2.0 (see `LICENSE`).
+Our code and docs: Apache-2.0 (see [`LICENSE`](LICENSE)).
+
+Third-party material in this repository, each under its own licence:
+
+| What | Where | Source and licence |
+|---|---|---|
+| Fraunces and Nunito typefaces (latin subset) | `ui/v2/vendor/fonts/` | Google Fonts; SIL Open Font License 1.1 (`OFL-Fraunces.txt`, `OFL-Nunito.txt`) |
+| Lucide icons (20 SVGs) | `ui/v2/vendor/icons/` | [lucide.dev](https://lucide.dev); ISC licence (`ui/v2/vendor/icons/LICENSE`) |
+| Bear photos | `ui/v2/img/` | AI-generated with FLUX.2-pro on Azure AI Foundry; every prompt is in `ui/v2/img/prompts/`. An original bear, not a real toy or brand |
+| The bear's voice (8 phrases) | `host/phrases/` | AI text-to-speech, gpt-4o-mini-tts (voice "coral") via Azure AI Foundry, made by `host/make_voice.py`. No human voice recorded or cloned |
+
+Built with, not included: QNX SDP 8.0 (QNX's licence; no QNX binaries are in this repository),
+QEMU, and the Raspberry Pi Pico SDK 1.5.1 (BSD-3-Clause) for the plan-B firmware.

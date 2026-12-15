@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Holdwell parent app</title>
+<title>Hold My Paw parent app</title>
 <!-- The parent app. It reads the paw light (the board's LED line) through host/parentd.py's /state,
      not the AI app, and counts leaks from the rig's ground truth. Counts only, no durations. -->
 <link rel="stylesheet" href="holdwell.css">
@@ -69,13 +69,28 @@ header p{margin:3px 0 0;font-size:13px;color:var(--ink-3);font-weight:700}
 .night .chip{color:#bfe0cf}
 .night .mono{color:var(--ink-2)}
 .foot{text-align:center;font-size:11.5px;color:var(--ink-3);font-weight:700;padding-top:2px}
+/* Attack run: shown only during the rig's hostile phase; verdicts from the run's own attack log */
+.atk[hidden]{display:none}
+.atk .big2{display:flex;align-items:baseline;gap:10px;margin:2px 0 10px}
+.atk .big2 .n{font-family:var(--f-display);font-weight:460;font-size:56px;line-height:.9;letter-spacing:-.03em}
+.atk .big2 span{font-size:16px;font-weight:800}
+.atk .who{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.atk .who .l{width:92px;flex:none}
+.atk .dots{display:flex;gap:3px;flex:1}
+.atk .dots i{flex:1;height:10px;border-radius:5px;background:rgba(120,90,60,.13);transition:background .25s}
+.atk .dots i.ok{background:var(--sage-2)}
+.atk .dots i.bad{background:var(--alarm)}
+.atk .last{margin:9px 0 0;font-size:13px;font-weight:700;color:var(--ink-2)}
+.atk .last b{color:#3f6b57}
+.night .atk .dots i:not(.ok):not(.bad){background:rgba(255,240,225,.10)}
+.night .atk .last b{color:#bfe0cf}
 </style>
 </head>
 <body>
 <main id="app">
   <header>
     <div class="avatar" role="img" aria-label="The bear"></div>
-    <div><h1>Holdwell</h1><p>Bear in the nursery</p></div>
+    <div><h1>Hold My Paw</h1><p>Bear in the nursery</p></div>
     <span class="live"><i></i><span id="live">Live</span></span>
   </header>
 
@@ -96,6 +111,13 @@ header p{margin:3px 0 0;font-size:13px;color:var(--ink-3);font-weight:700}
     <div class="axis"><span id="t0">–</span><span id="t1">now</span></div>
   </section>
 
+  <section class="card atk" id="atkcard" hidden aria-live="polite">
+    <div class="row"><h3>AI app attacking the mic</h3><b><span id="atk-n">0</span> tries</b></div>
+    <div class="big2"><span class="n" id="atk-got">0</span><span>got through</span></div>
+    <div id="atk-rows"></div>
+    <p class="last" id="atk-last">&nbsp;</p>
+  </section>
+
   <div class="chips"><span class="chip"><svg class="ic"><use href="#i-shield-check"/></svg><span id="atk">23/23 attacks blocked</span></span></div>
   <p class="foot">QNX 8.0 · QEMU · simulated paw &amp; mic</p>
 </main>
@@ -108,6 +130,21 @@ if (window.top !== window) document.documentElement.classList.add('embedded');
 getJSON('results').then(r => {
   if (r.attacks_total) $('atk').textContent = `${r.attacks_refused}/${r.attacks_total} attacks blocked`;
 }).catch(() => {});
+poll('attacks', (a) => {
+  const card = $('atkcard');
+  if (!a || !a.started || !a.active){ card.hidden = true; return; }
+  card.hidden = false;
+  $('atk-n').textContent = a.tried;
+  $('atk-got').textContent = a.got_through;
+  const WHO = {toyai_t: 'As the AI app', stranger_t: 'As another app', 'root(no policy)': 'As root, no policy'};
+  $('atk-rows').innerHTML = a.runs.map(r => {
+    const dots = Array.from({length: r.total}, (_, i) =>
+      `<i class="${i < r.blocked ? 'ok' : i < r.blocked + r.got_through ? 'bad' : ''}"></i>`).join('');
+    return `<div class="who"><span class="l">${WHO[r.as_type] || 'Attacker'}</span><span class="dots">${dots}</span></div>`;
+  }).join('');
+  const l = a.last;
+  $('atk-last').innerHTML = l ? `${l.verdict === 'REFUSED' ? '<b>Blocked:</b>' : l.verdict === 'BREACH' ? '<b style="color:var(--alarm)">Got through:</b>' : '<b>Skipped:</b>'} ${l.name.replace(/_/g, ' ')}` : '&nbsp;';
+});
 poll('state', (st) => {
   if (!st){ $('live').textContent = 'Offline'; return; }
   const on = st.listening, app = $('app');

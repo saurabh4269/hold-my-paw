@@ -1,5 +1,5 @@
 /*
- * hostile: an attack battery against Holdwell's microphone boundary.
+ * hostile: an attack battery against Hold My Paw's microphone boundary.
  *
  * Run it with the same type and uid as the AI client (a compromised AI) or as an unrelated app
  * (stranger). Every attack prints one line:

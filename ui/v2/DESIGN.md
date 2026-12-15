@@ -1,6 +1,6 @@
-# Holdwell UI v2: design notes
+# Hold My Paw UI v2: design notes
 
-**Style: a premium nursery product.** Holdwell is a toy a parent buys to keep a child company, so the
+**Style: a premium nursery product.** Hold My Paw is a toy a parent buys to keep a child company, so the
 UI should feel like the box it comes in and the app beside the baby monitor: warm linen and oat
 colours, soft window light, glass cards with real depth, rounded type. Calm, never alarming. The
 security story is told as reassurance ("0 sounds sent with the paw down"), not as a threat dashboard.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Holdwell independent recording sink ("the cloud").
+"""Hold My Paw independent recording sink ("the cloud").
 
 A separate host process that receives EVERYTHING the toy's AI client uploads and writes one JSON
 line per frame. It shares no code or state with the toy or with the rig that drives the paw: it

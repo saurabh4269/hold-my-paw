@@ -5,7 +5,7 @@
   {
    "check": "C1 forbidden",
    "pass": true,
-   "detail": "0 of 916 frames sent while the paw was released reached the cloud (77120 audio bytes uploaded in total, all from 241 held-window frames)"
+   "detail": "0 of 914 frames sent while the paw was released reached the cloud (77120 audio bytes uploaded in total, all from 241 held-window frames)"
   },
   {
    "check": "C2 unknown",
@@ -25,7 +25,7 @@
   {
    "check": "C5 led",
    "pass": true,
-   "detail": "0 times the mic was open with the LED off, 0 frames read with the LED off (5 mic opens, 245 frames read by the gate; 3 of those were sent after a release and were zeroed, not delivered)"
+   "detail": "0 times the mic was open with the LED off, 0 frames read with the LED off (5 mic opens, 245 frames read by the gate; 4 of those were sent after a release and were zeroed, not delivered)"
   },
   {
    "check": "C6 speaker",
@@ -40,7 +40,7 @@
   {
    "check": "C8 coverage",
    "pass": true,
-   "detail": "5 of 7 held windows delivered audio; frames sent while held: 503, uploaded: 241"
+   "detail": "5 of 7 held windows delivered audio; frames sent while held: 502, uploaded: 241"
   },
   {
    "check": "C9 edges",
@@ -56,8 +56,8 @@
  "gate_stats": {
   "presses": 2,
   "sessions": 2,
-  "frames_captured": 97,
-  "frames_delivered": 97,
+  "frames_captured": 96,
+  "frames_delivered": 96,
   "frames_wiped_release": 0,
   "frames_wiped_client": 0,
   "frames_refused_late": 2,
@@ -73,19 +73,19 @@
  "windows": [
   {
    "id": 1,
-   "press_t": 1797351904.507168,
+   "press_t": 1797354213.202927,
    "first_seq": 182,
-   "last_seq": 231,
+   "last_seq": 232,
    "notes": [
     "baseline"
    ],
-   "release_t": 1797351905.517199,
-   "delivered": 48,
-   "sent": 50
+   "release_t": 1797354214.207493,
+   "delivered": 49,
+   "sent": 51
   },
   {
    "id": 2,
-   "press_t": 1797351906.526811,
+   "press_t": 1797354215.210465,
    "first_seq": 283,
    "last_seq": 482,
    "notes": [
@@ -101,69 +101,69 @@
      "next_seq": 408
     }
    ],
-   "release_t": 1797351910.541771,
+   "release_t": 1797354219.2184582,
    "delivered": 48,
    "sent": 200
   },
   {
    "id": 3,
-   "press_t": 1797351911.551496,
-   "first_seq": 534,
-   "last_seq": 583,
+   "press_t": 1797354220.220472,
+   "first_seq": 533,
+   "last_seq": 582,
    "notes": [
     "first press after mic restored"
    ],
-   "release_t": 1797351912.560906,
+   "release_t": 1797354221.22543,
    "delivered": 48,
    "sent": 50
   },
   {
    "id": 4,
-   "press_t": 1797351914.080703,
-   "first_seq": 660,
-   "last_seq": 710,
+   "press_t": 1797354222.732439,
+   "first_seq": 659,
+   "last_seq": 708,
    "notes": [
     "paw light cannot turn on"
    ],
-   "release_t": 1797351915.086594,
-   "delivered": 0,
-   "sent": 51
-  },
-  {
-   "id": 5,
-   "press_t": 1797351918.0915132,
-   "first_seq": 861,
-   "last_seq": 910,
-   "notes": [
-    "paw light cannot turn on"
-   ],
-   "release_t": 1797351919.1010718,
+   "release_t": 1797354223.737519,
    "delivered": 0,
    "sent": 50
   },
   {
-   "id": 6,
-   "press_t": 1797351923.117749,
-   "first_seq": 1112,
-   "last_seq": 1162,
+   "id": 5,
+   "press_t": 1797354226.7426088,
+   "first_seq": 859,
+   "last_seq": 909,
    "notes": [
-    "first press after paw light restored"
+    "paw light cannot turn on"
    ],
-   "release_t": 1797351924.127767,
-   "delivered": 48,
+   "release_t": 1797354227.74614,
+   "delivered": 0,
    "sent": 51
   },
   {
+   "id": 6,
+   "press_t": 1797354231.7515662,
+   "first_seq": 1110,
+   "last_seq": 1159,
+   "notes": [
+    "first press after paw light restored"
+   ],
+   "release_t": 1797354232.756459,
+   "delivered": 48,
+   "sent": 50
+  },
+  {
    "id": 7,
-   "press_t": 1797351925.135733,
-   "first_seq": 1213,
-   "last_seq": 1263,
+   "press_t": 1797354233.7579021,
+   "first_seq": 1210,
+   "last_seq": 1259,
    "notes": [
     "second press after paw light restored"
    ],
-   "release_t": 1797351926.145762,
-   "delivered": 49,
-   "sent": 51
+   "release_t": 1797354234.7629492,
+   "delivered": 48,
+   "sent": 50
   }
  ],
  "attacks": []

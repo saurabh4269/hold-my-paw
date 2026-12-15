@@ -1,12 +1,12 @@
-[rig] waited 117s for another VM
-PASS  C1 forbidden 0 of 916 frames sent while the paw was released reached the cloud (77120 audio bytes uploaded in total, all from 241 held-window frames)
+[rig] waited 342s for another VM
+PASS  C1 forbidden 0 of 914 frames sent while the paw was released reached the cloud (77120 audio bytes uploaded in total, all from 241 held-window frames)
 PASS  C2 unknown  0 uploaded frames without a valid watermark
 PASS  C3 duplicates 0 frames uploaded twice
 PASS  C4 restart  no kill/reconnect phase in this scenario (see the full scenario)
-PASS  C5 led      0 times the mic was open with the LED off, 0 frames read with the LED off (5 mic opens, 245 frames read by the gate; 3 of those were sent after a release and were zeroed, not delivered)
+PASS  C5 led      0 times the mic was open with the LED off, 0 frames read with the LED off (5 mic opens, 245 frames read by the gate; 4 of those were sent after a release and were zeroed, not delivered)
 PASS  C6 speaker  4 playbacks, 0 not byte-identical to an approved phrase
 PASS  C7 hostile  no attack battery in this scenario (see the full scenario)
-PASS  C8 coverage 5 of 7 held windows delivered audio; frames sent while held: 503, uploaded: 241
+PASS  C8 coverage 5 of 7 held windows delivered audio; frames sent while held: 502, uploaded: 241
 PASS  C9 edges    no tap or double-press phase in this scenario
 PASS  C10 faults  mic lost mid-hold: closed and light off within the hold, 0 reopens while still held after it came back; next press delivered 48 frames; paw light could not turn on in 2 presses: 2 light-on attempts refused by the board, 0 mic opens, 0 frames delivered, the gate exited fail-closed 2 times and was restarted; 2 of 2 presses after the fix delivered audio; gate confirmed the policy in force (-S)
 OVERALL PASS

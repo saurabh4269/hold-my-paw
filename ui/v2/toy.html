@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Holdwell toy</title>
+<title>Hold My Paw toy</title>
 <!-- The toy surface. On real hardware the toy has no screen: the light in its paw is the whole UI.
      Every state here comes from the board's own event log (paw, LED, mic, speaker) and the cloud
      sink, through host/parentd.py's /toystate, never from the AI app. -->
@@ -68,7 +68,7 @@ html,body{height:100%;overflow:hidden;background:#2a211b}
 </head>
 <body>
 <div class="photo" id="photo">
-  <img id="img-rel" class="on" src="img/bear-released.jpg" alt="The Holdwell bear, paw down">
+  <img id="img-rel" class="on" src="img/bear-released.jpg" alt="The bear, paw down">
   <img id="img-lit" src="img/bear-held-lit.jpg" alt="A child holds the bear's paw; the paw light glows">
   <img id="img-unl" src="img/bear-held-unlit.jpg" alt="A child holds the bear's paw; the paw light is off">
   <div class="bloom"></div>
@@ -77,7 +77,7 @@ html,body{height:100%;overflow:hidden;background:#2a211b}
 <div class="vignette"></div>
 
 <div class="top">
-  <span class="mark">Holdwell</span>
+  <span class="mark">Hold My Paw</span>
 </div>
 
 <section class="panel">
@@ -97,7 +97,7 @@ import {$, poll} from './feed.js';
 if (new URLSearchParams(location.search).get('theme') === 'night'){
   document.documentElement.classList.add('night');
   $('img-rel').src = 'img/bear-night.jpg';
-  $('img-rel').alt = 'The Holdwell bear on a pillow at night, paw light off';
+  $('img-rel').alt = 'The bear on a pillow at night, paw light off';
 }
 poll('toystate', (s, err) => {
   if (!s) return;

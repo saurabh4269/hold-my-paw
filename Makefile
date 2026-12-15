@@ -1,4 +1,4 @@
-# Holdwell: build all target programs for QEMU (x86_64) and Raspberry Pi 5 (aarch64le).
+# Hold My Paw: build all target programs for QEMU (x86_64) and Raspberry Pi 5 (aarch64le).
 # source <sdp>/qnxsdp-env.sh && make      (or, without a native SDP: tools/qnx 'make', see tools/qnx)
 PROGS  := boardsim pawgate toyai nanny hostile fakegpio
 ARCHS  := x86_64 aarch64le

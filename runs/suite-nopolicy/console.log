@@ -9,7 +9,7 @@ CPU 1 lapic timer does not support TSC-deadline
 Holdwell qemu-enforce-nopolicy boot
 secpolpush: unable to open /proc/boot/secpol.bin: No such file or directory
 secpolpush: failed to push policy
-onon::  UUnnaabbllee  ttoo  ooppeenn  ppoolliiccy yf ifliel e /proc/boot/secpol.bin/proc/boot/secpol.bin::  No such file or directoryNo such file or directory
+onon::  UUnnaabbllee  ttoo  ooppeenn  ppoolliiccyy  ffiillee  /proc/boot/secpol.bin/proc/boot/secpol.bin::  No such file or directoryNo such file or directory
 
 Unable to access "/dev/ser2" (2)
 Unable to access "/dev/ser3" (2)

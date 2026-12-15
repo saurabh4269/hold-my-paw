@@ -1,6 +1,6 @@
-# Holdwell design: the mic boundary
+# Hold My Paw design: the mic boundary
 
-Holdwell is a plush toy whose microphone can only hear a child while the child holds its paw.
+Hold My Paw is a plush toy whose microphone can only hear a child while the child holds its paw.
 This file is the contract: what the boundary promises, how each piece enforces it, and how we check
 it from outside the toy.
 
@@ -117,7 +117,7 @@ byte read mid-frame at boot can't fake a fault.
 Learned first: `qemu/mkimage.py generate` boots with `secpolgenerate`, runs the legitimate system
 (never the attack battery), and dumps what it saw. The enforced policy keeps those rules and
 tightens them: every hardware path gets its own channel type, `mount_point` rules set owner, group
-and mode on every Holdwell path, and `stranger_t` (any other app) gets no connections at all.
+and mode on every Hold My Paw path, and `stranger_t` (any other app) gets no connections at all.
 
 Notes from making the battery honest:
 - The rig looks up the real pids of the gate, board driver and slm as root and passes them to the

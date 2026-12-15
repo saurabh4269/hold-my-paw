@@ -1,5 +1,5 @@
 /*
- * Holdwell: shared definitions for the paw-gated microphone.
+ * Hold My Paw: shared definitions for the paw-gated microphone.
  *
  * Process map (see DESIGN.md):
  *   board driver   /dev/mic0 /dev/paw /dev/led /dev/spk0   ("hardware"; boardsim in QEMU, pawd-gpio + audio on Pi 5)

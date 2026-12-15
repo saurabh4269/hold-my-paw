@@ -1,4 +1,4 @@
-# Holdwell security policy (QNX OS 8.0 secpol language), QEMU board.
+# Hold My Paw security policy (QNX OS 8.0 secpol language), QEMU board.
 # Compiled with: secpolcompile -o secpol.bin holdwell.policy   (qemu/mkimage.py enforce)
 #
 # Starting point: the policy secpolgenerate learned from a run of the legitimate system only

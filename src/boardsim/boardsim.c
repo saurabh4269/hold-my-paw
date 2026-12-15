@@ -1,5 +1,5 @@
 /*
- * boardsim: the Holdwell "board" for QEMU.
+ * boardsim: the Hold My Paw "board" for QEMU.
  *
  * Stands in for the hardware the Pi 5 will have (USB mic, paw switch on GPIO, capture LED, speaker).
  * The host test rig drives it over one serial line (the "board wire", /dev/ser2):

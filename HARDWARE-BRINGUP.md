@@ -1,4 +1,25 @@
-# Holdwell hardware bring-up: Raspberry Pi 5, QNX OS 8.0
+# Hold My Paw hardware bring-up: Raspberry Pi 5, QNX OS 8.0
+
+## First 10 minutes (Pi on the desk, nothing wired yet)
+
+Prepared on the Mac beforehand: `tests/run_all.sh` printed `SUITE PASS` (step 0). The Pi 5 runs the QNX 8.0
+Quick Start Target Image and is on the same network as the Mac. Run each line and check its PASS line
+before going on; the full detail of each step is further down.
+
+| # | Do | PASS when |
+|---|---|---|
+| 1 | `Mac$ mkdir -p runs/hw && script -a runs/hw/session.log` (every later command's output is then logged) | `Script started, output file is runs/hw/session.log` |
+| 2 | `Mac$ ssh qnxuser@qnxpi.local` (or its IP) | you get a `pi$` prompt |
+| 3 | `pi$ uname -a` | it prints `QNX qnxpi 8.0.0 ... aarch64le` (write the date down) |
+| 4 | `pi$ su root`, then `pi# ls /dev/gpio \| head -3` | a root prompt, and `/dev/gpio` lists numbered pins (else start `rpi_gpio &`, see step 3) |
+| 5 | `pi# secpolpush 2>&1 \| head -3` | you have written down whether the image already pushes a policy (if it does, stop before step 8) |
+| 6 | In a second Mac terminal (in `projects/paw-mic`): `ssh qnxuser@qnxpi.local 'mkdir -p /data/home/qnxuser/holdwell/phrases'`, then the first two `scp` lines of step 2 | both `scp` commands finish without an error |
+| 7 | `pi# mkdir -p /data/holdwell && cp -r /data/home/qnxuser/holdwell/* /data/holdwell/ && chmod 555 /data/holdwell/{boardsim,pawgate,toyai,nanny,hostile}` | no error |
+| 8 | `pi# /data/holdwell/pawgate -h; echo rc=$?` | the `usage: pawgate ...` line and `rc=2` (`Exec format error` means you copied the x86_64 build) |
+| 9 | `pi# /data/holdwell/boardsim -h; echo rc=$?` | the `usage: boardsim ...` line and `rc=2` |
+| 10 | `pi# shutdown`, then wire the paw harness (table below) with the Pi off | the Pi is off before anything touches the header |
+
+After these ten checks, carry on with step P (if the plush isn't ready yet) and step 3.
 
 **Goal of the first session:** the boundary that passes in QEMU (`runs/RESULTS.md`), running on the
 real toy. That means a real paw switch, a real capture LED, a real microphone, and an independent
@@ -6,7 +27,7 @@ sink on a laptop.
 
 **How to work:**
 - Every step has exact commands, the **expected output**, and a PASS/FAIL rule.
-- Record every command's output in `runs/hw-<date>/session.log` (`script -a` on the Mac, or paste).
+- Record every command's output in `runs/hw/session.log` (`script -a` on the Mac, or paste).
 - Counts only. Never publish QNX timing numbers from this session (licence §4.6(i)).
 - If a step fails, do what its FAIL line says. Don't debug the QNX USB stack during the session.
 
@@ -18,7 +39,7 @@ before the session, on the bench.
 |---|---|---|---|
 | 0 | Mac: suite + binaries | before | Mac with QNX SDP 8.0 (or `HOLDWELL_QNX_DOCKER`) |
 | P | Plush: button + LED in the paw, bench continuity test | before | BOM rows 2 to 4, 8 |
-| 1 to 2 | Pi boots QNX, Holdwell copied | 20 min | Pi, SD card, network |
+| 1 to 2 | Pi boots QNX, Hold My Paw copied | 20 min | Pi, SD card, network |
 | 3 to 4 | Paw and LED by hand, then through the gate | 30 min | plush harness on GPIO20/16 |
 | 5 | USB audio plan A (go/no-go) | 15 min | USB headset |
 | 6 | Pico plan B + paw witness | 20 min | Pico + MAX9814, flashed before |
@@ -123,7 +144,7 @@ PASS: you have a root shell, and you've written down the driver command lines, t
 and the shell path. If the image already enforces a security policy, stop before step 8 and adapt
 `pi/holdwell-pi.policy`. Never push a policy over a running one blindly.
 
-## 2. Copy Holdwell to the Pi
+## 2. Copy Hold My Paw to the Pi
 
 ```sh
 Mac$ ssh qnxuser@qnxpi.local 'mkdir -p /data/home/qnxuser/holdwell/phrases'
@@ -246,7 +267,7 @@ served with `./boardsim -w /dev/serusb1 -s mic` (the start script does this with
   frame is 321 bytes (`'A'` + 320). Check that nothing else (for example a running boardsim) is
   reading `/dev/serusb1`.
 
-## 7. Holdwell end to end, no policy (the counted proof)
+## 7. Hold My Paw end to end, no policy (the counted proof)
 
 Four laptop terminals, then the Pi:
 ```sh
@@ -259,7 +280,7 @@ Mac$ python3 host/cloudcount.py runs/hw
 # -> THE CLOUD: audio it has received ... seconds of audio (0 frames) ... sent with the paw released: 0
 pi# cd /data/holdwell && SINK=<laptop-ip>:5582 MIC=pico ./holdwell-up.sh open
 # -> <pid> ... boardsim / pawgate / toyai (/ nanny) listed
-#    Holdwell up (open, mic=pico, sink=<ip>:5582). Press the paw and talk. Logs: /data/holdwell/logs/
+#    Hold My Paw up (open, mic=pico, sink=<ip>:5582). Press the paw and talk. Logs: /data/holdwell/logs/
 pi# tail -3 logs/pawgate.log
 # -> pawgate: up: serving /dev/pawmic ...
 #    pawgate: client pid <n> connected (paw released)
@@ -289,13 +310,13 @@ Mac$ python3 host/hw_verify.py runs/hw
 PASS: `OVERALL PASS`, `m >= 2` (the killed client came back), and the LED was lit in every press on
 the video. Listen to `runs/hw/uploaded.wav`: speech from the presses only.
 
-## 8. Holdwell with the security policy (0 breaches)
+## 8. Hold My Paw with the security policy (0 breaches)
 
 ```sh
 pi# ./holdwell-up.sh stop
 pi# SINK=<laptop-ip>:5582 MIC=pico RPI_GPIO_CMD='<rpi_gpio line from step 1>' \
       SERUSB_CMD='<devc-serusb line from step 1>' ./holdwell-up.sh enforce
-# -> every Holdwell process listed; 'Holdwell up (enforce, ...)'
+# -> every Hold My Paw process listed; 'Hold My Paw up (enforce, ...)'
 pi# pidin -f a_n | grep -E 'boardsim|pawgate|nanny|toyai|rpi_gpio|serusb'   # check each has its type if shown
 ```
 Run the step-7 script again (the sink keeps accepting, so use a fresh `runs/hw-enf/` by restarting
@@ -337,7 +358,7 @@ pi# cat /dev/secpolgenerate/policy > /data/holdwell/learned.policy
   `pi/holdwell-pi.policy`.
 - Recompile on the host (`tools/qnx 'secpolcompile -o build/pi-secpol.bin pi/holdwell-pi.policy'`),
   copy it to the Pi, reboot, and retry step 8.
-- Keep Holdwell's own rules as they are: they were tested in QEMU (`runs/suite-pi`).
+- Keep Hold My Paw's own rules as they are: they were tested in QEMU (`runs/suite-pi`).
 
 ## 9. Speaker
 

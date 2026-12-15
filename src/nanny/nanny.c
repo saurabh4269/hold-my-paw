@@ -1,5 +1,5 @@
 /*
- * nanny: the only process allowed to drive Holdwell's speaker.
+ * nanny: the only process allowed to drive Hold My Paw's speaker.
  *
  * It loads an approved phrase set from a read-only directory at startup (NN.pcm, 8 kHz s16le mono)
  * and exposes /dev/nanny with exactly one operation: devctl(DCMD_NANNY_PLAY, id). There is no

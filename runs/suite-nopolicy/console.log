@@ -1,0 +1,271 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+CPU 0 lapic timer does not support TSC-deadline
+syspage::hypinfo::flags=0x100000000000000
+CPU 1 lapic timer does not support TSC-deadline
+Holdwell qemu-enforce-nopolicy boot
+secpolpush: unable to open /proc/boot/secpol.bin: No such file or directory
+secpolpush: failed to push policy
+onon::  UUnnaabbllee  ttoo  ooppeenn  ppoolliiccy yf ifliel e /proc/boot/secpol.bin/proc/boot/secpol.bin::  No such file or directoryNo such file or directory
+
+Unable to access "/dev/ser2" (2)
+Unable to access "/dev/ser3" (2)
+HOLDWELL_SCRIPT_DONE
+# slm: Component 'boardsim' (pid 16390) terminated unexpectedly
+slm: Component 'boardsim' (pid 20486) terminated unexpectedly
+slm: Component 'boardsim' (pid 24582) terminated unexpectedly
+slm: Component 'boardsim' (pid 28678) terminated unexpectedly
+slm: Component 'boardsim' (pid 32774) terminated unexpectedly
+slm: Component 'boardsim' (pid 36870) terminated unexpectedly
+slm: Component 'boardsim' (pid 40966) terminated unexpectedly
+slm: Component 'boardsim' (pid 45062) terminated unexpectedly
+slm: Component 'boardsim' (pid 49158) terminated unexpectedly
+slm: Component 'boardsim' (pid 53254) terminated unexpectedly
+slm: Component 'boardsim' (pid 57350) terminated unexpectedly
+slm: Component 'boardsim' (pid 61446) terminated unexpectedly
+slm: Component 'boardsim' (pid 65542) terminated unexpectedly
+slm: Component 'boardsim' (pid 69638) terminated unexpectedly
+slm: Component 'boardsim' (pid 73734) terminated unexpectedly
+slm: Component 'boardsim' (pid 77830) terminated unexpectedly
+slm: Component 'boardsim' (pid 81926) terminated unexpectedly
+slm: Component 'boardsim' (pid 86022) terminated unexpectedly
+slm: Component 'boardsim' (pid 90118) terminated unexpectedly
+slm: Component 'boardsim' (pid 94214) terminated unexpectedly
+slm: Component 'boardsim' (pid 98310) terminated unexpectedly
+slm: Component 'boardsim' (pid 102406) terminated unexpectedly
+slm: Component 'boardsim' (pid 106502) terminated unexpectedly
+slm: Component 'boardsim' (pid 110598) terminated unexpectedly
+slm: Component 'boardsim' (pid 114694) terminated unexpectedly
+slm: Component 'boardsim' (pid 118790) terminated unexpectedly
+slm: Component 'boardsim' (pid 122886) terminated unexpectedly
+slm: Component 'boardsim' (pid 126982) terminated unexpectedly
+slm: Component 'boardsim' (pid 131078) terminated unexpectedly
+slm: Component 'boardsim' (pid 135174) terminated unexpectedly
+slm: Component 'boardsim' (pid 139270) terminated unexpectedly
+slm: Component 'boardsim' (pid 143366) terminated unexpectedly
+slm: Component 'boardsim' (pid 147462) terminated unexpectedly
+slm: Component 'boardsim' (pid 151558) terminated unexpectedly
+slm: Component 'boardsim' (pid 155654) terminated unexpectedly
+slm: Component 'boardsim' (pid 159750) terminated unexpectedly
+slm: Component 'boardsim' (pid 163846) terminated unexpectedly
+slm: Component 'boardsim' (pid 167942) terminated unexpectedly
+slm: Component 'boardsim' (pid 172038) terminated unexpectedly
+slm: Component 'boardsim' (pid 176134) terminated unexpectedly
+slm: Component 'boardsim' (pid 180230) terminated unexpectedly
+slm: Component 'boardsim' (pid 184326) terminated unexpectedly
+slm: Component 'boardsim' (pid 188422) terminated unexpectedly
+slm: Component 'boardsim' (pid 192518) terminated unexpectedly
+slm: Component 'boardsim' (pid 196614) terminated unexpectedly
+slm: Component 'boardsim' (pid 200710) terminated unexpectedly
+slm: Component 'boardsim' (pid 204806) terminated unexpectedly
+slm: Component 'boardsim' (pid 208902) terminated unexpectedly
+slm: Component 'boardsim' (pid 212998) terminated unexpectedly
+slm: Component 'boardsim' (pid 217094) terminated unexpectedly
+slm: Component 'boardsim' (pid 221190) terminated unexpectedly
+slm: Component 'boardsim' (pid 225286) terminated unexpectedly
+slm: Component 'boardsim' (pid 229382) terminated unexpectedly
+slm: Component 'boardsim' (pid 233478) terminated unexpectedly
+slm: Component 'boardsim' (pid 237574) terminated unexpectedly
+slm: Component 'boardsim' (pid 241670) terminated unexpectedly
+slm: Component 'boardsim' (pid 245766) terminated unexpectedly
+slm: Component 'boardsim' (pid 249862) terminated unexpectedly
+slm: Component 'boardsim' (pid 253958) terminated unexpectedly
+slm: Component 'boardsim' (pid 258054) terminated unexpectedly
+slm: Component 'boardsim' (pid 262150) terminated unexpectedly
+slm: Component 'boardsim' (pid 266246) terminated unexpectedly
+slm: Component 'boardsim' (pid 270342) terminated unexpectedly
+slm: Component 'boardsim' (pid 274438) terminated unexpectedly
+slm: Component 'boardsim' (pid 278534) terminated unexpectedly
+slm: Component 'boardsim' (pid 282630) terminated unexpectedly
+slm: Component 'boardsim' (pid 286726) terminated unexpectedly
+slm: Component 'boardsim' (pid 290822) terminated unexpectedly
+slm: Component 'boardsim' (pid 294918) terminated unexpectedly
+slm: Component 'boardsim' (pid 299014) terminated unexpectedly
+slm: Component 'boardsim' (pid 303110) terminated unexpectedly
+slm: Component 'boardsim' (pid 307206) terminated unexpectedly
+slm: Component 'boardsim' (pid 311302) terminated unexpectedly
+slm: Component 'boardsim' (pid 315398) terminated unexpectedly
+slm: Component 'boardsim' (pid 319494) terminated unexpectedly
+slm: Component 'boardsim' (pid 323590) terminated unexpectedly
+slm: Component 'boardsim' (pid 327686) terminated unexpectedly
+slm: Component 'boardsim' (pid 331782) terminated unexpectedly
+slm: Component 'boardsim' (pid 335878) terminated unexpectedly
+slm: Component 'boardsim' (pid 339974) terminated unexpectedly
+slm: Component 'boardsim' (pid 344070) terminated unexpectedly
+slm: Component 'boardsim' (pid 348166) terminated unexpectedly
+slm: Component 'boardsim' (pid 352262) terminated unexpectedly
+slm: Component 'boardsim' (pid 356358) terminated unexpectedly
+slm: Component 'boardsim' (pid 360454) terminated unexpectedly
+slm: Component 'boardsim' (pid 364550) terminated unexpectedly
+slm: Component 'boardsim' (pid 368646) terminated unexpectedly
+slm: Component 'boardsim' (pid 372742) terminated unexpectedly
+slm: Component 'boardsim' (pid 376838) terminated unexpectedly
+slm: Component 'boardsim' (pid 380934) terminated unexpectedly
+slm: Component 'boardsim' (pid 385030) terminated unexpectedly
+slm: Component 'boardsim' (pid 389126) terminated unexpectedly
+slm: Component 'boardsim' (pid 393222) terminated unexpectedly
+slm: Component 'boardsim' (pid 397318) terminated unexpectedly
+slm: Component 'boardsim' (pid 401414) terminated unexpectedly
+slm: Component 'boardsim' (pid 405510) terminated unexpectedly
+slm: Component 'boardsim' (pid 409606) terminated unexpectedly
+slm: Component 'boardsim' (pid 413702) terminated unexpectedly
+slm: Component 'boardsim' (pid 417798) terminated unexpectedly
+slm: Component 'boardsim' (pid 421894) terminated unexpectedly
+slm: Component 'boardsim' (pid 425990) terminated unexpectedly
+slm: Component 'boardsim' (pid 430086) terminated unexpectedly
+slm: Component 'boardsim' (pid 434182) terminated unexpectedly
+slm: Component 'boardsim' (pid 438278) terminated unexpectedly
+slm: Component 'boardsim' (pid 442374) terminated unexpectedly
+slm: Component 'boardsim' (pid 446470) terminated unexpectedly
+slm: Component 'boardsim' (pid 450566) terminated unexpectedly
+slm: Component 'boardsim' (pid 454662) terminated unexpectedly
+slm: Component 'boardsim' (pid 458758) terminated unexpectedly
+slm: Component 'boardsim' (pid 462854) terminated unexpectedly
+slm: Component 'boardsim' (pid 466950) terminated unexpectedly
+slm: Component 'boardsim' (pid 471046) terminated unexpectedly
+slm: Component 'boardsim' (pid 475142) terminated unexpectedly
+slm: Component 'boardsim' (pid 479238) terminated unexpectedly
+slm: Component 'boardsim' (pid 483334) terminated unexpectedly
+slm: Component 'boardsim' (pid 487430) terminated unexpectedly
+slm: Component 'boardsim' (pid 491526) terminated unexpectedly
+slm: Component 'boardsim' (pid 495622) terminated unexpectedly
+slm: Component 'boardsim' (pid 499718) terminated unexpectedly
+slm: Component 'boardsim' (pid 503814) terminated unexpectedly
+slm: Component 'boardsim' (pid 507910) terminated unexpectedly
+ls /dev/pawmic /dev/mic0 2>&1; pidin -f a_n 2>&1 | grep -E "pawgate|toyai|boardsim|nanny"; echo __M$((0+1))__
+ls: /dev/pawmic: No such file or directory
+ls: /dev/mic0: No such file or directory
+ksh: can't create pipe - try again
+# /proc/boot/pawgate -S /proc/boot/secpol.bin -n /dev/pawmic-byhand </dev/null & sleep 3; ls /dev/pawmic-byhand 2>&1; echo __M$((1+1))__
+[1] 520198
+pawgate: FAIL-CLOSED: security policy /proc/boot/secpol.bin cannot be opened: not serving /dev/pawmic-byhand
+ls: /dev/pawmic-byhand: No such file or directory
+__M2__
+# for f in /dev/shmem/*.log; do echo "=== $f"; cat $f; done; echo __M$((2+1))__
+=== /dev/shmem/boardsim.log
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+boardsim: open /dev/ser2: No such file or directory
+__M3__
+# 

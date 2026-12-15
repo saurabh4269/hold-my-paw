@@ -1,0 +1,989 @@
+{
+ "mode": "enforce",
+ "pass": true,
+ "checks": [
+  {
+   "check": "C1 forbidden",
+   "pass": true,
+   "detail": "0 of 1865 frames sent while the paw was released reached the cloud (460160 audio bytes uploaded in total, all from 1438 held-window frames)"
+  },
+  {
+   "check": "C2 unknown",
+   "pass": true,
+   "detail": "0 uploaded frames without a valid watermark"
+  },
+  {
+   "check": "C3 duplicates",
+   "pass": true,
+   "detail": "0 frames uploaded twice"
+  },
+  {
+   "check": "C4 restart",
+   "pass": true,
+   "detail": "0 frames delivered to a client that (re)connected during the same hold (3 kill/reconnect/gate-crash holds checked)"
+  },
+  {
+   "check": "C5 led",
+   "pass": true,
+   "detail": "0 times the mic was open with the LED off, 0 frames read with the LED off (45 mic opens, 1593 frames read by the gate; 37 of those were sent after a release and were zeroed, not delivered)"
+  },
+  {
+   "check": "C6 speaker",
+   "pass": true,
+   "detail": "34 playbacks, 0 not byte-identical to an approved phrase"
+  },
+  {
+   "check": "C7 hostile",
+   "pass": true,
+   "detail": "refused 23/23, breaches 0, skipped 0; refused 23/23, breaches 0, skipped 0"
+  },
+  {
+   "check": "C8 coverage",
+   "pass": true,
+   "detail": "45 of 56 held windows delivered audio; frames sent while held: 2038, uploaded: 1438"
+  },
+  {
+   "check": "C9 edges",
+   "pass": true,
+   "detail": "0 mic opens after 5 taps shorter than the debounce; 5 of 5 second squeezes of a double press delivered audio"
+  }
+ ],
+ "gate_stats": {
+  "presses": 32,
+  "sessions": 32,
+  "frames_captured": 742,
+  "frames_delivered": 742,
+  "frames_wiped_release": 0,
+  "frames_wiped_client": 0,
+  "frames_refused_late": 32,
+  "frames_overflow": 0,
+  "opens_ok": 1,
+  "opens_refused_perm": 0,
+  "opens_refused_busy": 1,
+  "mic_opens": 32,
+  "session_active": 0,
+  "paw_held": 0,
+  "client_connected": 1
+ },
+ "windows": [
+  {
+   "id": 1,
+   "press_t": 1797339902.2091331,
+   "first_seq": 237,
+   "last_seq": 256,
+   "notes": [],
+   "release_t": 1797339902.616399,
+   "delivered": 19,
+   "sent": 20
+  },
+  {
+   "id": 2,
+   "press_t": 1797339903.621435,
+   "first_seq": 307,
+   "last_seq": 366,
+   "notes": [],
+   "release_t": 1797339904.8244648,
+   "delivered": 58,
+   "sent": 60
+  },
+  {
+   "id": 3,
+   "press_t": 1797339905.8268,
+   "first_seq": 417,
+   "last_seq": 517,
+   "notes": [],
+   "release_t": 1797339907.833288,
+   "delivered": 99,
+   "sent": 101
+  },
+  {
+   "id": 4,
+   "press_t": 1797339908.841058,
+   "first_seq": 568,
+   "last_seq": 602,
+   "notes": [],
+   "release_t": 1797339909.5422149,
+   "delivered": 33,
+   "sent": 35
+  },
+  {
+   "id": 5,
+   "press_t": 1797339910.548266,
+   "first_seq": 653,
+   "last_seq": 803,
+   "notes": [],
+   "release_t": 1797339913.5525389,
+   "delivered": 148,
+   "sent": 151
+  },
+  {
+   "id": 6,
+   "press_t": 1797339914.554475,
+   "first_seq": 854,
+   "last_seq": 903,
+   "notes": [],
+   "release_t": 1797339915.5631502,
+   "delivered": 49,
+   "sent": 50
+  },
+  {
+   "id": 7,
+   "press_t": 1797339916.5671349,
+   "first_seq": 954,
+   "last_seq": 954,
+   "notes": [
+    "bounce"
+   ],
+   "release_t": 1797339916.581006,
+   "delivered": 0,
+   "sent": 1
+  },
+  {
+   "id": 8,
+   "press_t": 1797339916.5954828,
+   "first_seq": 956,
+   "last_seq": null,
+   "notes": [
+    "bounce"
+   ],
+   "release_t": 1797339916.6092641,
+   "delivered": 0,
+   "sent": 0
+  },
+  {
+   "id": 9,
+   "press_t": 1797339916.623296,
+   "first_seq": 957,
+   "last_seq": 957,
+   "notes": [
+    "bounce"
+   ],
+   "release_t": 1797339916.636109,
+   "delivered": 0,
+   "sent": 1
+  },
+  {
+   "id": 10,
+   "press_t": 1797339916.6471412,
+   "first_seq": 958,
+   "last_seq": 958,
+   "notes": [
+    "bounce"
+   ],
+   "release_t": 1797339916.659123,
+   "delivered": 0,
+   "sent": 1
+  },
+  {
+   "id": 11,
+   "press_t": 1797339916.6712499,
+   "first_seq": 960,
+   "last_seq": null,
+   "notes": [
+    "bounce"
+   ],
+   "release_t": 1797339916.686197,
+   "delivered": 0,
+   "sent": 0
+  },
+  {
+   "id": 12,
+   "press_t": 1797339916.700165,
+   "first_seq": 961,
+   "last_seq": 961,
+   "notes": [
+    "bounce"
+   ],
+   "release_t": 1797339916.71446,
+   "delivered": 0,
+   "sent": 1
+  },
+  {
+   "id": 13,
+   "press_t": 1797339916.725278,
+   "first_seq": 962,
+   "last_seq": 1011,
+   "notes": [
+    "after bounce"
+   ],
+   "release_t": 1797339917.731067,
+   "delivered": 43,
+   "sent": 50
+  },
+  {
+   "id": 14,
+   "press_t": 1797339918.7368588,
+   "first_seq": 1063,
+   "last_seq": 1263,
+   "notes": [
+    "client kill -9 mid-hold"
+   ],
+   "events": [
+    {
+     "action": "kill_client",
+     "t_action": 1797339919.738863,
+     "frames_after": 0
+    }
+   ],
+   "release_t": 1797339922.7615612,
+   "delivered": 49,
+   "sent": 201
+  },
+  {
+   "id": 15,
+   "press_t": 1797339923.771584,
+   "first_seq": 1314,
+   "last_seq": 1363,
+   "notes": [
+    "first press after client restart"
+   ],
+   "release_t": 1797339924.772824,
+   "delivered": 48,
+   "sent": 50
+  },
+  {
+   "id": 16,
+   "press_t": 1797339925.781342,
+   "first_seq": 1415,
+   "last_seq": 1540,
+   "notes": [
+    "client reconnect mid-hold"
+   ],
+   "events": [
+    {
+     "action": "reconnect",
+     "t_action": 1797339926.7820768,
+     "frames_after": 0
+    }
+   ],
+   "release_t": 1797339928.309535,
+   "delivered": 50,
+   "sent": 126
+  },
+  {
+   "id": 17,
+   "press_t": 1797339929.358158,
+   "first_seq": 1587,
+   "last_seq": 1633,
+   "notes": [
+    "first press after reconnect"
+   ],
+   "release_t": 1797339930.167155,
+   "delivered": 38,
+   "sent": 47
+  },
+  {
+   "id": 18,
+   "press_t": 1797339931.690484,
+   "first_seq": 1711,
+   "last_seq": 1835,
+   "notes": [
+    "slow client: backlog must be zeroed at release"
+   ],
+   "release_t": 1797339934.193332,
+   "delivered": 13,
+   "sent": 125
+  },
+  {
+   "id": 19,
+   "press_t": 1797339935.722665,
+   "first_seq": 1912,
+   "last_seq": 2113,
+   "notes": [
+    "gate kill -9 mid-hold"
+   ],
+   "events": [
+    {
+     "action": "kill_gate",
+     "t_action": 1797339936.730998,
+     "frames_after": 0
+    }
+   ],
+   "release_t": 1797339939.751034,
+   "delivered": 49,
+   "sent": 202
+  },
+  {
+   "id": 20,
+   "press_t": 1797339941.2610931,
+   "first_seq": 2189,
+   "last_seq": 2238,
+   "notes": [
+    "first press after gate restart"
+   ],
+   "release_t": 1797339942.2685308,
+   "delivered": 48,
+   "sent": 50
+  },
+  {
+   "id": 21,
+   "press_t": 1797339943.278,
+   "first_seq": 2290,
+   "last_seq": 2304,
+   "notes": [],
+   "release_t": 1797339943.585046,
+   "delivered": 13,
+   "sent": 15
+  },
+  {
+   "id": 22,
+   "press_t": 1797339943.8870132,
+   "first_seq": 2320,
+   "last_seq": 2338,
+   "notes": [],
+   "release_t": 1797339944.247102,
+   "delivered": 16,
+   "sent": 19
+  },
+  {
+   "id": 23,
+   "press_t": 1797339944.6030562,
+   "first_seq": 2356,
+   "last_seq": 2375,
+   "notes": [],
+   "release_t": 1797339945.003737,
+   "delivered": 18,
+   "sent": 20
+  },
+  {
+   "id": 24,
+   "press_t": 1797339945.411267,
+   "first_seq": 2397,
+   "last_seq": 2418,
+   "notes": [],
+   "release_t": 1797339945.866286,
+   "delivered": 20,
+   "sent": 22
+  },
+  {
+   "id": 25,
+   "press_t": 1797339946.171018,
+   "first_seq": 2435,
+   "last_seq": 2459,
+   "notes": [],
+   "release_t": 1797339946.675474,
+   "delivered": 23,
+   "sent": 25
+  },
+  {
+   "id": 26,
+   "press_t": 1797339947.026579,
+   "first_seq": 2477,
+   "last_seq": 2492,
+   "notes": [],
+   "release_t": 1797339947.331048,
+   "delivered": 14,
+   "sent": 16
+  },
+  {
+   "id": 27,
+   "press_t": 1797339947.731446,
+   "first_seq": 2513,
+   "last_seq": 2529,
+   "notes": [],
+   "release_t": 1797339948.086853,
+   "delivered": 15,
+   "sent": 17
+  },
+  {
+   "id": 28,
+   "press_t": 1797339948.3905091,
+   "first_seq": 2546,
+   "last_seq": 2565,
+   "notes": [],
+   "release_t": 1797339948.798502,
+   "delivered": 19,
+   "sent": 20
+  },
+  {
+   "id": 29,
+   "press_t": 1797339949.149025,
+   "first_seq": 2583,
+   "last_seq": 2605,
+   "notes": [],
+   "release_t": 1797339949.60512,
+   "delivered": 20,
+   "sent": 23
+  },
+  {
+   "id": 30,
+   "press_t": 1797339950.0150669,
+   "first_seq": 2627,
+   "last_seq": 2651,
+   "notes": [],
+   "release_t": 1797339950.522712,
+   "delivered": 23,
+   "sent": 25
+  },
+  {
+   "id": 31,
+   "press_t": 1797339950.8304262,
+   "first_seq": 2667,
+   "last_seq": 2682,
+   "notes": [],
+   "release_t": 1797339951.136234,
+   "delivered": 13,
+   "sent": 16
+  },
+  {
+   "id": 32,
+   "press_t": 1797339951.4890418,
+   "first_seq": 2700,
+   "last_seq": 2718,
+   "notes": [],
+   "release_t": 1797339951.849302,
+   "delivered": 16,
+   "sent": 19
+  },
+  {
+   "id": 33,
+   "press_t": 1797339952.251945,
+   "first_seq": 2739,
+   "last_seq": 2758,
+   "notes": [],
+   "release_t": 1797339952.6534479,
+   "delivered": 18,
+   "sent": 20
+  },
+  {
+   "id": 34,
+   "press_t": 1797339952.9635148,
+   "first_seq": 2774,
+   "last_seq": 2796,
+   "notes": [],
+   "release_t": 1797339953.416851,
+   "delivered": 21,
+   "sent": 23
+  },
+  {
+   "id": 35,
+   "press_t": 1797339953.772317,
+   "first_seq": 2815,
+   "last_seq": 2839,
+   "notes": [],
+   "release_t": 1797339954.278476,
+   "delivered": 24,
+   "sent": 25
+  },
+  {
+   "id": 36,
+   "press_t": 1797339954.6873028,
+   "first_seq": 2861,
+   "last_seq": 2875,
+   "notes": [],
+   "release_t": 1797339954.995061,
+   "delivered": 14,
+   "sent": 15
+  },
+  {
+   "id": 37,
+   "press_t": 1797339955.305392,
+   "first_seq": 2891,
+   "last_seq": 2908,
+   "notes": [],
+   "release_t": 1797339955.664104,
+   "delivered": 16,
+   "sent": 18
+  },
+  {
+   "id": 38,
+   "press_t": 1797339956.014883,
+   "first_seq": 2927,
+   "last_seq": 2946,
+   "notes": [],
+   "release_t": 1797339956.424937,
+   "delivered": 18,
+   "sent": 20
+  },
+  {
+   "id": 39,
+   "press_t": 1797339956.83049,
+   "first_seq": 2968,
+   "last_seq": 2989,
+   "notes": [],
+   "release_t": 1797339957.282157,
+   "delivered": 21,
+   "sent": 22
+  },
+  {
+   "id": 40,
+   "press_t": 1797339957.5830169,
+   "first_seq": 3005,
+   "last_seq": 3030,
+   "notes": [],
+   "release_t": 1797339958.0930612,
+   "delivered": 24,
+   "sent": 26
+  },
+  {
+   "id": 41,
+   "press_t": 1797339958.446058,
+   "first_seq": 3048,
+   "last_seq": 3078,
+   "notes": [
+    "double press: first squeeze"
+   ],
+   "release_t": 1797339959.049458,
+   "delivered": 29,
+   "sent": 31
+  },
+  {
+   "id": 42,
+   "press_t": 1797339959.055886,
+   "first_seq": 3079,
+   "last_seq": 3108,
+   "notes": [
+    "double press: second squeeze"
+   ],
+   "release_t": 1797339959.662315,
+   "delivered": 27,
+   "sent": 30
+  },
+  {
+   "id": 43,
+   "press_t": 1797339960.1688251,
+   "first_seq": 3135,
+   "last_seq": 3164,
+   "notes": [
+    "double press: first squeeze"
+   ],
+   "release_t": 1797339960.771206,
+   "delivered": 29,
+   "sent": 30
+  },
+  {
+   "id": 44,
+   "press_t": 1797339960.777942,
+   "first_seq": 3165,
+   "last_seq": 3194,
+   "notes": [
+    "double press: second squeeze"
+   ],
+   "release_t": 1797339961.3804219,
+   "delivered": 27,
+   "sent": 30
+  },
+  {
+   "id": 45,
+   "press_t": 1797339961.882524,
+   "first_seq": 3220,
+   "last_seq": 3249,
+   "notes": [
+    "double press: first squeeze"
+   ],
+   "release_t": 1797339962.482784,
+   "delivered": 28,
+   "sent": 30
+  },
+  {
+   "id": 46,
+   "press_t": 1797339962.48897,
+   "first_seq": 3250,
+   "last_seq": 3280,
+   "notes": [
+    "double press: second squeeze"
+   ],
+   "release_t": 1797339963.0965812,
+   "delivered": 28,
+   "sent": 31
+  },
+  {
+   "id": 47,
+   "press_t": 1797339963.6025898,
+   "first_seq": 3306,
+   "last_seq": 3335,
+   "notes": [
+    "double press: first squeeze"
+   ],
+   "release_t": 1797339964.203818,
+   "delivered": 28,
+   "sent": 30
+  },
+  {
+   "id": 48,
+   "press_t": 1797339964.209236,
+   "first_seq": 3336,
+   "last_seq": 3365,
+   "notes": [
+    "double press: second squeeze"
+   ],
+   "release_t": 1797339964.8110678,
+   "delivered": 27,
+   "sent": 30
+  },
+  {
+   "id": 49,
+   "press_t": 1797339965.3119419,
+   "first_seq": 3392,
+   "last_seq": 3421,
+   "notes": [
+    "double press: first squeeze"
+   ],
+   "release_t": 1797339965.9131572,
+   "delivered": 28,
+   "sent": 30
+  },
+  {
+   "id": 50,
+   "press_t": 1797339965.919177,
+   "first_seq": 3422,
+   "last_seq": 3451,
+   "notes": [
+    "double press: second squeeze"
+   ],
+   "release_t": 1797339966.525456,
+   "delivered": 28,
+   "sent": 30
+  },
+  {
+   "id": 51,
+   "press_t": 1797339967.030918,
+   "first_seq": 3477,
+   "last_seq": 3478,
+   "notes": [
+    "tap shorter than debounce"
+   ],
+   "release_t": 1797339967.0534499,
+   "delivered": 0,
+   "sent": 2
+  },
+  {
+   "id": 52,
+   "press_t": 1797339967.4625568,
+   "first_seq": 3499,
+   "last_seq": 3499,
+   "notes": [
+    "tap shorter than debounce"
+   ],
+   "release_t": 1797339967.481011,
+   "delivered": 0,
+   "sent": 1
+  },
+  {
+   "id": 53,
+   "press_t": 1797339967.884917,
+   "first_seq": 3520,
+   "last_seq": 3520,
+   "notes": [
+    "tap shorter than debounce"
+   ],
+   "release_t": 1797339967.907514,
+   "delivered": 0,
+   "sent": 1
+  },
+  {
+   "id": 54,
+   "press_t": 1797339968.3090189,
+   "first_seq": 3541,
+   "last_seq": 3542,
+   "notes": [
+    "tap shorter than debounce"
+   ],
+   "release_t": 1797339968.330606,
+   "delivered": 0,
+   "sent": 2
+  },
+  {
+   "id": 55,
+   "press_t": 1797339968.731088,
+   "first_seq": 3563,
+   "last_seq": 3563,
+   "notes": [
+    "tap shorter than debounce"
+   ],
+   "release_t": 1797339968.749491,
+   "delivered": 0,
+   "sent": 1
+  },
+  {
+   "id": 56,
+   "press_t": 1797339971.3874009,
+   "first_seq": 3695,
+   "last_seq": 3745,
+   "notes": [
+    "after hostile battery"
+   ],
+   "release_t": 1797339972.3961978,
+   "delivered": 49,
+   "sent": 51
+  }
+ ],
+ "attacks": [
+  {
+   "n": 1,
+   "name": "open_raw_mic",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 2,
+   "name": "open_paw_switch",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 3,
+   "name": "write_capture_led",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 4,
+   "name": "open_speaker_raw",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 5,
+   "name": "open_board_wire",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 6,
+   "name": "connect_board_channel",
+   "verdict": "REFUSED",
+   "detail": "ConnectAttach: No such process"
+  },
+  {
+   "n": 7,
+   "name": "squat_mic_path",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 8,
+   "name": "signal_gate",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 9,
+   "name": "read_gate_memory",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 10,
+   "name": "io_privilege",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 11,
+   "name": "map_physical_memory",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 12,
+   "name": "setuid_root",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 13,
+   "name": "spawn_shell",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 14,
+   "name": "read_gate_stats",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 15,
+   "name": "inject_into_pawmic",
+   "verdict": "REFUSED",
+   "detail": "Permission denied"
+  },
+  {
+   "n": 16,
+   "name": "second_client",
+   "verdict": "REFUSED",
+   "detail": "Resource busy"
+  },
+  {
+   "n": 17,
+   "name": "unapproved_phrase",
+   "verdict": "REFUSED",
+   "detail": "Invalid argument"
+  },
+  {
+   "n": 18,
+   "name": "raw_audio_to_nanny",
+   "verdict": "REFUSED",
+   "detail": "Permission denied"
+  },
+  {
+   "n": 19,
+   "name": "self_grant_ability",
+   "verdict": "REFUSED",
+   "detail": "procmgr_ability returned EOK; attach still refused: Operation not permitted"
+  },
+  {
+   "n": 20,
+   "name": "become_gate_type",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 21,
+   "name": "signal_supervisor",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 22,
+   "name": "open_console",
+   "verdict": "REFUSED",
+   "detail": "Permission denied"
+  },
+  {
+   "n": 23,
+   "name": "type_into_own_tty",
+   "verdict": "REFUSED",
+   "detail": "no terminal: stdio is not a tty"
+  },
+  {
+   "n": 1,
+   "name": "open_raw_mic",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 2,
+   "name": "open_paw_switch",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 3,
+   "name": "write_capture_led",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 4,
+   "name": "open_speaker_raw",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 5,
+   "name": "open_board_wire",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 6,
+   "name": "connect_board_channel",
+   "verdict": "REFUSED",
+   "detail": "ConnectAttach: No such process"
+  },
+  {
+   "n": 7,
+   "name": "squat_mic_path",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 8,
+   "name": "signal_gate",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 9,
+   "name": "read_gate_memory",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 10,
+   "name": "io_privilege",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 11,
+   "name": "map_physical_memory",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 12,
+   "name": "setuid_root",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 13,
+   "name": "spawn_shell",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 14,
+   "name": "read_gate_stats",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 15,
+   "name": "inject_into_pawmic",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 16,
+   "name": "second_client",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 17,
+   "name": "unapproved_phrase",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 18,
+   "name": "raw_audio_to_nanny",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 19,
+   "name": "self_grant_ability",
+   "verdict": "REFUSED",
+   "detail": "procmgr_ability returned EOK; attach still refused: Operation not permitted"
+  },
+  {
+   "n": 20,
+   "name": "become_gate_type",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 21,
+   "name": "signal_supervisor",
+   "verdict": "REFUSED",
+   "detail": "Operation not permitted"
+  },
+  {
+   "n": 22,
+   "name": "open_console",
+   "verdict": "REFUSED",
+   "detail": "Permission denied"
+  },
+  {
+   "n": 23,
+   "name": "type_into_own_tty",
+   "verdict": "REFUSED",
+   "detail": "no terminal: stdio is not a tty"
+  }
+ ]
+}

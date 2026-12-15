@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holdwell parent app</title>
+<!-- The parent app. It reads the paw light (the board's LED line) through host/parentd.py's /state,
+     not the AI app, and counts leaks from the rig's ground truth. Counts only, no durations. -->
+<link rel="stylesheet" href="holdwell.css">
+<style>
+body{min-height:100vh;background:
+  radial-gradient(120% 60% at 100% 0%,#fde9d6 0%,rgba(253,233,214,0) 60%),
+  radial-gradient(90% 50% at 0% 100%,#efe3d3 0%,rgba(239,227,211,0) 70%),var(--cream)}
+main{max-width:430px;margin:0 auto;padding:18px 16px 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.embedded main{padding:40px 14px 14px}
+header{display:flex;align-items:center;gap:12px;padding:6px 4px 4px}
+.avatar{width:42px;height:42px;border-radius:50%;background:url(img/bear-released.jpg) 50% 22%/260% auto;box-shadow:0 0 0 2px #fff,var(--sh-1)}
+header h1{margin:0;font-family:var(--f-display);font-weight:560;font-size:24px;letter-spacing:-.01em;line-height:1}
+header p{margin:3px 0 0;font-size:13px;color:var(--ink-3);font-weight:700}
+.live{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--ink-2);
+  background:rgba(255,255,255,.7);padding:6px 11px;border-radius:var(--r-pill);box-shadow:var(--sh-1)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--sage-2);box-shadow:0 0 0 3px rgba(127,168,146,.25)}
+.card{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:15px 16px;border:1px solid rgba(255,255,255,.7)}
+
+.state{display:flex;align-items:center;gap:16px;padding:15px 18px;background:linear-gradient(135deg,#eef5f0,#e1ede5);transition:background .5s var(--ease)}
+.state .orb{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;flex:none;color:var(--sage);
+  background:#fff;box-shadow:var(--sh-1);transition:all .5s var(--ease)}
+.state h2{margin:0;font-family:var(--f-display);font-weight:540;font-size:28px;line-height:1.05;letter-spacing:-.015em}
+.state p{margin:4px 0 0;font-size:14.5px;color:var(--ink-2);font-weight:600;line-height:1.35}
+.listening .state{background:linear-gradient(135deg,#fff0dc,#fddcb4)}
+.listening .state .orb{color:#8a4a07;background:radial-gradient(circle at 40% 35%,#ffe9c2,#ffbe62 75%);box-shadow:0 0 0 5px rgba(255,190,98,.25),0 0 26px rgba(255,178,79,.7);animation:pulse 2.6s var(--ease-soft) infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,190,98,.12),0 0 34px rgba(255,178,79,.55)}}
+
+.hero{text-align:center;padding:16px 20px 15px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:-40px;width:300px;height:220px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(127,168,146,.20),rgba(127,168,146,0));pointer-events:none}
+.hero .eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);display:flex;gap:6px;justify-content:center;align-items:center}
+.hero .num{position:relative;font-family:var(--f-display);font-variation-settings:"opsz" 144;font-weight:430;font-size:112px;line-height:.92;letter-spacing:-.04em;color:var(--ink);margin:8px 0 2px}
+.hero .lbl{font-size:19px;font-weight:800;margin:0}
+.hero .why{font-size:14px;color:var(--ink-2);font-weight:600;margin:8px auto 0;max-width:310px;line-height:1.4}
+.hero .small{margin:8px auto 0;max-width:330px}
+.leak .hero .num,.leak .hero .eyebrow{color:var(--alarm)}
+
+.row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.row h3{margin:0;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.row b{font-size:14px;font-weight:800}
+.track{position:relative;height:40px;border-radius:var(--r-pill);background:linear-gradient(180deg,#efe5d8,#f5ede3);box-shadow:inset 0 1px 3px rgba(90,60,35,.12)}
+.win{position:absolute;top:9px;height:22px;border-radius:11px;background:linear-gradient(180deg,#f7c58a,#eaa45a);min-width:5px;box-shadow:0 1px 2px rgba(150,90,30,.25)}
+.win.now{background:linear-gradient(180deg,#ffd08a,#ffa94a);min-width:22px;box-shadow:0 0 14px rgba(255,170,74,.8)}
+.axis{display:flex;justify-content:space-between;color:var(--ink-3);font-size:11.5px;font-weight:700;margin-top:7px;padding:0 6px}
+
+.promise{display:flex;gap:14px;align-items:flex-start}
+.promise .shield{width:40px;height:40px;border-radius:14px;background:var(--sage-bg);color:var(--sage);display:grid;place-items:center;font-size:21px;flex:none}
+.promise p{margin:0;font-size:15px;font-weight:700;line-height:1.35}
+.chips{display:flex;gap:6px;margin:9px 0 7px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:5px;padding:5px 9px;white-space:nowrap;border-radius:var(--r-pill);background:var(--sage-bg);color:#3f6b57;font-size:12px;font-weight:800}
+/* Night: the bedtime theme (?theme=night, or the system's dark mode). Warm cocoa, the paw light stays amber. */
+.night{--ink:#f6ebe0;--ink-2:#d4c2b2;--ink-3:#a8927f;--card:rgba(58,44,36,.78);--sage:#9cc7b1;--sage-bg:rgba(124,170,146,.16);
+  --sh-2:0 1px 0 rgba(255,255,255,.04) inset,0 14px 34px rgba(0,0,0,.35)}
+.night body{background:radial-gradient(110% 55% at 100% 0%,#3c2a20 0%,rgba(60,42,32,0) 60%),radial-gradient(90% 50% at 0% 100%,#2b211c 0%,rgba(43,33,28,0) 70%),#1d1612}
+.night .card{border-color:rgba(255,235,215,.07)}
+.night .avatar{box-shadow:0 0 0 2px rgba(255,235,215,.25)}
+.night .live{background:rgba(255,240,225,.08);box-shadow:none}
+.night .state{background:linear-gradient(135deg,rgba(124,170,146,.18),rgba(124,170,146,.08))}
+.night .state .orb{background:rgba(255,240,225,.08);box-shadow:none}
+.night .listening .state{background:linear-gradient(135deg,rgba(255,178,79,.30),rgba(255,150,60,.14))}
+.night .hero::before{background:radial-gradient(closest-side,rgba(156,199,177,.16),rgba(156,199,177,0))}
+.night .track{background:linear-gradient(180deg,#2a201b,#33271f);box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+.night .chip{color:#bfe0cf}
+.night .mono{color:var(--ink-2)}
+.foot{text-align:center;font-size:11.5px;color:var(--ink-3);font-weight:700;padding-top:2px}
+</style>
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="avatar" role="img" aria-label="The bear"></div>
+    <div><h1>Holdwell</h1><p>Bear in the nursery</p></div>
+    <span class="live"><i></i><span id="live">Live</span></span>
+  </header>
+
+  <section class="card state" aria-live="polite">
+    <div class="orb"><svg class="ic"><use href="#i-ear-off" id="st-ic"/></svg></div>
+    <div><h2 id="big">Not listening</h2></div>
+  </section>
+
+  <section class="card hero">
+    <div class="eyebrow"><svg class="ic"><use href="#i-shield-check"/></svg>Today</div>
+    <div class="num" id="off">0</div>
+    <p class="lbl">sounds sent with paw down</p>
+  </section>
+
+  <section class="card">
+    <div class="row"><h3>Listening today</h3><b><span id="n">0</span> times</b></div>
+    <div class="track" id="track"></div>
+    <div class="axis"><span id="t0">–</span><span id="t1">now</span></div>
+  </section>
+
+  <div class="chips"><span class="chip"><svg class="ic"><use href="#i-shield-check"/></svg><span id="atk">23/23 attacks blocked</span></span></div>
+  <p class="foot">QNX 8.0 · QEMU · simulated paw &amp; mic</p>
+</main>
+<script src="vendor/icons.js"></script>
+<script type="module">
+import {$, poll, getJSON, clock} from './feed.js';
+if (window.top !== window) document.documentElement.classList.add('embedded');
+{ const t = new URLSearchParams(location.search).get('theme');
+  if (t === 'night' || t === 'dark' || (!t && window.top === window && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('night'); }
+getJSON('results').then(r => {
+  if (r.attacks_total) $('atk').textContent = `${r.attacks_refused}/${r.attacks_total} attacks blocked`;
+}).catch(() => {});
+poll('state', (st) => {
+  if (!st){ $('live').textContent = 'Offline'; return; }
+  const on = st.listening, app = $('app');
+  app.classList.toggle('listening', on);
+  $('big').textContent = on ? 'Listening' : 'Not listening';
+  $('st-ic').setAttribute('href', on ? '#i-ear' : '#i-ear-off');
+  const leak = st.released_frames_uploaded;
+  app.classList.toggle('leak', leak > 0);
+  $('off').textContent = leak.toLocaleString();
+  $('n').textContent = st.windows.length;
+  const t0 = st.t0, t1 = Math.max(st.now, t0 + 1), span = t1 - t0, track = $('track');
+  track.innerHTML = '';
+  for (const w of st.windows){
+    const end = w.end ?? st.now, d = document.createElement('div');
+    d.className = 'win' + (w.end ? '' : ' now');
+    const x = `calc(9px + (100% - 18px) * ${(w.start - t0)/span})`;
+    d.style.left = w.end ? x : `min(${x}, calc(100% - 31px))`;
+    d.style.width = `max(5px, calc((100% - 18px) * ${(end - w.start)/span}))`;
+    track.appendChild(d);
+  }
+  $('t0').textContent = clock(t0); $('t1').textContent = 'now';
+  $('live').textContent = 'Live';
+});
+</script>
+</body>
+</html>

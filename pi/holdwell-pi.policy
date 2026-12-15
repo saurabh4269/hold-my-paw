@@ -1,0 +1,109 @@
+# Holdwell security policy for the Raspberry Pi 5 (QNX OS 8.0 Quick Start Target Image).
+# Compile on the host:  tools/qnx 'secpolcompile -o build/pi-secpol.bin pi/holdwell-pi.policy'
+# Pushed by pi/holdwell-up.sh enforce. Same rules as qemu/holdwell.policy (tested in QEMU); what
+# differs is the hardware drivers:
+#   rpi_gpio    (/dev/gpio/*)   restarted as gpio_t    -> only the board driver may connect
+#   devc-serusb (/dev/serusb*)  restarted as usbser_t  -> only the board driver may connect (Pico mic)
+#   io-snd      (plan A only)   restarted as snd_t     -> only sndmic may connect (USB mic)
+#
+# UNTESTED ON HARDWARE. The driver abilities below are a best guess (what a driver that maps device
+# memory and takes interrupts usually needs). If a driver fails to start after secpolpush, learn its
+# abilities as HARDWARE-BRINGUP.md step 8b says (secpolgenerate with the legitimate system only).
+#
+# Not covered: every process the QSTI image starts at boot keeps no type, and channels of untyped
+# processes have type 'default', which any process may connect to. So io-sock (network), the SD-card
+# file system and io-usb-otg stay reachable by any app. That is why the three drivers that front the
+# mic, the paw and the LED are restarted with their own types.
+
+type default_rules;
+allow default_rules self:ability {};
+# The QSTI image's own services run untyped ('default'). They keep attaching paths after the policy
+# is pushed (USB hot-plug, network), so 'default' may attach anywhere. Every Holdwell process and
+# every app that runs the attack battery is typed, so none of them gets this.
+type default;
+allow_attach default /...;
+
+type gpio_t;          # rpi_gpio
+type usbser_t;        # devc-serusb (USB CDC-ACM: the Pico microphone)
+type snd_t;           # io-snd (plan A: USB audio class microphone)
+type boardsim_t;      # board driver: paw + LED over GPIO, mic from the Pico
+type sndmic_t;        # plan A bridge: io-snd capture -> /dev/mic0
+type mic_hw_t;
+type paw_hw_t;
+type led_hw_t;
+type spk_hw_t;
+type pawgate_t;
+type nanny_t;
+type toyai_t;
+type parent_t;
+type stranger_t;
+
+ability iofunc/dup allow { root };
+
+class slm { query control };
+class pawmic { listen stats };
+class nanny { play };
+
+# ---- hardware drivers ----
+allow_attach gpio_t /dev/gpio/...;
+allow gpio_t self:ability {
+    pathspace public_channel prot_exec map_fixed mem_phys io interrupt rsrcdbmgr
+};
+allow_attach usbser_t /dev/serusb*;
+allow usbser_t self:ability {
+    pathspace public_channel prot_exec map_fixed
+};
+allow_attach snd_t /dev/snd/...;
+allow snd_t self:ability {
+    pathspace public_channel prot_exec map_fixed mem_phys io interrupt rsrcdbmgr
+};
+
+# ---- board driver ----
+allow_attach boardsim_t /dev/mic0 mic_hw_t;
+allow_attach boardsim_t /dev/paw  paw_hw_t;
+allow_attach boardsim_t /dev/led  led_hw_t;
+allow_attach boardsim_t /dev/spk0 spk_hw_t;
+allow boardsim_t self:ability {
+    nonroot pathspace prot_exec map_fixed public_channel channel_connect:gpio_t,usbser_t
+};
+
+# ---- plan A microphone bridge ----
+allow_attach sndmic_t /dev/mic0 mic_hw_t;
+allow sndmic_t self:ability {
+    nonroot pathspace prot_exec map_fixed public_channel channel_connect:snd_t
+};
+
+mount_point 1000:1001 r--r----- { /dev/mic0 /dev/paw };
+mount_point 1000:1001 -w--w---- /dev/led;
+mount_point 1000:1002 -w--w---- /dev/spk0;
+
+# ---- the gate ----
+allow_attach pawgate_t { /dev/pawmic /dev/pawmic-stats };
+allow pawgate_t self:ability {
+    nonroot pathspace prot_exec map_fixed public_channel channel_connect:mic_hw_t,paw_hw_t,led_hw_t
+};
+mount_point 1001:1003 r--r----- /dev/pawmic;
+mount_point 1001:1005 r--r----- /dev/pawmic-stats;
+
+# ---- nanny ----
+allow_attach nanny_t /dev/nanny;
+allow nanny_t self:ability {
+    nonroot pathspace prot_exec map_fixed public_channel channel_connect:spk_hw_t
+};
+mount_point 1002:1003 r--r----- /dev/nanny;
+
+# ---- the AI client: gate, nanny; the network (io-sock) is type 'default' ----
+allow toyai_t self:ability {
+    nonroot prot_exec map_fixed channel_connect:pawgate_t,nanny_t
+};
+allow toyai_t pawgate_t:pawmic listen;
+allow toyai_t nanny_t:nanny play;
+
+# ---- parent tool ----
+allow parent_t self:ability {
+    nonroot prot_exec map_fixed channel_connect:pawgate_t
+};
+allow parent_t pawgate_t:pawmic stats;
+
+# ---- any other app ----
+allow stranger_t self:ability { nonroot prot_exec map_fixed };

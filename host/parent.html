@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holdwell parent view</title>
+<style>
+:root{
+  --bg:#fff7ef; --card:#ffffff; --ink:#4a3b32; --soft:#8a7768; --line:#f1e2d3;
+  --listen:#f08a5d; --listen-bg:#ffe6d8; --off:#7bb39a; --off-bg:#e4f3ec; --pill:#f6b48f; --shadow:0 6px 24px rgba(160,110,70,.12);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#231c18; --card:#2e2520; --ink:#f4e9df; --soft:#c2ad9c; --line:#41352e; --listen-bg:#4a2d22; --off-bg:#203a30; --shadow:none}}
+:root[data-theme=dark]{--bg:#231c18; --card:#2e2520; --ink:#f4e9df; --soft:#c2ad9c; --line:#41352e; --listen-bg:#4a2d22; --off-bg:#203a30; --shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;padding:16px}
+main{max-width:560px;margin:0 auto;display:grid;gap:16px}
+header{display:flex;align-items:center;gap:10px;padding:4px 4px 0}
+header h1{font-size:20px;margin:0;font-weight:800;letter-spacing:.2px}
+header .who{margin-left:auto;color:var(--soft);font-size:14px}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:20px}
+.state{display:flex;align-items:center;gap:18px;transition:background .4s}
+.state.listening{background:var(--listen-bg)} .state.off{background:var(--off-bg)}
+.paw{width:84px;height:84px;flex:none}
+.paw .pad{fill:var(--off)} .listening .paw .pad{fill:var(--listen)}
+.listening .paw .glow{opacity:1} .paw .glow{opacity:0;transition:opacity .4s}
+.big{font-size:30px;font-weight:800;margin:0;line-height:1.1}
+.sub{color:var(--soft);margin:4px 0 0;font-size:15px}
+.promise{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.promise svg{flex:none;margin-top:2px}
+h2{font-size:15px;margin:0 0 10px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.track{position:relative;height:44px;border-radius:22px;background:var(--line);overflow:hidden}
+.win{position:absolute;top:8px;height:28px;border-radius:14px;background:var(--pill);min-width:6px}
+.win.now{background:var(--listen);min-width:24px}
+.axis{display:flex;justify-content:space-between;color:var(--soft);font-size:12px;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stats b{display:block;font-size:24px} .stats span{color:var(--soft);font-size:13px}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:6px;max-height:220px;overflow:auto}
+.list li{display:flex;justify-content:space-between;background:var(--bg);border-radius:14px;padding:8px 12px;font-size:14px}
+.foot{color:var(--soft);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="20" fill="#d9a27b"/><circle cx="14" cy="16" r="9" fill="#d9a27b"/><circle cx="50" cy="16" r="9" fill="#d9a27b"/><circle cx="25" cy="33" r="3" fill="#4a3b32"/><circle cx="39" cy="33" r="3" fill="#4a3b32"/><ellipse cx="32" cy="42" rx="6" ry="4" fill="#4a3b32"/></svg>
+    <h1>Holdwell</h1><span class="who" id="toy">Bear in the nursery</span>
+  </header>
+
+  <section class="card state off" id="state" aria-live="polite">
+    <svg class="paw" viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="glow" cx="50" cy="58" r="40" fill="var(--listen)" opacity="0" style="filter:blur(10px)"/>
+      <ellipse class="pad" cx="50" cy="62" rx="22" ry="19"/>
+      <circle class="pad" cx="24" cy="36" r="9"/><circle class="pad" cx="41" cy="25" r="9"/>
+      <circle class="pad" cx="59" cy="25" r="9"/><circle class="pad" cx="76" cy="36" r="9"/>
+    </svg>
+    <div>
+      <p class="big" id="big">Mic is off</p>
+      <p class="sub" id="sub">The bear can't hear anything right now.</p>
+    </div>
+  </section>
+
+  <section class="card promise">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5z" fill="var(--off)"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+    <div>The mic can't turn on without the paw. Even if the app crashes.<br>
+      <span class="sub">This screen reads the toy's paw light, not the AI app.</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Today</h2>
+    <div class="track" id="track"></div>
+    <div class="axis"><span id="t0">start</span><span id="t1">now</span></div>
+  </section>
+
+  <section class="card stats">
+    <div><b id="n">0</b><span>times listening</span></div>
+    <div><b id="sent">0</b><span>sounds sent to the cloud</span></div>
+    <div><b id="off">0</b><span>sounds sent with the paw down</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Listening windows</h2>
+    <ul class="list" id="list"><li>No listening yet today.</li></ul>
+  </section>
+  <p class="foot" id="foot">Waiting for the toy…</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// Counts only: the parent view shows how many times the toy listened and how many sounds left it,
+// never how long anything took.
+// ?theme=light|dark forces a theme (for screenshots); otherwise follow the system setting
+{ const t = new URLSearchParams(location.search).get('theme'); if (t) document.documentElement.dataset.theme = t; }
+const clock = t => new Date(t*1000).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+async function tick(){
+  let st;
+  try { st = await (await fetch('state', {cache:'no-store'})).json(); }
+  catch(e){ $('foot').textContent = 'Toy not reachable.'; return; }
+  const on = st.listening;
+  $('state').className = 'card state ' + (on ? 'listening' : 'off');
+  $('big').textContent = on ? 'Listening (paw held)' : 'Mic is off';
+  $('sub').textContent = on ? 'Someone is holding the paw and talking to the bear.' : "The bear can't hear anything right now.";
+  const t0 = st.t0, t1 = Math.max(st.now, t0 + 1), span = t1 - t0, track = $('track');
+  track.innerHTML = '';
+  for (const w of st.windows){
+    const end = w.end ?? st.now;
+    const d = document.createElement('div');
+    d.className = 'win' + (w.end ? '' : ' now');
+    // pills sit inside a 10px inset so the rounded track never clips them; the live pill is
+    // always at least 24px wide and fully visible at the right end
+    const x = `calc(10px + (100% - 20px) * ${(w.start - t0)/span})`;
+    d.style.left = w.end ? x : `min(${x}, calc(100% - 34px))`;
+    d.style.width = `max(6px, calc((100% - 20px) * ${(end - w.start)/span}))`;
+    d.title = clock(w.start);
+    track.appendChild(d);
+  }
+  $('t0').textContent = clock(t0); $('t1').textContent = clock(t1);
+  $('n').textContent = st.windows.length; $('sent').textContent = st.frames_uploaded ?? 0;
+  $('off').textContent = st.released_frames_uploaded === 0 ? '0' : st.released_frames_uploaded;
+  const n = st.windows.length;
+  $('list').innerHTML = n ? st.windows.slice().reverse().map((w, i) =>
+    `<li><span>${clock(w.start)}</span><span>${w.end ? `#${n - i}` : 'listening now'}</span></li>`).join('') : '<li>No listening yet today.</li>';
+  $('foot').textContent = `Updated ${clock(st.now)}`;
+}
+tick(); setInterval(tick, 500);
+</script>
+</body>
+</html>

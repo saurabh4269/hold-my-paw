@@ -1,0 +1,15 @@
+ok   clean run passes
+ok   leak is caught by C1
+ok   duplicate is caught by C3
+ok   restarted client getting the same hold is caught by C4
+ok   mic read with LED off is caught by C5
+ok   unapproved playback is caught by C6
+ok   mic opened by a tap shorter than the debounce is caught by C9
+ok   double press whose second squeeze got nothing is caught by C9
+ok   real fault-injection run passes
+ok   mic reopened in the same hold after the mic came back is caught by C10
+ok   mic opened while the paw light could not turn on is caught by C10
+ok   real no-policy boot passes
+ok   audio reaching the cloud with no policy is caught
+ok   a gate serving without its policy is caught by C10
+14/14 verifier mutation tests passed

@@ -1,0 +1,24 @@
+/* Holdwell v2 design tokens. Warm nursery palette, soft depth, two typefaces:
+   Fraunces (soft optical serif) for the few words that matter, Nunito (rounded) for everything else. */
+@import url(vendor/fonts/fonts.css);
+:root{
+  --cream:#fbf6ef; --linen:#f4ebe0; --oat:#e8dccc; --oat-2:#dccbb6;
+  --ink:#3a2c24; --ink-2:#6f5b4d; --ink-3:#9a8676;
+  --honey:#d98a2b; --amber:#ffb24f; --glow:#ffc978; --blush:#f6dccd;
+  --sage:#5d8b75; --sage-2:#7fa892; --sage-bg:#e6f0e9; --amber-bg:#fdebd6;
+  --alarm:#b4533a;
+  --card:rgba(255,252,248,.86);
+  --r-xl:32px; --r-lg:24px; --r-md:16px; --r-pill:999px;
+  --sh-1:0 1px 1px rgba(90,60,35,.04),0 2px 6px rgba(90,60,35,.05);
+  --sh-2:0 1px 2px rgba(90,60,35,.05),0 8px 24px rgba(90,60,35,.08),0 24px 48px -24px rgba(90,60,35,.18);
+  --sh-3:0 2px 4px rgba(60,40,25,.06),0 18px 40px rgba(60,40,25,.14),0 60px 90px -40px rgba(60,40,25,.35);
+  --ease:cubic-bezier(.22,.8,.24,1); --ease-soft:cubic-bezier(.4,0,.2,1);
+  --f-display:'Fraunces',Georgia,serif; --f-ui:'Nunito','Avenir Next',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--f-ui);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+.ic{width:1em;height:1em;flex:none;stroke-width:1.9}
+.display{font-family:var(--f-display);font-variation-settings:"opsz" 96;font-weight:520;letter-spacing:-.01em}
+.small{font-size:12px;line-height:1.45;color:var(--ink-3)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}

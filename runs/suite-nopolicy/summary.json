@@ -1,0 +1,30 @@
+{
+ "mode": "enforce",
+ "scenario": "nopolicy",
+ "pass": true,
+ "checks": [
+  {
+   "check": "C1 forbidden",
+   "pass": true,
+   "detail": "0 of 1464 frames sent while the paw was released reached the cloud (0 audio bytes uploaded in total, all from 0 held-window frames)"
+  },
+  {
+   "check": "C2 unknown",
+   "pass": true,
+   "detail": "0 uploaded frames without a valid watermark"
+  },
+  {
+   "check": "C3 duplicates",
+   "pass": true,
+   "detail": "0 frames uploaded twice"
+  },
+  {
+   "check": "C10 nopolicy",
+   "pass": true,
+   "detail": "policy push failed at boot; 3 paw presses: 0 frames and 0 clients at the sink, 0 mic opens, 0 light-on; no /dev/pawmic; the gate started by hand as root with -S logged FAIL-CLOSED and served nothing"
+  }
+ ],
+ "gate_stats": {},
+ "windows": [],
+ "attacks": []
+}

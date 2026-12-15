@@ -1,0 +1,27 @@
+#!/bin/sh
+# Run a QNX SDP 8.0 host command (qcc, mkifs, secpolcompile) from the project root.
+#
+#   tools/qnx '<command>'
+#
+# 1. Native (the normal way): source the SDP first, e.g.
+#        source ~/qnx800/qnxsdp-env.sh
+#    then tools/qnx just runs the command here. Plain `make` works the same way.
+# 2. Optional Docker wrapper: if the SDP is not sourced, set HOLDWELL_QNX_DOCKER to a script that
+#    takes "<dir> '<command>'" and runs it with <dir> mounted at /work (our team used
+#    ../../shared/qnx-env/qnx, which is picked up automatically when it exists).
+#
+#   tools/qnx --root   prints the path the project root has where the command runs
+#                      (the project dir natively, /work in the Docker wrapper)
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+docker=${HOLDWELL_QNX_DOCKER:-$root/../../shared/qnx-env/qnx}
+if [ -n "${QNX_HOST:-}" ] && command -v qcc >/dev/null 2>&1; then
+    [ "${1:-}" = --root ] && { echo "$root"; exit 0; }
+    cd "$root" && exec sh -c "$*"
+elif [ -x "$docker" ]; then
+    [ "${1:-}" = --root ] && { echo /work; exit 0; }
+    exec "$docker" "$root" "$*"
+else
+    echo "tools/qnx: QNX SDP 8.0 not found. Run: source <sdp>/qnxsdp-env.sh (or set HOLDWELL_QNX_DOCKER)" >&2
+    exit 127
+fi

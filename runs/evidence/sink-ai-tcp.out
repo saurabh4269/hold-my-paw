@@ -1,0 +1,2 @@
+toy uploaded 170 frames of TTS speech ("Can you tell me a story about a dragon?"); the toy received reply type Y, phrase id 1: 'That sounds like a great idea!'
+sink log reply line: {"ev": "reply", "phrase": 1, "n": 1, "pid": 4242, "source": "ai", "heard_words": 9, "t": 1797336177.6289}

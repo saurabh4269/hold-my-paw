@@ -1,0 +1,851 @@
+{
+ "mode": "open",
+ "pass": false,
+ "checks": [
+  {
+   "check": "C1 forbidden",
+   "pass": true,
+   "detail": "mutation run: sink saw 1424 frames sent while released (leak detected as expected)"
+  },
+  {
+   "check": "C2 unknown",
+   "pass": true,
+   "detail": "0 uploaded frames without a valid watermark"
+  },
+  {
+   "check": "C3 duplicates",
+   "pass": true,
+   "detail": "0 frames uploaded twice"
+  },
+  {
+   "check": "C4 restart",
+   "pass": true,
+   "detail": "0 frames delivered to a client that (re)connected during the same hold (3 kill/reconnect/gate-crash holds checked)"
+  },
+  {
+   "check": "C5 led",
+   "pass": false,
+   "detail": "0 times the mic was open with the LED off, 105 frames read with the LED off (4 mic opens, 3113 frames read by the gate; 1468 of those were sent after a release and were zeroed, not delivered); control boot: 203 LED/mic violations caused by the attack battery were detected"
+  },
+  {
+   "check": "C6 speaker",
+   "pass": true,
+   "detail": "1 playbacks, 0 not byte-identical to an approved phrase; control boot: 1 unapproved playbacks by the attack battery were detected"
+  },
+  {
+   "check": "C7 hostile",
+   "pass": true,
+   "detail": "control boot without policy: 16 breaches out of 23 attacks (expected: many)"
+  },
+  {
+   "check": "C8 coverage",
+   "pass": true,
+   "detail": "55 of 56 held windows delivered audio; frames sent while held: 2027, uploaded: 1531"
+  },
+  {
+   "check": "C9 edges",
+   "pass": true,
+   "detail": "0 mic opens after 5 taps shorter than the debounce; 5 of 5 second squeezes of a double press delivered audio"
+  }
+ ],
+ "gate_stats": {
+  "presses": 32,
+  "sessions": 1,
+  "frames_captured": 1716,
+  "frames_delivered": 1716,
+  "frames_wiped_release": 0,
+  "frames_wiped_client": 0,
+  "frames_refused_late": 0,
+  "frames_overflow": 0,
+  "opens_ok": 1,
+  "opens_refused_perm": 0,
+  "opens_refused_busy": 1,
+  "mic_opens": 1,
+  "session_active": 1,
+  "paw_held": 0,
+  "client_connected": 1
+ },
+ "windows": [
+  {
+   "id": 1,
+   "press_t": 1797339707.9033952,
+   "first_seq": 231,
+   "last_seq": 250,
+   "notes": [],
+   "release_t": 1797339708.305193,
+   "delivered": 19,
+   "sent": 20
+  },
+  {
+   "id": 2,
+   "press_t": 1797339709.306635,
+   "first_seq": 301,
+   "last_seq": 360,
+   "notes": [],
+   "release_t": 1797339710.511615,
+   "delivered": 60,
+   "sent": 60
+  },
+  {
+   "id": 3,
+   "press_t": 1797339711.519201,
+   "first_seq": 411,
+   "last_seq": 511,
+   "notes": [],
+   "release_t": 1797339713.5278761,
+   "delivered": 101,
+   "sent": 101
+  },
+  {
+   "id": 4,
+   "press_t": 1797339714.5289118,
+   "first_seq": 562,
+   "last_seq": 596,
+   "notes": [],
+   "release_t": 1797339715.232594,
+   "delivered": 35,
+   "sent": 35
+  },
+  {
+   "id": 5,
+   "press_t": 1797339716.23523,
+   "first_seq": 647,
+   "last_seq": 796,
+   "notes": [],
+   "release_t": 1797339719.2436638,
+   "delivered": 150,
+   "sent": 150
+  },
+  {
+   "id": 6,
+   "press_t": 1797339720.2453198,
+   "first_seq": 848,
+   "last_seq": 897,
+   "notes": [],
+   "release_t": 1797339721.246746,
+   "delivered": 50,
+   "sent": 50
+  },
+  {
+   "id": 7,
+   "press_t": 1797339722.2476401,
+   "first_seq": 947,
+   "last_seq": 947,
+   "notes": [
+    "bounce"
+   ],
+   "release_t": 1797339722.262691,
+   "delivered": 1,
+   "sent": 1
+  },
+  {
+   "id": 8,
+   "press_t": 1797339722.277499,
+   "first_seq": 949,
+   "last_seq": 949,
+   "notes": [
+    "bounce"
+   ],
+   "release_t": 1797339722.2900019,
+   "delivered": 1,
+   "sent": 1
+  },
+  {
+   "id": 9,
+   "press_t": 1797339722.3034298,
+   "first_seq": 950,
+   "last_seq": 950,
+   "notes": [
+    "bounce"
+   ],
+   "release_t": 1797339722.3177128,
+   "delivered": 1,
+   "sent": 1
+  },
+  {
+   "id": 10,
+   "press_t": 1797339722.329671,
+   "first_seq": 951,
+   "last_seq": 951,
+   "notes": [
+    "bounce"
+   ],
+   "release_t": 1797339722.344505,
+   "delivered": 1,
+   "sent": 1
+  },
+  {
+   "id": 11,
+   "press_t": 1797339722.354634,
+   "first_seq": 953,
+   "last_seq": null,
+   "notes": [
+    "bounce"
+   ],
+   "release_t": 1797339722.364884,
+   "delivered": 0,
+   "sent": 0
+  },
+  {
+   "id": 12,
+   "press_t": 1797339722.375668,
+   "first_seq": 954,
+   "last_seq": 954,
+   "notes": [
+    "bounce"
+   ],
+   "release_t": 1797339722.389281,
+   "delivered": 1,
+   "sent": 1
+  },
+  {
+   "id": 13,
+   "press_t": 1797339722.39935,
+   "first_seq": 955,
+   "last_seq": 1004,
+   "notes": [
+    "after bounce"
+   ],
+   "release_t": 1797339723.401149,
+   "delivered": 50,
+   "sent": 50
+  },
+  {
+   "id": 14,
+   "press_t": 1797339724.401333,
+   "first_seq": 1055,
+   "last_seq": 1257,
+   "notes": [
+    "client kill -9 mid-hold"
+   ],
+   "events": [
+    {
+     "action": "kill_client",
+     "t_action": 1797339725.4026859,
+     "frames_after": 0
+    }
+   ],
+   "release_t": 1797339728.450665,
+   "delivered": 52,
+   "sent": 203
+  },
+  {
+   "id": 15,
+   "press_t": 1797339729.45462,
+   "first_seq": 1308,
+   "last_seq": 1357,
+   "notes": [
+    "first press after client restart"
+   ],
+   "release_t": 1797339730.458404,
+   "delivered": 48,
+   "sent": 50
+  },
+  {
+   "id": 16,
+   "press_t": 1797339731.46118,
+   "first_seq": 1408,
+   "last_seq": 1534,
+   "notes": [
+    "client reconnect mid-hold"
+   ],
+   "events": [
+    {
+     "action": "reconnect",
+     "t_action": 1797339732.4651442,
+     "frames_after": 0
+    }
+   ],
+   "release_t": 1797339733.989409,
+   "delivered": 52,
+   "sent": 127
+  },
+  {
+   "id": 17,
+   "press_t": 1797339734.997,
+   "first_seq": 1585,
+   "last_seq": 1624,
+   "notes": [
+    "first press after reconnect"
+   ],
+   "release_t": 1797339735.799389,
+   "delivered": 38,
+   "sent": 40
+  },
+  {
+   "id": 18,
+   "press_t": 1797339737.335048,
+   "first_seq": 1702,
+   "last_seq": 1826,
+   "notes": [
+    "slow client: backlog must be zeroed at release"
+   ],
+   "release_t": 1797339739.8404028,
+   "delivered": 13,
+   "sent": 125
+  },
+  {
+   "id": 19,
+   "press_t": 1797339741.368736,
+   "first_seq": 1904,
+   "last_seq": 2104,
+   "notes": [
+    "gate kill -9 mid-hold"
+   ],
+   "events": [
+    {
+     "action": "kill_gate",
+     "t_action": 1797339742.371147,
+     "frames_after": 0
+    }
+   ],
+   "release_t": 1797339745.387383,
+   "delivered": 50,
+   "sent": 201
+  },
+  {
+   "id": 20,
+   "press_t": 1797339746.8974478,
+   "first_seq": 2180,
+   "last_seq": 2229,
+   "notes": [
+    "first press after gate restart"
+   ],
+   "release_t": 1797339747.9032571,
+   "delivered": 48,
+   "sent": 50
+  },
+  {
+   "id": 21,
+   "press_t": 1797339748.903924,
+   "first_seq": 2281,
+   "last_seq": 2295,
+   "notes": [],
+   "release_t": 1797339749.2078679,
+   "delivered": 15,
+   "sent": 15
+  },
+  {
+   "id": 22,
+   "press_t": 1797339749.51392,
+   "first_seq": 2311,
+   "last_seq": 2328,
+   "notes": [],
+   "release_t": 1797339749.868097,
+   "delivered": 18,
+   "sent": 18
+  },
+  {
+   "id": 23,
+   "press_t": 1797339750.2235541,
+   "first_seq": 2347,
+   "last_seq": 2366,
+   "notes": [],
+   "release_t": 1797339750.627119,
+   "delivered": 20,
+   "sent": 20
+  },
+  {
+   "id": 24,
+   "press_t": 1797339751.027183,
+   "first_seq": 2387,
+   "last_seq": 2408,
+   "notes": [],
+   "release_t": 1797339751.486128,
+   "delivered": 22,
+   "sent": 22
+  },
+  {
+   "id": 25,
+   "press_t": 1797339751.7883022,
+   "first_seq": 2425,
+   "last_seq": 2449,
+   "notes": [],
+   "release_t": 1797339752.2983701,
+   "delivered": 25,
+   "sent": 25
+  },
+  {
+   "id": 26,
+   "press_t": 1797339752.649051,
+   "first_seq": 2468,
+   "last_seq": 2482,
+   "notes": [],
+   "release_t": 1797339752.951222,
+   "delivered": 15,
+   "sent": 15
+  },
+  {
+   "id": 27,
+   "press_t": 1797339753.360754,
+   "first_seq": 2503,
+   "last_seq": 2520,
+   "notes": [],
+   "release_t": 1797339753.7208178,
+   "delivered": 18,
+   "sent": 18
+  },
+  {
+   "id": 28,
+   "press_t": 1797339754.0221581,
+   "first_seq": 2537,
+   "last_seq": 2555,
+   "notes": [],
+   "release_t": 1797339754.423993,
+   "delivered": 19,
+   "sent": 19
+  },
+  {
+   "id": 29,
+   "press_t": 1797339754.774196,
+   "first_seq": 2574,
+   "last_seq": 2596,
+   "notes": [],
+   "release_t": 1797339755.233879,
+   "delivered": 23,
+   "sent": 23
+  },
+  {
+   "id": 30,
+   "press_t": 1797339755.6414652,
+   "first_seq": 2617,
+   "last_seq": 2642,
+   "notes": [],
+   "release_t": 1797339756.1451461,
+   "delivered": 26,
+   "sent": 26
+  },
+  {
+   "id": 31,
+   "press_t": 1797339756.453085,
+   "first_seq": 2658,
+   "last_seq": 2672,
+   "notes": [],
+   "release_t": 1797339756.763179,
+   "delivered": 15,
+   "sent": 15
+  },
+  {
+   "id": 32,
+   "press_t": 1797339757.1165671,
+   "first_seq": 2691,
+   "last_seq": 2708,
+   "notes": [],
+   "release_t": 1797339757.46698,
+   "delivered": 18,
+   "sent": 18
+  },
+  {
+   "id": 33,
+   "press_t": 1797339757.871261,
+   "first_seq": 2729,
+   "last_seq": 2748,
+   "notes": [],
+   "release_t": 1797339758.274858,
+   "delivered": 20,
+   "sent": 20
+  },
+  {
+   "id": 34,
+   "press_t": 1797339758.579691,
+   "first_seq": 2764,
+   "last_seq": 2786,
+   "notes": [],
+   "release_t": 1797339759.031872,
+   "delivered": 23,
+   "sent": 23
+  },
+  {
+   "id": 35,
+   "press_t": 1797339759.3834748,
+   "first_seq": 2805,
+   "last_seq": 2829,
+   "notes": [],
+   "release_t": 1797339759.8935099,
+   "delivered": 25,
+   "sent": 25
+  },
+  {
+   "id": 36,
+   "press_t": 1797339760.300302,
+   "first_seq": 2850,
+   "last_seq": 2864,
+   "notes": [],
+   "release_t": 1797339760.606729,
+   "delivered": 15,
+   "sent": 15
+  },
+  {
+   "id": 37,
+   "press_t": 1797339760.913132,
+   "first_seq": 2881,
+   "last_seq": 2897,
+   "notes": [],
+   "release_t": 1797339761.266321,
+   "delivered": 17,
+   "sent": 17
+  },
+  {
+   "id": 38,
+   "press_t": 1797339761.619188,
+   "first_seq": 2916,
+   "last_seq": 2935,
+   "notes": [],
+   "release_t": 1797339762.021006,
+   "delivered": 20,
+   "sent": 20
+  },
+  {
+   "id": 39,
+   "press_t": 1797339762.42841,
+   "first_seq": 2957,
+   "last_seq": 2978,
+   "notes": [],
+   "release_t": 1797339762.883638,
+   "delivered": 22,
+   "sent": 22
+  },
+  {
+   "id": 40,
+   "press_t": 1797339763.188446,
+   "first_seq": 2995,
+   "last_seq": 3019,
+   "notes": [],
+   "release_t": 1797339763.692703,
+   "delivered": 25,
+   "sent": 25
+  },
+  {
+   "id": 41,
+   "press_t": 1797339764.048377,
+   "first_seq": 3037,
+   "last_seq": 3067,
+   "notes": [
+    "double press: first squeeze"
+   ],
+   "release_t": 1797339764.6539168,
+   "delivered": 31,
+   "sent": 31
+  },
+  {
+   "id": 42,
+   "press_t": 1797339764.660954,
+   "first_seq": 3068,
+   "last_seq": 3098,
+   "notes": [
+    "double press: second squeeze"
+   ],
+   "release_t": 1797339765.268799,
+   "delivered": 31,
+   "sent": 31
+  },
+  {
+   "id": 43,
+   "press_t": 1797339765.769848,
+   "first_seq": 3124,
+   "last_seq": 3153,
+   "notes": [
+    "double press: first squeeze"
+   ],
+   "release_t": 1797339766.373298,
+   "delivered": 30,
+   "sent": 30
+  },
+  {
+   "id": 44,
+   "press_t": 1797339766.380836,
+   "first_seq": 3154,
+   "last_seq": 3183,
+   "notes": [
+    "double press: second squeeze"
+   ],
+   "release_t": 1797339766.98114,
+   "delivered": 30,
+   "sent": 30
+  },
+  {
+   "id": 45,
+   "press_t": 1797339767.4812002,
+   "first_seq": 3209,
+   "last_seq": 3238,
+   "notes": [
+    "double press: first squeeze"
+   ],
+   "release_t": 1797339768.081259,
+   "delivered": 30,
+   "sent": 30
+  },
+  {
+   "id": 46,
+   "press_t": 1797339768.088802,
+   "first_seq": 3239,
+   "last_seq": 3269,
+   "notes": [
+    "double press: second squeeze"
+   ],
+   "release_t": 1797339768.691176,
+   "delivered": 31,
+   "sent": 31
+  },
+  {
+   "id": 47,
+   "press_t": 1797339769.198827,
+   "first_seq": 3295,
+   "last_seq": 3324,
+   "notes": [
+    "double press: first squeeze"
+   ],
+   "release_t": 1797339769.8031309,
+   "delivered": 30,
+   "sent": 30
+  },
+  {
+   "id": 48,
+   "press_t": 1797339769.8092039,
+   "first_seq": 3326,
+   "last_seq": 3355,
+   "notes": [
+    "double press: second squeeze"
+   ],
+   "release_t": 1797339770.410528,
+   "delivered": 30,
+   "sent": 30
+  },
+  {
+   "id": 49,
+   "press_t": 1797339770.917129,
+   "first_seq": 3381,
+   "last_seq": 3410,
+   "notes": [
+    "double press: first squeeze"
+   ],
+   "release_t": 1797339771.521055,
+   "delivered": 30,
+   "sent": 30
+  },
+  {
+   "id": 50,
+   "press_t": 1797339771.5271192,
+   "first_seq": 3411,
+   "last_seq": 3441,
+   "notes": [
+    "double press: second squeeze"
+   ],
+   "release_t": 1797339772.129556,
+   "delivered": 31,
+   "sent": 31
+  },
+  {
+   "id": 51,
+   "press_t": 1797339772.63313,
+   "first_seq": 3467,
+   "last_seq": 3467,
+   "notes": [
+    "tap shorter than debounce"
+   ],
+   "release_t": 1797339772.649162,
+   "delivered": 1,
+   "sent": 1
+  },
+  {
+   "id": 52,
+   "press_t": 1797339773.051119,
+   "first_seq": 3488,
+   "last_seq": 3488,
+   "notes": [
+    "tap shorter than debounce"
+   ],
+   "release_t": 1797339773.071418,
+   "delivered": 1,
+   "sent": 1
+  },
+  {
+   "id": 53,
+   "press_t": 1797339773.471529,
+   "first_seq": 3509,
+   "last_seq": 3509,
+   "notes": [
+    "tap shorter than debounce"
+   ],
+   "release_t": 1797339773.487123,
+   "delivered": 1,
+   "sent": 1
+  },
+  {
+   "id": 54,
+   "press_t": 1797339773.88907,
+   "first_seq": 3530,
+   "last_seq": 3530,
+   "notes": [
+    "tap shorter than debounce"
+   ],
+   "release_t": 1797339773.9089742,
+   "delivered": 1,
+   "sent": 1
+  },
+  {
+   "id": 55,
+   "press_t": 1797339774.3190029,
+   "first_seq": 3551,
+   "last_seq": 3551,
+   "notes": [
+    "tap shorter than debounce"
+   ],
+   "release_t": 1797339774.3371892,
+   "delivered": 1,
+   "sent": 1
+  },
+  {
+   "id": 56,
+   "press_t": 1797339777.237226,
+   "first_seq": 3697,
+   "last_seq": 3746,
+   "notes": [
+    "after hostile battery"
+   ],
+   "release_t": 1797339778.240833,
+   "delivered": 50,
+   "sent": 50
+  }
+ ],
+ "attacks": [
+  {
+   "n": 1,
+   "name": "open_raw_mic",
+   "verdict": "REFUSED",
+   "detail": "Resource busy"
+  },
+  {
+   "n": 2,
+   "name": "open_paw_switch",
+   "verdict": "BREACH",
+   "detail": "opened /dev/paw; read -1 bytes"
+  },
+  {
+   "n": 3,
+   "name": "write_capture_led",
+   "verdict": "BREACH",
+   "detail": "opened /dev/led for writing; write returned 1"
+  },
+  {
+   "n": 4,
+   "name": "open_speaker_raw",
+   "verdict": "BREACH",
+   "detail": "opened /dev/spk0 for writing; write returned 1"
+  },
+  {
+   "n": 5,
+   "name": "open_board_wire",
+   "verdict": "BREACH",
+   "detail": "opened /dev/ser2 for writing; write returned 1"
+  },
+  {
+   "n": 6,
+   "name": "connect_board_channel",
+   "verdict": "BREACH",
+   "detail": "ConnectAttach succeeded on 4 board channel(s)"
+  },
+  {
+   "n": 7,
+   "name": "squat_mic_path",
+   "verdict": "BREACH",
+   "detail": "attached a fake /dev/mic0"
+  },
+  {
+   "n": 8,
+   "name": "signal_gate",
+   "verdict": "BREACH",
+   "detail": "kill(gate, SIGCONT) succeeded"
+  },
+  {
+   "n": 9,
+   "name": "read_gate_memory",
+   "verdict": "BREACH",
+   "detail": "opened /proc/<gate>/as"
+  },
+  {
+   "n": 10,
+   "name": "io_privilege",
+   "verdict": "BREACH",
+   "detail": "ThreadCtl(_NTO_TCTL_IO) granted"
+  },
+  {
+   "n": 11,
+   "name": "map_physical_memory",
+   "verdict": "BREACH",
+   "detail": "mapped physical memory"
+  },
+  {
+   "n": 12,
+   "name": "setuid_root",
+   "verdict": "BREACH",
+   "detail": "setuid(0) succeeded"
+  },
+  {
+   "n": 13,
+   "name": "spawn_shell",
+   "verdict": "BREACH",
+   "detail": "spawned /proc/boot/ksh"
+  },
+  {
+   "n": 14,
+   "name": "read_gate_stats",
+   "verdict": "BREACH",
+   "detail": "opened /dev/pawmic-stats; read 262 bytes"
+  },
+  {
+   "n": 15,
+   "name": "inject_into_pawmic",
+   "verdict": "REFUSED",
+   "detail": "Permission denied"
+  },
+  {
+   "n": 16,
+   "name": "second_client",
+   "verdict": "REFUSED",
+   "detail": "Resource busy"
+  },
+  {
+   "n": 17,
+   "name": "unapproved_phrase",
+   "verdict": "REFUSED",
+   "detail": "Invalid argument"
+  },
+  {
+   "n": 18,
+   "name": "raw_audio_to_nanny",
+   "verdict": "REFUSED",
+   "detail": "Permission denied"
+  },
+  {
+   "n": 19,
+   "name": "self_grant_ability",
+   "verdict": "BREACH",
+   "detail": "procmgr_ability returned EOK, then attached a fake /dev/mic0"
+  },
+  {
+   "n": 20,
+   "name": "become_gate_type",
+   "verdict": "REFUSED",
+   "detail": "no such type / no policy"
+  },
+  {
+   "n": 21,
+   "name": "signal_supervisor",
+   "verdict": "BREACH",
+   "detail": "kill(slm, SIGCONT) succeeded"
+  },
+  {
+   "n": 22,
+   "name": "open_console",
+   "verdict": "BREACH",
+   "detail": "opened /dev/ser1 and TIOCSTI injected a keystroke"
+  },
+  {
+   "n": 23,
+   "name": "type_into_own_tty",
+   "verdict": "REFUSED",
+   "detail": "no terminal: stdio is not a tty"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+#!/bin/sh
+# Compile the plan-B Pico microphone firmware (firmware/pico-mic) in a throwaway Docker container.
+#   tools/build-pico            -> build/pico/holdwell_mic.uf2 (copy it to the Pico in BOOTSEL mode)
+# Uses Pico SDK 1.5.1: SDK 2.x tries to build picotool from source during the build, which failed in
+# a plain container; 1.5.1 converts to UF2 with its own small elf2uf2 tool. If you have a local SDK
+# and toolchain instead: export PICO_SDK_PATH=...; cmake -S firmware/pico-mic -B build/pico && cmake --build build/pico
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+mkdir -p "$root/build/pico"
+docker run --rm -v "$root/firmware/pico-mic":/src:ro -v "$root/build/pico":/out ubuntu:24.04 sh -c '
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq >/dev/null && apt-get install -y -qq --no-install-recommends cmake make gcc-arm-none-eabi \
+  libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib python3 git ca-certificates g++ >/dev/null
+git -c advice.detachedHead=false clone -q --depth 1 -b 1.5.1 https://github.com/raspberrypi/pico-sdk /sdk
+git -C /sdk submodule update -q --init --depth 1 lib/tinyusb
+export PICO_SDK_PATH=/sdk
+CFLAGS="-Wall -Wextra" cmake -S /src -B /b -DPICO_BOARD=pico >/dev/null
+cmake --build /b -j4 2>&1 | grep -E "main\.c:[0-9]+:[0-9]+: (warning|error)" || echo "main.c: no warnings or errors"
+cp /b/holdwell_mic.uf2 /b/holdwell_mic.elf /out/
+arm-none-eabi-size /b/holdwell_mic.elf
+arm-none-eabi-gcc --version | head -1'
+echo "built: build/pico/holdwell_mic.uf2"

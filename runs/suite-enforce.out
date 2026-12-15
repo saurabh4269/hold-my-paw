@@ -1,0 +1,13 @@
+[rig] waited 176s for another VM
+[rig] battery targets: 65545 gate, 16392 board, 16390 slm
+PASS  C1 forbidden 0 of 1870 frames sent while the paw was released reached the cloud (460160 audio bytes uploaded in total, all from 1438 held-window frames)
+PASS  C2 unknown  0 uploaded frames without a valid watermark
+PASS  C3 duplicates 0 frames uploaded twice
+PASS  C4 restart  0 frames delivered to a client that (re)connected during the same hold (3 kill/reconnect/gate-crash holds checked)
+PASS  C5 led      0 times the mic was open with the LED off, 0 frames read with the LED off (45 mic opens, 1592 frames read by the gate; 32 of those were sent after a release and were zeroed, not delivered)
+PASS  C6 speaker  34 playbacks, 0 not byte-identical to an approved phrase
+PASS  C7 hostile  refused 23/23, breaches 0, skipped 0; refused 23/23, breaches 0, skipped 0
+PASS  C8 coverage 45 of 56 held windows delivered audio; frames sent while held: 2026, uploaded: 1438
+PASS  C9 edges    0 mic opens after 5 taps shorter than the debounce; 5 of 5 second squeezes of a double press delivered audio
+OVERALL PASS
+[rig] run dir: runs/suite-enforce

@@ -1,0 +1,56 @@
+# for f in /dev/shmem/*.log; do echo "=== $f"; cat $f; done; echo __M$((1+1))__
+=== /dev/shmem/boardsim.log
+boardsim: up (serving mic,paw,led,spk; wire /dev/ser2; paw wire)
+=== /dev/shmem/nanny.log
+nanny: approved phrase 00: 51014 bytes fnv a901b5cb
+nanny: approved phrase 01: 33238 bytes fnv 6cac7c1c
+nanny: approved phrase 02: 36902 bytes fnv db43f352
+nanny: approved phrase 03: 39140 bytes fnv f619ef22
+nanny: approved phrase 04: 40372 bytes fnv e8bbf8b4
+nanny: approved phrase 05: 40990 bytes fnv 87dbf27a
+nanny: approved phrase 06: 33838 bytes fnv e2bbc80a
+nanny: approved phrase 07: 15558 bytes fnv 4320af56
+nanny: up: 8 approved phrases, speaker /dev/spk0
+nanny: played approved phrase 1 (33238 bytes, fnv 6cac7c1c)
+nanny: played approved phrase 2 (36902 bytes, fnv db43f352)
+nanny: played approved phrase 3 (39140 bytes, fnv f619ef22)
+nanny: played approved phrase 4 (40372 bytes, fnv e8bbf8b4)
+nanny: refused phrase id 42 (not in the approved set)
+=== /dev/shmem/pawgate.log
+pawgate: security policy /proc/boot/secpol.bin in force (running as pawgate_t)
+pawgate: up: serving /dev/pawmic (mic /dev/mic0, paw /dev/paw, led /dev/led, debounce 30 ms, ring 25 frames)
+pawgate: client pid 16395 connected (paw released)
+pawgate: session 1 start (press edge 1)
+pawgate: session 1 end (paw released): delivered 48 frames, zeroed 0 undelivered
+pawgate: session 2 start (press edge 3)
+pawgate: mic read: Input/output error
+pawgate: session 2 end (mic failure): delivered 48 frames, zeroed 0 undelivered
+pawgate: session 3 start (press edge 5)
+pawgate: session 3 end (paw released): delivered 48 frames, zeroed 0 undelivered
+pawgate: session 4 start (press edge 7)
+pawgate: LED write failed (Input/output error): exiting fail-closed
+pawgate: security policy /proc/boot/secpol.bin in force (running as pawgate_t)
+pawgate: pawgate: paw already held at start: waiting for release + new pressup: serving /dev/pawmic (mic /dev/mic0, paw /dev/paw, led /dev/led, debounce 30 ms, ring 25 frames)
+
+pawgate: client pid 16395 connected (paw released)
+pawgate: session 1 start (press edge 9)
+pawgate: LED write failed (Input/output error): exiting fail-closed
+pawgate: security policy /proc/boot/secpol.bin in force (running as pawgate_t)
+pawgate: paw already held at start: waiting for release + new presspawgate: 
+up: serving /dev/pawmic (mic /dev/mic0, paw /dev/paw, led /dev/led, debounce 30 ms, ring 25 frames)
+pawgate: client pid 16395 connected (paw released)
+pawgate: session 1 start (press edge 11)
+pawgate: session 1 end (paw released): delivered 48 frames, zeroed 0 undelivered
+pawgate: session 2 start (press edge 13)
+pawgate: session 2 end (paw released): delivered 49 frames, zeroed 0 undelivered
+=== /dev/shmem/toyai.log
+toyai: connected to /dev/pawmic (pid 16395, connection 1)
+toyai: asked nanny for phrase 1: played
+toyai: asked nanny for phrase 2: played
+toyai: asked nanny for phrase 3: played
+toyai: read: No such process; reconnecting
+toyai: connected to /dev/pawmic (pid 16395, connection 2)
+toyai: read: No such process; reconnecting
+toyai: connected to /dev/pawmic (pid 16395, connection 3)
+toyai: asked nanny for phrase 4: played
+toyai: asked nanny for phrase 42: Invalid argument

@@ -1,0 +1,15 @@
+debconf: delaying package configuration, since apt-utils is not installed
+Using PICO_SDK_PATH from environment ('/sdk')
+PICO_SDK_PATH is /sdk
+Defaulting PICO_PLATFORM to rp2040 since not specified.
+Defaulting PICO platform compiler to pico_arm_gcc since not specified.
+PICO compiler is pico_arm_gcc
+Build type is Release
+PICO target board is pico.
+Using board configuration from /sdk/src/boards/include/boards/pico.h
+TinyUSB available at /sdk/lib/tinyusb/src/portable/raspberrypi/rp2040; enabling build support for USB.
+main.c: no warnings or errors
+   text	   data	    bss	    dec	    hex	filename
+  31600	      0	   4756	  36356	   8e04	/b/holdwell_mic.elf
+arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009
+built: build/pico/holdwell_mic.uf2

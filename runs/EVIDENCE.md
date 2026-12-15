@@ -1,0 +1,41 @@
+# Evidence for the claims in README.md and docs/WRITEUP.md
+
+Each claim points to a committed log, a run directory or a commit. All counts; no QNX timing.
+
+| Claim | Evidence | Reproduce |
+|---|---|---|
+| Boundary results (0 released frames reached the cloud, 23/23 attacks refused twice, 34 approved playbacks, leaky gate caught, Pi layout passes) | [`RESULTS.md`](RESULTS.md); per-run verifier output in `suite-*.out`; per-run `summary.json` and `report.html`; the enforced run's raw event logs in [`suite-enforce/`](suite-enforce/) | `tests/run_all.sh` |
+| Fault injection: mic lost mid-hold; paw light can't turn on | [`suite-faults/`](suite-faults/) (raw logs, `report.html`), [`suite-faults.out`](suite-faults.out), C10 in [`RESULTS.md`](RESULTS.md): mic closed and light off within the hold, 0 reopens while still held, 48 frames on the next press; 2 presses without a light: 0 mic opens, 0 frames, 2 fail-closed gate exits; 2 of 2 presses after the fix delivered | `tests/run_all.sh` (step 4b), or `python3 host/rig.py --mode enforce --scenario faults` |
+| Policy file missing at boot fails closed | [`suite-nopolicy/`](suite-nopolicy/) (`console.log` shows `secpolpush: failed to push policy` and the hand-started gate's `FAIL-CLOSED` line), [`suite-nopolicy.out`](suite-nopolicy.out) | `python3 qemu/mkimage.py enforce --no-policy-file`, then `python3 host/rig.py --mode enforce --scenario nopolicy --image qemu-enforce-nopolicy` |
+| The four main runs pass again with the fault-injection code (gate `-S`, board fault bytes) | [`evidence/suite-3d5e6e5.out`](evidence/suite-3d5e6e5.out): SUITE PASS at `3d5e6e5`, all six runs (control 0 of 1875, enforced 0 of 1857 released frames reached the cloud; 23/23 refused twice). The README keeps the `8d5c3d3` numbers, whose logs the parent view and screenshots replay | `tests/run_all.sh` |
+| The enforced run re-checks from its committed raw logs, with no QNX | `runs/suite-enforce/` (truth, sink, board, console): `host/verify.py` reproduces every number of `suite-enforce` in `RESULTS.md` and rewrites `summary.json` and `report.html` byte for byte | `python3 host/verify.py runs/suite-enforce --mode enforce` |
+| A fresh clone rebuilds and passes with the README's one command | [`evidence/fresh-clone-suite.out`](evidence/fresh-clone-suite.out): `git clone --no-local` of `de60188` into an empty directory outside our working tree, then `tests/run_all.sh`: SUITE PASS (control 0 of 1870, enforced 0 of 1862 released frames reached the cloud; 23/23 refused twice, 0 skipped; leaky caught by C1 and C5; Pi layout passes). No step needed a fix. Counts differ slightly from `RESULTS.md` because each run's timing of presses differs | clone, then `tests/run_all.sh` |
+| The verifier catches planted faults, 14/14 | [`evidence/test_verify.out`](evidence/test_verify.out): a clean synthetic run passes; a leak (C1), a duplicate (C3), a reconnected client served in the same hold (C4), a mic read with the LED off (C5), an unapproved playback (C6), a sub-debounce tap that opened the mic and a double press whose second squeeze got nothing (both C9) are each caught. On the committed fault runs: the real `suite-faults` and `suite-nopolicy` pass; a mic reopened after the loss, a mic opened while the light can't turn on, audio reaching the cloud with no policy (C1) and a gate serving without its policy are each caught (C10) | `python3 tests/test_verify.py` (also steps 3 and 5 of `tests/run_all.sh`) |
+| The LED could go dark before the mic closed when the gate was killed | Found by verifier check C5 during development, **before the first commit**, so no log of the failing run is committed. What is committed: the fix (LED kept on descriptor 200, in `src/pawgate/pawgate.c` since commit `ecf3502`); C5 passing on every gate-kill hold since (`suite-enforce.out` line 7); and C5's own planted-fault test (above). | `python3 tests/test_verify.py`; `tests/run_all.sh` |
+| An independent review of the gate found gaps; all fixed | Commit `d95a729` (message lists each fix; commit `23efa79`'s message calls it `191cc58`, its hash before a history rewrite); the findings are summarised below; the suite passes after the fixes (at `d95a729`, and again at `699da34`, `ff5681c`, `8d5c3d3` and `3d5e6e5` in [`RESULTS.md`](RESULTS.md)) | `git show d95a729`; `tests/run_all.sh` |
+| `sink.py --ai`: the cloud transcribes the child and picks an approved phrase id | [`evidence/cloudai.out`](evidence/cloudai.out): three TTS-spoken sentences, transcribed and answered ("castle" → 3 "Wow, what a fun story!", "matches" → 4 "Let's ask a grown-up about that one.", "dragon story" → 1). [`evidence/sink-ai-tcp.out`](evidence/sink-ai-tcp.out): end to end over TCP, a client uploads 170 frames, gets reply `Y` id 1, and the sink logs only `heard_words: 9`, not the words | `python3 tests/ai_replies.py`, `python3 tests/ai_tcp.py` (need Azure AI Foundry settings; see `host/cloudai.py`) |
+| The plan-B Pico firmware compiles, and the sink decodes its watermark | [`evidence/pico-build.out`](evidence/pico-build.out): `firmware/pico-mic/main.c` builds against Pico SDK 1.5.1 with `-Wall -Wextra` and no warnings. [`evidence/pico-watermark.out`](evidence/pico-watermark.out): the firmware's own `watermark()` (compiled on the host with stub Pico headers) encodes 32 frames; `host/sink.py` decodes all 32 with the right sequence number and paw witness, and rejects a flipped bit. **Not run on a Pico yet.** | `tools/build-pico`; `python3 tests/test_pico_watermark.py` (also step 3 of `tests/run_all.sh`) |
+| The first policy was learned from the legitimate system only | `qemu/mkimage.py generate` builds the learning image; `host/rig.py` skips the attack battery in that mode (`if mode != 'generate'`); the policy header says where it came from (`qemu/holdwell.policy` line 4); commit `3657d58` | `python3 qemu/mkimage.py generate`, then `python3 host/rig.py --mode generate` |
+| Two hardware gaps found before the Pi: the sink took one TCP connection, and the Pi had no supervisor | Commit `6860d79` (sink keeps accepting; `pi/holdwell-up.sh` respawns services). In the enforced QEMU run one sink accepted 4 client connections, including the ones made after the AI client was killed and after it reconnected (`suite-enforce/sink.jsonl`, the `hello` lines). The Pi respawn loop has **not run on a Pi yet**. | `git show 6860d79`; `grep hello runs/suite-enforce/sink.jsonl` |
+| The bear's voice is AI text-to-speech | `host/make_voice.py` (gpt-4o-mini-tts, voice "coral") made `host/phrases/*.wav` | `python3 host/make_voice.py` |
+
+The `--ai` mode is not part of the QEMU suite: the suite uses fixed reply ids, so its results do not
+depend on a network model.
+
+## The independent gate review (summary)
+
+A reviewer read `src/pawgate/`, `src/boardsim/` and `src/nanny/` without seeing our conclusions.
+They found **no path that leaks audio spoken while the paw was released, and no reconnect leak.**
+They found these gaps, all fixed in `d95a729`:
+
+| # | Gap | Rule | Fix |
+|---|---|---|---|
+| A | A release and a new press that both landed between two paw reads arrived as one "held" reading, so the old session lived on until the next frame (indefinitely if the mic went silent) | R4 | The paw thread ends a session whose press edge is no longer current; the mic-silent timeout asks the paw too |
+| B | Frames were checked against the paw when captured, not when handed over, so a read right after a latched release could still deliver them | R4 | Every client read asks the paw first |
+| C | If the gate dies, its mic and LED handles close on two board channels in no fixed order | R2 | Board interlock: when the LED owner goes away, the mic closes first |
+| D | A NULL permission handle skipped the `pawmic`/`nanny` permission checks | R6 | The gate and nanny exit if the lookup fails |
+| E | A failed paw query in the capture thread did not exit; a read pending on a closing client could hang | R7 | Exit fail-closed; the pending read gets `EBADF` |
+
+Not yet exercised by a test: fix C's interlock path. In the suite run the killed gate's mic handle
+closed first (`suite-enforce/board.jsonl` line 921 follows a `#MICCLOSE`), so the interlock had
+nothing to do; C5 checks the order on every gate kill either way.

@@ -1,0 +1,29 @@
+build/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+# runs: keep only the suite's summaries, reports and verifier output
+runs/*
+!runs/RESULTS.md
+!runs/EVIDENCE.md
+!runs/evidence/
+!runs/suite-*.out
+!runs/suite-*/
+runs/suite-*/*
+!runs/suite-*/summary.json
+!runs/suite-*/report.html
+# the enforced run's raw event logs, so the parent view and toy mock can replay it from a clone
+!runs/suite-enforce/*.jsonl
+!runs/suite-enforce/windows.json
+# and its guest console, so `host/verify.py runs/suite-enforce` re-checks it (C7 reads the battery lines)
+!runs/suite-enforce/console.log
+# the fault-injection runs' event logs: tests/test_verify.py plants faults into them
+!runs/suite-faults/*.jsonl
+!runs/suite-faults/windows.json
+!runs/suite-faults/guest-logs.txt
+!runs/suite-nopolicy/*.jsonl
+!runs/suite-nopolicy/console.log
+
+# local copies of QNX documentation (copyrighted; see research/REFERENCES.md)
+research/docs/

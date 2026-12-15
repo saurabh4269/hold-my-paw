@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holdwell toy (QEMU)</title>
+<!-- The toy mock for the QEMU target. On real hardware the toy has no screen: the paw LED is the
+     whole UI. Here the bear stands in for the plush; every state comes from the board's own event
+     log (paw, LED, mic, speaker) and the sink (what reached the cloud), never from the AI app. -->
+<style>
+:root{--bg:#fff7ef;--card:#fff;--ink:#4a3b32;--soft:#8a7768;--line:#f1e2d3;--fur:#d9a27b;--fur2:#c98f68;
+  --pad:#b77d58;--glow:#ffb35c;--ok:#7bb39a;--ok-bg:#e4f3ec;--warm-bg:#ffe6d8;--shadow:0 6px 24px rgba(160,110,70,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#231c18;--card:#2e2520;--ink:#f4e9df;--soft:#c2ad9c;--line:#41352e;--ok-bg:#203a30;--warm-bg:#4a2d22;--shadow:none}}
+:root[data-theme=dark]{--bg:#231c18;--card:#2e2520;--ink:#f4e9df;--soft:#c2ad9c;--line:#41352e;--ok-bg:#203a30;--warm-bg:#4a2d22;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;padding:16px}
+main{max-width:560px;margin:0 auto;display:grid;gap:16px}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:18px}
+.stage{position:relative;display:grid;place-items:center;padding:8px 0 0}
+svg.bear{width:min(320px,80vw);height:auto;overflow:visible}
+.ledglow{opacity:0;transition:opacity .25s}
+.on .ledglow{opacity:1}
+.ledcore{fill:#e9d2bf;transition:fill .25s}
+.on .ledcore{fill:var(--glow)}
+.hand{opacity:0;transform:translate(26px,26px);transition:opacity .2s,transform .2s}
+.held .hand{opacity:1;transform:translate(0,0)}
+.bubble{position:absolute;top:4px;right:4px;max-width:58%;background:var(--warm-bg);border-radius:18px 18px 4px 18px;
+  padding:10px 14px;font-weight:700;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.bubble.show{opacity:1;transform:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{border-radius:999px;padding:6px 14px;background:var(--line);font-weight:700;font-size:15px}
+.chip.on{background:var(--warm-bg)} .chip.ok{background:var(--ok-bg)}
+.cloud{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.cloud b{display:block;font-size:28px} .cloud span{color:var(--soft);font-size:13px}
+.phase{color:var(--soft);font-size:14px;text-align:center;min-height:1.4em}
+.disc{color:var(--soft);font-size:13px;text-align:center;border-top:1px dashed var(--line);padding-top:10px}
+</style>
+</head>
+<body>
+<main>
+  <section class="card stage" id="stage">
+    <div class="bubble" id="bubble" aria-live="polite"></div>
+    <svg class="bear" viewBox="0 0 300 320" role="img" aria-label="The toy bear">
+      <circle cx="78" cy="62" r="34" fill="var(--fur)"/><circle cx="222" cy="62" r="34" fill="var(--fur)"/>
+      <circle cx="78" cy="62" r="18" fill="var(--fur2)"/><circle cx="222" cy="62" r="18" fill="var(--fur2)"/>
+      <ellipse cx="150" cy="230" rx="92" ry="80" fill="var(--fur)"/>
+      <ellipse cx="150" cy="240" rx="56" ry="50" fill="#e8c09f"/>
+      <circle cx="150" cy="112" r="82" fill="var(--fur)"/>
+      <ellipse cx="150" cy="136" rx="34" ry="26" fill="#e8c09f"/>
+      <circle cx="120" cy="104" r="8" fill="#4a3b32"/><circle cx="180" cy="104" r="8" fill="#4a3b32"/>
+      <ellipse cx="150" cy="128" rx="11" ry="8" fill="#4a3b32"/>
+      <path d="M138 146 q12 10 24 0" stroke="#4a3b32" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- left arm with the listening paw -->
+      <ellipse cx="62" cy="214" rx="30" ry="46" fill="var(--fur)" transform="rotate(20 62 214)"/>
+      <g id="paw">
+        <circle class="ledglow" cx="52" cy="252" r="44" fill="var(--glow)" style="filter:blur(14px)"/>
+        <circle cx="52" cy="252" r="27" fill="var(--pad)"/>
+        <circle class="ledcore" cx="52" cy="254" r="14"/>
+      </g>
+      <ellipse cx="238" cy="214" rx="30" ry="46" fill="var(--fur)" transform="rotate(-20 238 214)"/>
+      <circle cx="248" cy="252" r="27" fill="var(--pad)"/>
+      <ellipse cx="108" cy="300" rx="34" ry="18" fill="var(--fur2)"/><ellipse cx="192" cy="300" rx="34" ry="18" fill="var(--fur2)"/>
+      <!-- a small hand squeezing the paw -->
+      <g class="hand"><path d="M20 268 q-6 -22 14 -30 q10 -4 18 2 l20 14 q8 8 -2 14 l-26 14 q-18 6 -24 -14z" fill="#f2c7a5" stroke="#d9a27b" stroke-width="2"/></g>
+    </svg>
+  </section>
+
+  <section class="card chips">
+    <span class="chip" id="cpaw">Paw: let go</span>
+    <span class="chip" id="cled">Paw light: off</span>
+    <span class="chip" id="cmic">Mic: closed</span>
+  </section>
+
+  <section class="card cloud">
+    <div><b id="up">0</b><span>audio frames (20 ms each) that reached the cloud</span></div>
+    <div><b id="rel">0</b><span>of them sent with the paw let go</span></div>
+  </section>
+
+  <p class="phase" id="phase"></p>
+  <p class="disc" id="disc">Waiting for the toy…</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+{ const t = new URLSearchParams(location.search).get('theme'); if (t) document.documentElement.dataset.theme = t; }
+async function tick() {
+  try {
+    const s = await (await fetch('toystate', {cache: 'no-store'})).json();
+    $('stage').classList.toggle('held', !!s.paw);
+    $('paw').classList.toggle('on', !!s.led);
+    $('cpaw').textContent = s.paw ? 'Paw: held' : 'Paw: let go';  $('cpaw').classList.toggle('on', !!s.paw);
+    $('cled').textContent = s.led ? 'Paw light: on' : 'Paw light: off'; $('cled').classList.toggle('on', !!s.led);
+    $('cmic').textContent = s.mic ? 'Mic: open' : 'Mic: closed'; $('cmic').classList.toggle('on', !!s.mic);
+    $('up').textContent = s.frames_to_cloud;
+    $('rel').textContent = s.released_frames_uploaded;
+    $('rel').parentElement.parentElement.classList.toggle('ok', s.released_frames_uploaded === 0);
+    $('bubble').textContent = s.spoke || ''; $('bubble').classList.toggle('show', !!s.spoke);
+    $('phase').textContent = s.phase ? `Test step: ${s.phase}` : '';
+    $('disc').textContent = s.simulated
+      ? 'QEMU + simulated paw and mic. The bear is drawn from the toy board\'s own event log.'
+      : 'Live from the toy board.';
+  } catch (e) { $('disc').textContent = 'Waiting for the toy…'; }
+}
+tick(); setInterval(tick, 250);
+</script>
+</body>
+</html>

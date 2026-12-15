@@ -1,0 +1,110 @@
+# Holdwell security policy (QNX OS 8.0 secpol language), QEMU board.
+# Compiled with: secpolcompile -o secpol.bin holdwell.policy   (qemu/mkimage.py enforce)
+#
+# Starting point: the policy secpolgenerate learned from a run of the legitimate system only
+# (qemu/mkimage.py generate; runs/gen1; the attack battery is never run while learning).
+# Changes from the learned policy, each tightening it:
+#   * every hardware path gets its own channel type, so the gate can reach the mic, paw and LED,
+#     the nanny can reach only the speaker, and nothing else can reach any of them;
+#   * mount_point rules set owner, group and mode on every path (the learned policy leaves them open);
+#   * stranger_t (any other app on the toy) is added with no connections at all.
+#
+# Who may touch what:
+#   /dev/mic0 /dev/paw /dev/led (board hardware)  -> pawgate_t only
+#   /dev/spk0 (speaker)                            -> nanny_t only
+#   /dev/pawmic  + 'pawmic listen'                 -> toyai_t only
+#   /dev/pawmic-stats + 'pawmic stats'             -> parent_t only
+#   /dev/nanny   + 'nanny play'                    -> toyai_t only
+#   /dev/ser3 (cloud uplink)                       -> toyai_t only
+#   /dev/ser2 (board wire), /dev/gpio/*            -> boardsim_t only
+#   stranger_t                                     -> none of the above
+# A typed process may connect only to channels of type 'default' and to the types listed here.
+
+# Abilities every type gets by default: none (as secpolgenerate writes it).
+type default_rules;
+allow default_rules self:ability {};
+
+# Processes the boot script starts without a type (console, slogger2, slm) are 'default'; any
+# process may connect to a 'default' channel. slm registers /dev/slm after the policy is pushed.
+type default;
+allow_attach default /dev/slm;
+type wire_t;          # devc-ser8250 for /dev/ser2, the board wire
+type wire_t__run;
+type uplink_t;        # devc-ser8250 for /dev/ser3, the cloud uplink
+type uplink_t__run;
+type gpio_t;          # fakegpio, the rpi_gpio stand-in (--topo pi image only)
+type boardsim_t;      # the board driver (QEMU stand-in for mic/GPIO/speaker hardware)
+type mic_hw_t;        # channel type of /dev/mic0
+type paw_hw_t;        # channel type of /dev/paw
+type led_hw_t;        # channel type of /dev/led
+type spk_hw_t;        # channel type of /dev/spk0
+type pawgate_t;       # the trusted mic gate (process and its channel)
+type nanny_t;         # the speaker owner (process and its channel)
+type toyai_t;         # the untrusted AI client
+type parent_t;        # parent tool that may read the gate's counters
+type stranger_t;      # any other app on the toy (used by the attack battery)
+
+ability iofunc/dup allow { root };
+
+class slm { query control };
+class pawmic { listen stats };
+class nanny { play };
+
+# ---- serial drivers (learned) ----
+allow_attach wire_t /dev/ser2;
+allow wire_t self:ability {
+    pathspace rsrcdbmgr prot_exec interrupt:3 io:0 map_fixed public_channel settypeid:wire_t__run
+};
+derive_type wire_t run wire_t__run;
+allow_attach uplink_t /dev/ser3;
+allow uplink_t self:ability {
+    pathspace rsrcdbmgr prot_exec interrupt:5 io:0 map_fixed public_channel settypeid:uplink_t__run
+};
+derive_type uplink_t run uplink_t__run;
+
+# ---- GPIO driver (--topo pi image: fakegpio stands in for rpi_gpio) ----
+allow_attach gpio_t /dev/gpio/...;
+allow gpio_t self:ability { nonroot pathspace prot_exec map_fixed public_channel };
+
+# ---- board driver: owns the hardware paths, talks only to the wire and the GPIO driver ----
+allow_attach boardsim_t /dev/mic0 mic_hw_t;
+allow_attach boardsim_t /dev/paw  paw_hw_t;
+allow_attach boardsim_t /dev/led  led_hw_t;
+allow_attach boardsim_t /dev/spk0 spk_hw_t;
+allow boardsim_t self:ability {
+    nonroot pathspace prot_exec map_fixed public_channel channel_connect:wire_t,gpio_t
+};
+mount_point 1000:1001 r--r----- { /dev/mic0 /dev/paw };
+mount_point 1000:1001 -w--w---- /dev/led;
+mount_point 1000:1002 -w--w---- /dev/spk0;
+
+# ---- the gate: mic, paw and LED; serves /dev/pawmic ----
+allow_attach pawgate_t { /dev/pawmic /dev/pawmic-stats };
+allow pawgate_t self:ability {
+    nonroot pathspace prot_exec map_fixed public_channel channel_connect:mic_hw_t,paw_hw_t,led_hw_t
+};
+mount_point 1001:1003 r--r----- /dev/pawmic;
+mount_point 1001:1005 r--r----- /dev/pawmic-stats;
+
+# ---- nanny: the speaker only ----
+allow_attach nanny_t /dev/nanny;
+allow nanny_t self:ability {
+    nonroot pathspace prot_exec map_fixed public_channel channel_connect:spk_hw_t
+};
+mount_point 1002:1003 r--r----- /dev/nanny;
+
+# ---- the AI client: the gate, nanny and the uplink; nothing else ----
+allow toyai_t self:ability {
+    nonroot prot_exec map_fixed channel_connect:uplink_t,pawgate_t,nanny_t
+};
+allow toyai_t pawgate_t:pawmic listen;
+allow toyai_t nanny_t:nanny play;
+
+# ---- parent tool: read-only counters ----
+allow parent_t self:ability {
+    nonroot prot_exec map_fixed channel_connect:pawgate_t
+};
+allow parent_t pawgate_t:pawmic stats;
+
+# ---- any other app: can run, can reach nothing of ours ----
+allow stranger_t self:ability { nonroot prot_exec map_fixed };

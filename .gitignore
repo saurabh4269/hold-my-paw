@@ -24,6 +24,11 @@ runs/suite-*/*
 !runs/suite-faults/guest-logs.txt
 !runs/suite-nopolicy/*.jsonl
 !runs/suite-nopolicy/console.log
+# the control run (no policy) too: the film's control-run shot replays it, and verify.py re-checks it
+!runs/suite-open/*.jsonl
+!runs/suite-open/windows.json
+!runs/suite-open/console.log
+!runs/suite-open/guest-logs.txt
 
 # local copies of QNX documentation (copyrighted; see research/REFERENCES.md)
 research/docs/

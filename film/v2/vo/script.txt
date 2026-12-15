@@ -1,0 +1,21 @@
+# Hold My Paw film v2: the dad (Sean, Dublin narrator, eleven_v3). One continuous take.
+c01: [whispers] Oh, she will. Purple dragon again.
+c02: [chuckles] Yep. That's the whole trick.
+c03: Bedtime. She's out cold. And I'm in the doorway... staring at the bear like it owes me money. [laughs softly]
+c04: Every talking toy says its mic is off. Says who? The— [coughs] sorry. The app that's listening.
+c05: Last year, an AI teddy got pulled off shelves.
+c06: So we didn't make the AI promise. We took the mic away from it.
+c07: Hold the paw, it hears. Let go... it doesn't.
+c08: The light comes on before the mic, and goes off after. If it's dark... it's deaf.
+c09: [clears throat] Okay. The real worry? Not the mic. The AI. [breathes] What if its brain goes bad?
+c10: So we broke it. On purpose. Killed the AI app, mid-squeeze.
+c11: Her hand's still on the paw. Light's off. Mic's off.
+c12: Then we turned the AI against the toy. [whispers] The mean way.
+c13: [laughs] Not helping, bear.
+c14: Twenty-three attacks, twice over. Grab the mic. Flip the light. Pose as the gatekeeper.
+c15: Not one got through.
+c16: Security policy off? Seventeen get through.
+c17: On QNX, a tiny gatekeeper owns the mic. The AI can't even touch it.
+c18: It's only allowed eight things to say. Which is, uh... more than I manage at bedtime.
+c19: So now I don't stare at the bear. I check this. Paw down? Zero. [sighs] It only hears her while she's holding its paw.
+c20: [whispers] Good night, bear.   # re-recorded alone (vo/fix-c20.txt, seed 11, --mode lines)

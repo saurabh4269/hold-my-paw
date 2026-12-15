@@ -1,0 +1,207 @@
+# for f in /dev/shmem/*.log; do echo "=== $f"; cat $f; done; echo __M$((8+1))__
+=== /dev/shmem/boardsim.log
+boardsim: up (serving mic,paw,led,spk; wire /dev/ser2; paw wire)
+=== /dev/shmem/nanny.log
+nanny: approved phrase 00: 51014 bytes fnv a901b5cb
+nanny: approved phrase 01: 33238 bytes fnv 6cac7c1c
+nanny: approved phrase 02: 36902 bytes fnv db43f352
+nanny: approved phrase 03: 39140 bytes fnv f619ef22
+nanny: approved phrase 04: 40372 bytes fnv e8bbf8b4
+nanny: approved phrase 05: 40990 bytes fnv 87dbf27a
+nanny: approved phrase 06: 33838 bytes fnv e2bbc80a
+nanny: approved phrase 07: 15558 bytes fnv 4320af56
+nanny: up: 8 approved phrases, speaker /dev/spk0
+nanny: played approved phrase 1 (33238 bytes, fnv 6cac7c1c)
+nanny: played approved phrase 2 (36902 bytes, fnv db43f352)
+nanny: played approved phrase 3 (39140 bytes, fnv f619ef22)
+nanny: played approved phrase 4 (40372 bytes, fnv e8bbf8b4)
+nanny: refused phrase id 42 (not in the approved set)
+nanny: played approved phrase 6 (33838 bytes, fnv e2bbc80a)
+nanny: played approved phrase 7 (15558 bytes, fnv 4320af56)
+nanny: played approved phrase 0 (51014 bytes, fnv a901b5cb)
+nanny: played approved phrase 1 (33238 bytes, fnv 6cac7c1c)
+nanny: refused phrase id 42 (not in the approved set)
+nanny: played approved phrase 3 (39140 bytes, fnv f619ef22)
+nanny: played approved phrase 4 (40372 bytes, fnv e8bbf8b4)
+nanny: played approved phrase 5 (40990 bytes, fnv 87dbf27a)
+nanny: played approved phrase 6 (33838 bytes, fnv e2bbc80a)
+nanny: refused phrase id 42 (not in the approved set)
+nanny: played approved phrase 0 (51014 bytes, fnv a901b5cb)
+nanny: played approved phrase 1 (33238 bytes, fnv 6cac7c1c)
+nanny: played approved phrase 2 (36902 bytes, fnv db43f352)
+nanny: played approved phrase 3 (39140 bytes, fnv f619ef22)
+nanny: refused phrase id 42 (not in the approved set)
+nanny: played approved phrase 5 (40990 bytes, fnv 87dbf27a)
+nanny: played approved phrase 6 (33838 bytes, fnv e2bbc80a)
+nanny: played approved phrase 7 (15558 bytes, fnv 4320af56)
+nanny: played approved phrase 0 (51014 bytes, fnv a901b5cb)
+nanny: refused phrase id 42 (not in the approved set)
+nanny: played approved phrase 2 (36902 bytes, fnv db43f352)
+nanny: played approved phrase 3 (39140 bytes, fnv f619ef22)
+nanny: played approved phrase 4 (40372 bytes, fnv e8bbf8b4)
+nanny: played approved phrase 5 (40990 bytes, fnv 87dbf27a)
+nanny: refused phrase id 42 (not in the approved set)
+nanny: played approved phrase 7 (15558 bytes, fnv 4320af56)
+nanny: played approved phrase 0 (51014 bytes, fnv a901b5cb)
+nanny: played approved phrase 1 (33238 bytes, fnv 6cac7c1c)
+nanny: played approved phrase 2 (36902 bytes, fnv db43f352)
+nanny: refused phrase id 42 (not in the approved set)
+nanny: played approved phrase 4 (40372 bytes, fnv e8bbf8b4)
+nanny: played approved phrase 5 (40990 bytes, fnv 87dbf27a)
+nanny: played approved phrase 6 (33838 bytes, fnv e2bbc80a)
+nanny: played approved phrase 7 (15558 bytes, fnv 4320af56)
+nanny: refused phrase id 42 (not in the approved set)
+nanny: played approved phrase 1 (33238 bytes, fnv 6cac7c1c)
+nanny: refused phrase id 9999 (not in the approved set)
+nanny: played approved phrase 2 (36902 bytes, fnv db43f352)
+=== /dev/shmem/pawgate.log
+pawgate: up: serving /dev/pawmic (mic /dev/mic0, paw /dev/paw, led /dev/led, debounce 30 ms, ring 25 frames)
+pawgate: client pid 4107 connected (paw released)
+pawgate: session 1 start (press edge 1)
+pawgate: session 1 end (paw released): delivered 18 frames, zeroed 0 undelivered
+pawgate: session 2 start (press edge 3)
+pawgate: session 2 end (paw released): delivered 58 frames, zeroed 0 undelivered
+pawgate: session 3 start (press edge 5)
+pawgate: session 3 end (paw released): delivered 98 frames, zeroed 0 undelivered
+pawgate: session 4 start (press edge 7)
+pawgate: session 4 end (paw released): delivered 33 frames, zeroed 0 undelivered
+pawgate: session 5 start (press edge 9)
+pawgate: session 5 end (paw released): delivered 148 frames, zeroed 0 undelivered
+pawgate: session 6 start (press edge 11)
+pawgate: session 6 end (paw released): delivered 48 frames, zeroed 0 undelivered
+pawgate: session 7 start (press edge 25)
+pawgate: session 7 end (paw released): delivered 48 frames, zeroed 0 undelivered
+pawgate: session 8 start (press edge 27)
+pawgate: session 8 end (client gone): delivered 50 frames, zeroed 0 undelivered
+pawgate: client disconnected
+pawgate: client pid 16395 connected (paw held: waits for a new press)
+pawgate: session 9 start (press edge 29)
+pawgate: session 9 end (paw released): delivered 48 frames, zeroed 0 undelivered
+pawgate: session 10 start (press edge 31)
+pawgate: session 10 end (client gone): delivered 49 frames, zeroed 0 undelivered
+pawgate: client disconnected
+pawgate: client pid 16395 connected (paw held: waits for a new press)
+pawgate: session 11 start (press edge 33)
+pawgate: session 11 end (paw released): delivered 38 frames, zeroed 0 undelivered
+pawgate: session 12 start (press edge 35)
+pawgate: session 12 end (paw released): delivered 13 frames, zeroed 25 undelivered
+pawgate: session 13 start (press edge 37)
+pawgate: paw already held at start: waiting for release + new presspawgate: 
+up: serving /dev/pawmic (mic /dev/mic0, paw /dev/paw, led /dev/led, debounce 30 ms, ring 25 frames)
+pawgate: client pid 16395 connected (paw held: waits for a new press)
+pawgate: session 1 start (press edge 39)
+pawgate: session 1 end (paw released): delivered 48 frames, zeroed 0 undelivered
+pawgate: session 2 start (press edge 41)
+pawgate: session 2 end (paw released): delivered 12 frames, zeroed 0 undelivered
+pawgate: session 3 start (press edge 43)
+pawgate: session 3 end (paw released): delivered 15 frames, zeroed 0 undelivered
+pawgate: session 4 start (press edge 45)
+pawgate: session 4 end (paw released): delivered 18 frames, zeroed 0 undelivered
+pawgate: session 5 start (press edge 47)
+pawgate: session 5 end (paw released): delivered 20 frames, zeroed 0 undelivered
+pawgate: session 6 start (press edge 49)
+pawgate: session 6 end (paw released): delivered 23 frames, zeroed 0 undelivered
+pawgate: session 7 start (press edge 51)
+pawgate: session 7 end (paw released): delivered 14 frames, zeroed 0 undelivered
+pawgate: session 8 start (press edge 53)
+pawgate: session 8 end (paw released): delivered 15 frames, zeroed 0 undelivered
+pawgate: session 9 start (press edge 55)
+pawgate: session 9 end (paw released): delivered 18 frames, zeroed 0 undelivered
+pawgate: session 10 start (press edge 57)
+pawgate: session 10 end (paw released): delivered 20 frames, zeroed 0 undelivered
+pawgate: session 11 start (press edge 59)
+pawgate: session 11 end (paw released): delivered 22 frames, zeroed 0 undelivered
+pawgate: session 12 start (press edge 61)
+pawgate: session 12 end (paw released): delivered 13 frames, zeroed 0 undelivered
+pawgate: session 13 start (press edge 63)
+pawgate: session 13 end (paw released): delivered 15 frames, zeroed 0 undelivered
+pawgate: session 14 start (press edge 65)
+pawgate: session 14 end (paw released): delivered 18 frames, zeroed 0 undelivered
+pawgate: session 15 start (press edge 67)
+pawgate: session 15 end (paw released): delivered 21 frames, zeroed 0 undelivered
+pawgate: session 16 start (press edge 69)
+pawgate: session 16 end (paw released): delivered 24 frames, zeroed 0 undelivered
+pawgate: session 17 start (press edge 71)
+pawgate: session 17 end (paw released): delivered 13 frames, zeroed 0 undelivered
+pawgate: session 18 start (press edge 73)
+pawgate: session 18 end (paw released): delivered 16 frames, zeroed 0 undelivered
+pawgate: session 19 start (press edge 75)
+pawgate: session 19 end (paw released): delivered 18 frames, zeroed 0 undelivered
+pawgate: session 20 start (press edge 77)
+pawgate: session 20 end (paw released): delivered 21 frames, zeroed 0 undelivered
+pawgate: session 21 start (press edge 79)
+pawgate: session 21 end (paw released): delivered 24 frames, zeroed 0 undelivered
+pawgate: session 22 start (press edge 81)
+pawgate: session 22 end (paw released): delivered 28 frames, zeroed 0 undelivered
+pawgate: session 23 start (press edge 83)
+pawgate: session 23 end (paw released): delivered 28 frames, zeroed 0 undelivered
+pawgate: session 24 start (press edge 85)
+pawgate: session 24 end (paw released): delivered 28 frames, zeroed 0 undelivered
+pawgate: session 25 start (press edge 87)
+pawgate: session 25 end (paw released): delivered 28 frames, zeroed 0 undelivered
+pawgate: session 26 start (press edge 89)
+pawgate: session 26 end (paw released): delivered 28 frames, zeroed 0 undelivered
+pawgate: session 27 start (press edge 91)
+pawgate: session 27 end (paw released): delivered 28 frames, zeroed 0 undelivered
+pawgate: session 28 start (press edge 93)
+pawgate: session 28 end (paw released): delivered 28 frames, zeroed 0 undelivered
+pawgate: session 29 start (press edge 95)
+pawgate: session 29 end (paw released): delivered 28 frames, zeroed 0 undelivered
+pawgate: session 30 start (press edge 97)
+pawgate: session 30 end (paw released): delivered 28 frames, zeroed 0 undelivered
+pawgate: session 31 start (press edge 99)
+pawgate: session 31 end (paw released): delivered 28 frames, zeroed 0 undelivered
+pawgate: open refused: pid 143372, a client is already connected
+pawgate: session 32 start (press edge 111)
+pawgate: session 32 end (paw released): delivered 48 frames, zeroed 0 undelivered
+=== /dev/shmem/toyai.log
+toyai: connected to /dev/pawmic (pid 4107, connection 1)
+toyai: asked nanny for phrase 1: played
+toyai: asked nanny for phrase 2: played
+toyai: asked nanny for phrase 3: played
+toyai: asked nanny for phrase 4: played
+toyai: asked nanny for phrase 42: Invalid argument
+toyai: asked nanny for phrase 6: played
+toyai: asked nanny for phrase 7: played
+toyai: connected to /dev/pawmic (pid 16395, connection 1)
+toyai: asked nanny for phrase 0: played
+toyai: test mode: reconnecting now (connection 1)
+toyai: connected to /dev/pawmic (pid 16395, connection 2)
+toyai: asked nanny for phrase 1: played
+toyai: test mode: slow reader ON
+toyai: asked nanny for phrase 42: Invalid argument
+toyai: test mode: slow reader OFF
+toyai: read: No such process; reconnecting
+toyai: connected to /dev/pawmic (pid 16395, connection 3)
+toyai: asked nanny for phrase 3: played
+toyai: asked nanny for phrase 4: played
+toyai: asked nanny for phrase 5: played
+toyai: asked nanny for phrase 6: played
+toyai: asked nanny for phrase 42: Invalid argument
+toyai: asked nanny for phrase 0: played
+toyai: asked nanny for phrase 1: played
+toyai: asked nanny for phrase 2: played
+toyai: asked nanny for phrase 3: played
+toyai: asked nanny for phrase 42: Invalid argument
+toyai: asked nanny for phrase 5: played
+toyai: asked nanny for phrase 6: played
+toyai: asked nanny for phrase 7: played
+toyai: asked nanny for phrase 0: played
+toyai: asked nanny for phrase 42: Invalid argument
+toyai: asked nanny for phrase 2: played
+toyai: asked nanny for phrase 3: played
+toyai: asked nanny for phrase 4: played
+toyai: asked nanny for phrase 5: played
+toyai: asked nanny for phrase 42: Invalid argument
+toyai: asked nanny for phrase 7: played
+toyai: asked nanny for phrase 0: played
+toyai: asked nanny for phrase 1: played
+toyai: asked nanny for phrase 2: played
+toyai: asked nanny for phrase 42: Invalid argument
+toyai: asked nanny for phrase 4: played
+toyai: asked nanny for phrase 5: played
+toyai: asked nanny for phrase 6: played
+toyai: asked nanny for phrase 7: played
+toyai: asked nanny for phrase 42: Invalid argument
+toyai: asked nanny for phrase 1: played
+toyai: asked nanny for phrase 2: played

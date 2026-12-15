@@ -1,0 +1,26 @@
+{
+ "voice_id": "dT5SO0OPYGxTs2qJ5Cg2",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seed": 11,
+ "mode": "lines",
+ "lines": [
+  {
+   "id": "c20",
+   "text": "[whispers] Good night, bear.",
+   "file": "c20.wav",
+   "dur": 3.04,
+   "src": "cache/tts/e26fd8489772faa462cc0486.mp3",
+   "heard": "Good night, bear.",
+   "match": 1.0,
+   "ok": true
+  }
+ ],
+ "words_per_second": 0.99
+}

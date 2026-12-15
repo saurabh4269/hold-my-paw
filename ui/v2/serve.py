@@ -39,6 +39,10 @@ def results(run: Path):
                 out['attacks_total'] = int(runs[0][1])
                 out['attack_breaches'] = max(int(r[2]) for r in runs)
                 out['attack_runs'] = len(runs)
+            ctl = re.search(r'without policy: (\d+) breaches out of (\d+) attacks', c['detail'])
+            if ctl and not runs:       # the control run (no policy): its own count, not the default chip text
+                out['attack_breaches'], out['attacks_total'] = int(ctl[1]), int(ctl[2])
+                out['attacks_refused'] = out['attacks_total'] - out['attack_breaches']
         if c['check'].startswith('C1'):
             m = re.match(r'(\d+) of (\d+) frames sent while the paw was released', c['detail'])
             if m:

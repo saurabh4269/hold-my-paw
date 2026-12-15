@@ -1,0 +1,8 @@
+squish | 0.8 | a soft plush teddy bear paw being squeezed by a small hand, gentle fabric squish, close mic, quiet, no music
+release | 0.7 | soft plush fabric being let go, a gentle fabric rustle, close, very quiet
+swell | 1.6 | a faint warm airy shimmer swelling up, very soft, like a nightlight glowing on, no melody
+glowout | 1.3 | a soft warm airy tone fading away, gentle, like a nightlight dimming down
+creak | 1.3 | a single quiet wooden floorboard creak in a quiet house at night, close
+thunk | 1.0 | a soft low muffled power-down thunk, a small electronic toy switching off, subtle
+click | 0.6 | a soft bedside lamp switch click in a quiet bedroom, close
+whoosh | 1.0 | a very soft warm air whoosh transition, gentle, low, no high hiss

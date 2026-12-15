@@ -1,0 +1,16 @@
+# Track only the film's small sources (scripts, notes, Remotion code, tools).
+# Media, renders, frames, voice takes, logs and node_modules stay local.
+*
+!*/
+!.gitignore
+!*.md
+!*.txt
+!*.json
+!*.ts
+!*.tsx
+!*.py
+!*.sh
+node_modules/
+frames/
+public/
+out/

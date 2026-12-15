@@ -1,0 +1,52 @@
+{
+ "voice_id": "GPBBjrk6CPiyqFV69DgC",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seed": 7,
+ "mode": "take",
+ "lines": [
+  {
+   "id": "a1",
+   "text": "[whispers] Oh, she will. Purple dragon again.",
+   "file": "a1.wav",
+   "dur": 3.61,
+   "take": 1,
+   "take_start": 0.0,
+   "take_end": 3.61,
+   "heard": "Oh, she will. Purple dragon again.",
+   "match": 1.0,
+   "ok": true
+  },
+  {
+   "id": "a2",
+   "text": "Bedtime. She's out cold. Bear's on her pillow, and I'm in the doorway... staring at it like it owes me money. [laughs softly]",
+   "file": "a2.wav",
+   "dur": 9.04,
+   "take": 1,
+   "take_start": 3.62,
+   "take_end": 12.66,
+   "heard": "Bedtime. She's out cold. Bear's on her pillow, and I'm in the doorway, staring at it like it owes me money. [laughs]",
+   "match": 1.0,
+   "ok": true
+  },
+  {
+   "id": "a3",
+   "text": "[clears throat] Okay. Here's what really keeps me up. Not the mic. The AI. [breathes] What if the bear's brain goes bad?",
+   "file": "a3.wav",
+   "dur": 10.64,
+   "take": 1,
+   "take_start": 12.96,
+   "take_end": 23.6,
+   "heard": "[clears throat] Okay, here's what really keeps me up, not the mic, the AI. What if the bear's brain goes bad?",
+   "match": 1.0,
+   "ok": true
+  }
+ ],
+ "words_per_second": 1.98
+}
